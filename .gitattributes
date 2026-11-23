@@ -1,0 +1,98 @@
+* text=auto
+
+# ------------------------------------------------------------
+# 文本文件与换行
+# ------------------------------------------------------------
+*.dart text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.java text eol=lf
+*.swift text eol=lf
+*.m text eol=lf
+*.c text eol=lf
+*.cc text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.lock text eol=lf
+*.sh text eol=lf
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Apple 工程文件
+*.plist text eol=lf
+*.xcconfig text eol=lf
+*.xcscheme text eol=lf
+*.pbxproj text eol=lf
+*.storyboard text eol=lf
+*.xib text eol=lf
+*.entitlements text eol=lf
+
+# Windows 工程文件
+*.manifest text eol=lf
+*.rc text eol=lf
+
+# CMake
+*.cmake text eol=lf
+
+# ------------------------------------------------------------
+# 二进制文件
+# ------------------------------------------------------------
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.keystore binary
+*.jks binary
+*.so binary
+*.a binary
+*.dll binary
+*.dylib binary
+*.zip binary
+*.apk binary
+*.aab binary
+
+# ------------------------------------------------------------
+# GitHub Linguist：排除非本项目自行编写的代码
+# 仅 `src/lib/` 与 `src/test/` 中的 Dart 代码计入语言统计
+# ------------------------------------------------------------
+
+# Flutter 平台脚手架（Android / iOS / macOS / Linux / Windows / Web）
+src/android/** linguist-vendored
+src/ios/** linguist-vendored
+src/linux/** linguist-vendored
+src/macos/** linguist-vendored
+src/windows/** linguist-vendored
+src/web/** linguist-vendored
+
+# 我们自行编写的 Dart 代码，计入语言统计
+src/lib/** linguist-detectable=true
+src/test/** linguist-detectable=true
+
+# 自动生成的插件注册文件
+src/**/generated_plugin_registrant.* linguist-generated=true linguist-detectable=false
+src/**/generated_plugins.cmake linguist-generated=true linguist-detectable=false
+src/**/GeneratedPluginRegistrant.* linguist-generated=true linguist-detectable=false
+
+# 自动生成的工程元数据
+src/pubspec.lock linguist-generated=true
+src/.metadata linguist-generated=true

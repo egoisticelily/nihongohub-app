@@ -1,0 +1,155 @@
+# ============================================================
+# 私有目录：不进入仓库，也不上传
+# ============================================================
+/docs/
+
+# ============================================================
+# 操作系统
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# 编辑器 / IDE
+# ============================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# Xcode / CocoaPods
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+*.xcuserstate
+**/Pods/
+**/.symlinks/
+**/xcuserdata/
+**/ios/**/dgph
+**/macos/**/dgph
+**/ios/**/DerivedData/
+**/macos/**/DerivedData/
+**/ios/**/.generated/
+**/ios/**/*sync/
+**/ios/Icon?
+**/ios/profile
+**/ios/.sconsign.dblite
+**/ios/.tags*
+**/ios/**/.vagrant/
+!**/default.mode1v3
+!**/default.mode2v3
+!**/default.pbxuser
+!**/default.perspectivev3
+
+# ============================================================
+# Flutter / Dart
+# ============================================================
+**/.dart_tool/
+**/.packages
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub/
+**/.pub-cache/
+**/build/
+**/coverage/
+**/doc/api/
+**/.last_build_id
+**/app.*.symbols
+**/app.*.map.json
+**/.widget_preview/
+**/migrate_working_dir/
+**/.fvm/
+
+# Flutter 生成的插件注册文件
+**/generated_plugin_registrant.cc
+**/generated_plugin_registrant.h
+**/generated_plugins.cmake
+**/generated_plugin_registrant.dart
+**/GeneratedPluginRegistrant.swift
+**/GeneratedPluginRegistrant.java
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# ============================================================
+# Android
+# ============================================================
+**/android/.gradle/
+**/android/.kotlin/
+**/android/.cxx/
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle/wrapper/gradle-wrapper.jar
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/*.jks
+**/*.keystore
+
+# ============================================================
+# iOS
+# ============================================================
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/App.framework/
+**/ios/Flutter/Flutter.framework/
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/ServiceDefinitions.json
+
+# ============================================================
+# macOS
+# ============================================================
+**/macos/Flutter/ephemeral/
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+
+# ============================================================
+# Linux
+# ============================================================
+**/linux/flutter/ephemeral/
+
+# ============================================================
+# Windows
+# ============================================================
+**/windows/flutter/ephemeral/
+**/windows/x64/
+**/windows/x86/
+**/windows/**/*.suo
+**/windows/**/*.user
+**/windows/**/*.userosscache
+**/windows/**/*.sln.docstates
+**/windows/**/*.[Cc]ache
+!**/windows/**/*.[Cc]ache/
+
+# ============================================================
+# 密钥 / 本地配置
+# ============================================================
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# ============================================================
+# 日志 / 构建产物
+# ============================================================
+*.log
+*.apk
+*.aab
+*.class
+
+# ============================================================
+# 其他
+# ============================================================
+.svn/
+.history/
