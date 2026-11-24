@@ -1,3 +1,14 @@
-// TODO(项目骨架): 服务器配置读取、校验、保存与变更通知
-//
-// 约定见 docs/项目设计约定.md
+import '../../core/storage/local_config_storage.dart';
+import '../../data/models/server/server_config.dart';
+
+/// Loads and persists server configuration.
+class ServerConfigService {
+  ServerConfigService({LocalConfigStorage? storage})
+    : _storage = storage ?? LocalConfigStorage();
+
+  final LocalConfigStorage _storage;
+
+  Future<ServerConfig?> load() => _storage.readServerConfig();
+
+  Future<void> save(ServerConfig config) => _storage.writeServerConfig(config);
+}

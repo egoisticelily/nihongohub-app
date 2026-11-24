@@ -1,0 +1,1292 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_zh.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('zh')];
+
+  /// No description provided for @appName.
+  ///
+  /// In zh, this message translates to:
+  /// **'NihongoHub'**
+  String get appName;
+
+  /// No description provided for @copyrightNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'© 2026 TsukasaSakuraochi'**
+  String get copyrightNotice;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录以继续你的日语学习'**
+  String get loginSubtitle;
+
+  /// No description provided for @serverSettingsTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器设置'**
+  String get serverSettingsTooltip;
+
+  /// No description provided for @serverSettingsSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器设置已保存'**
+  String get serverSettingsSaved;
+
+  /// No description provided for @serverSettingsLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'读取服务器设置失败，请重试'**
+  String get serverSettingsLoadFailed;
+
+  /// No description provided for @serverSettingsSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存服务器设置失败，请重试'**
+  String get serverSettingsSaveFailed;
+
+  /// No description provided for @serverRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先配置服务器地址'**
+  String get serverRequired;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号登录'**
+  String get loginTitle;
+
+  /// No description provided for @loginDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用你的 NihongoHub 账号继续'**
+  String get loginDescription;
+
+  /// No description provided for @usernameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名'**
+  String get usernameLabel;
+
+  /// No description provided for @usernameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入用户名'**
+  String get usernameHint;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'密码'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入密码'**
+  String get passwordHint;
+
+  /// No description provided for @showPasswordTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示密码'**
+  String get showPasswordTooltip;
+
+  /// No description provided for @hidePasswordTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏密码'**
+  String get hidePasswordTooltip;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get loginButton;
+
+  /// No description provided for @loginBlockedByServer.
+  ///
+  /// In zh, this message translates to:
+  /// **'配置服务器后才能登录'**
+  String get loginBlockedByServer;
+
+  /// No description provided for @serverConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器已配置'**
+  String get serverConfigured;
+
+  /// No description provided for @serverNotConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器未配置'**
+  String get serverNotConfigured;
+
+  /// No description provided for @serverSettingsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击设置可修改服务器地址'**
+  String get serverSettingsHint;
+
+  /// No description provided for @serverSetupHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填写 NihongoHub 服务器地址'**
+  String get serverSetupHint;
+
+  /// No description provided for @settingsAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置'**
+  String get settingsAction;
+
+  /// No description provided for @goToSettingsAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去设置'**
+  String get goToSettingsAction;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置'**
+  String get settingsTitle;
+
+  /// No description provided for @serverSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器'**
+  String get serverSectionTitle;
+
+  /// No description provided for @serverSectionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'配置 NihongoHub 后端地址，保存后返回登录页'**
+  String get serverSectionDescription;
+
+  /// No description provided for @serverHostLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器地址'**
+  String get serverHostLabel;
+
+  /// No description provided for @serverHostHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 192.168.1.10 或 api.example.com'**
+  String get serverHostHint;
+
+  /// No description provided for @serverPortLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'端口'**
+  String get serverPortLabel;
+
+  /// No description provided for @serverPortHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'留空使用默认端口（443 / 80）'**
+  String get serverPortHint;
+
+  /// No description provided for @enableHttps.
+  ///
+  /// In zh, this message translates to:
+  /// **'启用 HTTPS'**
+  String get enableHttps;
+
+  /// No description provided for @httpsEnabledHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用加密连接（推荐）'**
+  String get httpsEnabledHint;
+
+  /// No description provided for @httpEnabledHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用明文 HTTP 连接'**
+  String get httpEnabledHint;
+
+  /// No description provided for @httpWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'HTTP 为明文传输，仅建议在本地或测试环境使用。'**
+  String get httpWarning;
+
+  /// No description provided for @finalAddressLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'最终地址'**
+  String get finalAddressLabel;
+
+  /// No description provided for @finalAddressEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'填写服务器地址后显示最终地址'**
+  String get finalAddressEmpty;
+
+  /// No description provided for @saveButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get saveButton;
+
+  /// No description provided for @validationHostRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入服务器地址'**
+  String get validationHostRequired;
+
+  /// No description provided for @validationHostInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入域名或 IP，不要包含协议、路径或空格'**
+  String get validationHostInvalid;
+
+  /// No description provided for @validationPortInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'端口需为 1–65535 的整数'**
+  String get validationPortInvalid;
+
+  /// No description provided for @validationUsernameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入用户名'**
+  String get validationUsernameRequired;
+
+  /// No description provided for @validationPasswordRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入密码'**
+  String get validationPasswordRequired;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法连接服务器，请检查网络或服务器地址'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接超时，请检查网络或服务器地址'**
+  String get authErrorTimeout;
+
+  /// No description provided for @authErrorTls.
+  ///
+  /// In zh, this message translates to:
+  /// **'HTTPS 证书校验失败；如为本地测试环境，可尝试使用 HTTP'**
+  String get authErrorTls;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名或密码错误，或账号已被禁用'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorUnauthorized.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录状态已失效，请重新登录'**
+  String get authErrorUnauthorized;
+
+  /// No description provided for @authErrorBadRequest.
+  ///
+  /// In zh, this message translates to:
+  /// **'请求内容有误，请检查输入'**
+  String get authErrorBadRequest;
+
+  /// No description provided for @authErrorServer.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器暂时不可用，请稍后重试'**
+  String get authErrorServer;
+
+  /// No description provided for @authErrorEndpoint.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器未提供预期的接口，请检查服务器地址'**
+  String get authErrorEndpoint;
+
+  /// No description provided for @authErrorInvalidResponse.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器返回了无法识别的数据，请检查服务器地址'**
+  String get authErrorInvalidResponse;
+
+  /// No description provided for @authErrorStorage.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存登录状态失败，请重试'**
+  String get authErrorStorage;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'发生未知错误，请稍后重试'**
+  String get authErrorUnknown;
+
+  /// No description provided for @restoringSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在恢复登录状态'**
+  String get restoringSession;
+
+  /// No description provided for @accountUserIdLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户 ID'**
+  String get accountUserIdLabel;
+
+  /// No description provided for @accountUserTypeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户类型'**
+  String get accountUserTypeLabel;
+
+  /// No description provided for @accountTokenExpiresLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'Token 有效期至'**
+  String get accountTokenExpiresLabel;
+
+  /// No description provided for @userTypeAdmin.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理员'**
+  String get userTypeAdmin;
+
+  /// No description provided for @userTypeUser.
+  ///
+  /// In zh, this message translates to:
+  /// **'普通用户'**
+  String get userTypeUser;
+
+  /// No description provided for @userTypeUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'未知'**
+  String get userTypeUnknown;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录'**
+  String get logoutButton;
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将清除本地保存的登录状态，下次使用需要重新登录。'**
+  String get logoutConfirmMessage;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get cancelAction;
+
+  /// No description provided for @confirmAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认'**
+  String get confirmAction;
+
+  /// No description provided for @notebooksTabLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词本'**
+  String get notebooksTabLabel;
+
+  /// No description provided for @practiceTabLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'学习'**
+  String get practiceTabLabel;
+
+  /// No description provided for @settingsTabLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置'**
+  String get settingsTabLabel;
+
+  /// No description provided for @batchSelectAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量选择'**
+  String get batchSelectAction;
+
+  /// No description provided for @defaultNotebookTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'默认单词本'**
+  String get defaultNotebookTitle;
+
+  /// No description provided for @readOnlyLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'只读'**
+  String get readOnlyLabel;
+
+  /// No description provided for @notebooksPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词本'**
+  String get notebooksPageTitle;
+
+  /// No description provided for @newNotebookAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建单词本'**
+  String get newNotebookAction;
+
+  /// No description provided for @tagFilterTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'标签筛选'**
+  String get tagFilterTitle;
+
+  /// No description provided for @tagFilterEmptyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载单词本后会显示已有标签'**
+  String get tagFilterEmptyHint;
+
+  /// No description provided for @allTagsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get allTagsLabel;
+
+  /// No description provided for @tagsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'标签'**
+  String get tagsLabel;
+
+  /// No description provided for @notebookNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'备注'**
+  String get notebookNoteLabel;
+
+  /// No description provided for @notebooksEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有单词本'**
+  String get notebooksEmptyTitle;
+
+  /// No description provided for @notebooksEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'从服务器加载单词本后，它们会显示在这里。'**
+  String get notebooksEmptyDescription;
+
+  /// No description provided for @notebookWordsSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词列表'**
+  String get notebookWordsSectionTitle;
+
+  /// No description provided for @notebookWordsEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'该单词本还没有单词'**
+  String get notebookWordsEmptyTitle;
+
+  /// No description provided for @notebookWordsEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击“添加单词”创建并加入该单词本。'**
+  String get notebookWordsEmptyDescription;
+
+  /// No description provided for @virtualNotebookReadOnlyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'默认单词本为只读容器，不能修改名称、备注、标签或删除。单词列表会从服务器实时查询；单词本身可编辑，并可添加到其他普通单词本，默认本不能作为添加目标。'**
+  String get virtualNotebookReadOnlyHint;
+
+  /// No description provided for @notebooksSelectedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选择 {count} 项'**
+  String notebooksSelectedCount(int count);
+
+  /// No description provided for @selectAllAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'全选'**
+  String get selectAllAction;
+
+  /// No description provided for @exitSelectionAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出选择'**
+  String get exitSelectionAction;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get deleteAction;
+
+  /// No description provided for @editAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑'**
+  String get editAction;
+
+  /// No description provided for @editNotebookAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑单词本'**
+  String get editNotebookAction;
+
+  /// No description provided for @moreActionsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'更多操作'**
+  String get moreActionsLabel;
+
+  /// No description provided for @notebookFilterEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有匹配的单词本'**
+  String get notebookFilterEmptyTitle;
+
+  /// No description provided for @notebookFilterEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'尝试清除标签筛选。'**
+  String get notebookFilterEmptyDescription;
+
+  /// No description provided for @clearFilterAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除筛选'**
+  String get clearFilterAction;
+
+  /// No description provided for @notebookDeleteConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除单词本'**
+  String get notebookDeleteConfirmTitle;
+
+  /// No description provided for @notebookDeleteConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将删除该单词本，是否继续？'**
+  String get notebookDeleteConfirmMessage;
+
+  /// No description provided for @notebookDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词本已删除'**
+  String get notebookDeleted;
+
+  /// No description provided for @deleteSelectedNotebooksTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量删除单词本'**
+  String get deleteSelectedNotebooksTitle;
+
+  /// No description provided for @deleteSelectedNotebooksMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将删除选中的 {count} 个单词本，是否继续？'**
+  String deleteSelectedNotebooksMessage(int count);
+
+  /// No description provided for @notebooksDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已删除选中的单词本'**
+  String get notebooksDeleted;
+
+  /// No description provided for @notebookCreateTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建单词本'**
+  String get notebookCreateTitle;
+
+  /// No description provided for @notebookEditTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑单词本'**
+  String get notebookEditTitle;
+
+  /// No description provided for @notebookFieldsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'名称和备注由你填写；标签由系统维护，不能手动修改。'**
+  String get notebookFieldsHint;
+
+  /// No description provided for @notebookNameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'名称'**
+  String get notebookNameLabel;
+
+  /// No description provided for @notebookNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 N5 单词'**
+  String get notebookNameHint;
+
+  /// No description provided for @notebookNoteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'可选，用于说明这个单词本'**
+  String get notebookNoteHint;
+
+  /// No description provided for @notebookNoTagsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'无标签'**
+  String get notebookNoTagsLabel;
+
+  /// No description provided for @validationNotebookNameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入单词本名称'**
+  String get validationNotebookNameRequired;
+
+  /// No description provided for @batchDeleteFailedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分项目删除失败'**
+  String get batchDeleteFailedTitle;
+
+  /// No description provided for @batchDeleteFailedDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个项目未能删除，请稍后重试。'**
+  String batchDeleteFailedDescription(int count);
+
+  /// No description provided for @batchDeleteFailedItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'ID {id}：删除失败'**
+  String batchDeleteFailedItem(int id);
+
+  /// No description provided for @batchDeleteFailedUnknownItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'有项目删除失败'**
+  String get batchDeleteFailedUnknownItem;
+
+  /// No description provided for @retryAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get retryAction;
+
+  /// No description provided for @wordsSelectedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选择 {count} 个单词'**
+  String wordsSelectedCount(int count);
+
+  /// No description provided for @newWordAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建单词'**
+  String get newWordAction;
+
+  /// No description provided for @wordGlobalSearchLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'全局搜索'**
+  String get wordGlobalSearchLabel;
+
+  /// No description provided for @wordSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索汉字、假名或释义'**
+  String get wordSearchHint;
+
+  /// No description provided for @clearSearchAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除搜索'**
+  String get clearSearchAction;
+
+  /// No description provided for @wordGlobalEffectHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词是全局实体；修改或删除会影响所有单词本；添加到其他单词本不会移除当前关联。'**
+  String get wordGlobalEffectHint;
+
+  /// No description provided for @wordPartialLoadWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分单词未能加载（{count} 项）'**
+  String wordPartialLoadWarning(int count);
+
+  /// No description provided for @wordSearchEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有匹配的单词'**
+  String get wordSearchEmptyTitle;
+
+  /// No description provided for @wordSearchEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'尝试更换关键词。'**
+  String get wordSearchEmptyDescription;
+
+  /// No description provided for @wordsEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有单词'**
+  String get wordsEmptyTitle;
+
+  /// No description provided for @wordsEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建第一个单词后，它会显示在这里。'**
+  String get wordsEmptyDescription;
+
+  /// No description provided for @wordNotInNotebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'未加入普通单词本'**
+  String get wordNotInNotebook;
+
+  /// No description provided for @deleteWordConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除单词'**
+  String get deleteWordConfirmTitle;
+
+  /// No description provided for @deleteWordConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'该操作会从所有单词本中移除该单词，是否继续？'**
+  String get deleteWordConfirmMessage;
+
+  /// No description provided for @wordDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词已删除'**
+  String get wordDeleted;
+
+  /// No description provided for @deleteSelectedWordsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量删除单词'**
+  String get deleteSelectedWordsTitle;
+
+  /// No description provided for @deleteSelectedWordsMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将从所有单词本中移除选中的 {count} 个单词，是否继续？'**
+  String deleteSelectedWordsMessage(int count);
+
+  /// No description provided for @wordsDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已删除选中的单词'**
+  String get wordsDeleted;
+
+  /// No description provided for @wordCreateTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建单词'**
+  String get wordCreateTitle;
+
+  /// No description provided for @wordEditTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑单词'**
+  String get wordEditTitle;
+
+  /// No description provided for @wordKannjiLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'汉字'**
+  String get wordKannjiLabel;
+
+  /// No description provided for @wordKanaLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'假名'**
+  String get wordKanaLabel;
+
+  /// No description provided for @wordAccentLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'音调'**
+  String get wordAccentLabel;
+
+  /// No description provided for @wordMeaningLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'释义'**
+  String get wordMeaningLabel;
+
+  /// No description provided for @wordNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'备注'**
+  String get wordNoteLabel;
+
+  /// No description provided for @wordKannjiHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 食べる'**
+  String get wordKannjiHint;
+
+  /// No description provided for @wordKanaHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 たべる'**
+  String get wordKanaHint;
+
+  /// No description provided for @wordAccentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'数字，可留空'**
+  String get wordAccentHint;
+
+  /// No description provided for @wordMeaningHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 吃'**
+  String get wordMeaningHint;
+
+  /// No description provided for @wordNoteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'可选备注'**
+  String get wordNoteHint;
+
+  /// No description provided for @validationKanaRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入假名'**
+  String get validationKanaRequired;
+
+  /// No description provided for @validationMeaningRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入释义'**
+  String get validationMeaningRequired;
+
+  /// No description provided for @validationAccentInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'音调需为整数'**
+  String get validationAccentInvalid;
+
+  /// No description provided for @wordCreateGlobalHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建单词不会自动加入普通单词本；它会出现在默认单词本中。'**
+  String get wordCreateGlobalHint;
+
+  /// No description provided for @wordEditGlobalHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改会影响该单词在所有单词本中的显示。'**
+  String get wordEditGlobalHint;
+
+  /// No description provided for @addWordAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加单词'**
+  String get addWordAction;
+
+  /// No description provided for @wordManagementHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'长按单词或点击右侧菜单可管理单词；编辑单词内容会影响所有单词本。'**
+  String get wordManagementHint;
+
+  /// No description provided for @wordActionsSheetTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词操作'**
+  String get wordActionsSheetTitle;
+
+  /// No description provided for @editWordContentAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑单词内容'**
+  String get editWordContentAction;
+
+  /// No description provided for @addToOtherNotebookAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加到其他单词本'**
+  String get addToOtherNotebookAction;
+
+  /// No description provided for @removeFromCurrentNotebookAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'从当前单词本移除'**
+  String get removeFromCurrentNotebookAction;
+
+  /// No description provided for @removeWordFromNotebookTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除单词'**
+  String get removeWordFromNotebookTitle;
+
+  /// No description provided for @removeWordFromNotebookMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将把该单词从《{notebook}》中移除，单词本身和其他单词本中的关联不会删除。'**
+  String removeWordFromNotebookMessage(String notebook);
+
+  /// No description provided for @wordRemovedFromNotebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'已从当前单词本移除'**
+  String get wordRemovedFromNotebook;
+
+  /// No description provided for @addToNotebookSheetTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加到其他单词本'**
+  String get addToNotebookSheetTitle;
+
+  /// No description provided for @addToNotebookHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只新增关联，不会从当前单词本移除。'**
+  String get addToNotebookHint;
+
+  /// No description provided for @addToNotebookEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可添加的单词本'**
+  String get addToNotebookEmptyTitle;
+
+  /// No description provided for @addToNotebookEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'该单词已在所有可用单词本中，或还没有其他普通单词本。'**
+  String get addToNotebookEmptyDescription;
+
+  /// No description provided for @wordAssociationRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法添加：该单词可能已在目标单词本中，或目标单词本不可用。'**
+  String get wordAssociationRejected;
+
+  /// No description provided for @wordAddedToNotebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'已添加到《{notebook}》'**
+  String wordAddedToNotebook(String notebook);
+
+  /// No description provided for @wordAlreadyInNotebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'该单词已在目标单词本中'**
+  String get wordAlreadyInNotebook;
+
+  /// No description provided for @wordCreateAndAddHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存后会创建该单词并加入《{notebook}》。单词本身仍是全局实体，可同时属于多个单词本。'**
+  String wordCreateAndAddHint(String notebook);
+
+  /// No description provided for @wordCreatePendingAssociationHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词已创建，但尚未加入单词本；再次点击保存只会重试加入操作。'**
+  String get wordCreatePendingAssociationHint;
+
+  /// No description provided for @wordCreateLookupPendingHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词可能已创建；再次点击保存会重试查找并加入单词本。'**
+  String get wordCreateLookupPendingHint;
+
+  /// No description provided for @wordAccentChip.
+  ///
+  /// In zh, this message translates to:
+  /// **'音调 {accent}'**
+  String wordAccentChip(int accent);
+
+  /// No description provided for @practicePageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'学习'**
+  String get practicePageTitle;
+
+  /// No description provided for @practiceIntroTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地练习'**
+  String get practiceIntroTitle;
+
+  /// No description provided for @practiceIntroDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'题目、答案判断和学习进度都在本机完成，不会提交到服务器。'**
+  String get practiceIntroDescription;
+
+  /// No description provided for @practiceScopeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'学习范围'**
+  String get practiceScopeLabel;
+
+  /// No description provided for @practiceScopePlaceholder.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择单词本'**
+  String get practiceScopePlaceholder;
+
+  /// No description provided for @practiceScopeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'从服务器加载单词本后选择'**
+  String get practiceScopeHint;
+
+  /// No description provided for @practiceDirectionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'练习方向'**
+  String get practiceDirectionLabel;
+
+  /// No description provided for @practiceDirectionKana.
+  ///
+  /// In zh, this message translates to:
+  /// **'释义 → 假名'**
+  String get practiceDirectionKana;
+
+  /// No description provided for @practiceDirectionKannji.
+  ///
+  /// In zh, this message translates to:
+  /// **'释义 → 汉字'**
+  String get practiceDirectionKannji;
+
+  /// No description provided for @startPracticeAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始学习'**
+  String get startPracticeAction;
+
+  /// No description provided for @practiceComingSoonDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'取词、出题和判分将在后续阶段接入。'**
+  String get practiceComingSoonDescription;
+
+  /// No description provided for @settingsAccountSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号'**
+  String get settingsAccountSectionTitle;
+
+  /// No description provided for @apiBaseUrlLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'API 地址'**
+  String get apiBaseUrlLabel;
+
+  /// No description provided for @savedCredentialsDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录页会自动填充最近一次成功登录的账号和密码。'**
+  String get savedCredentialsDescription;
+
+  /// No description provided for @clearSavedCredentialsAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除已保存的账号密码'**
+  String get clearSavedCredentialsAction;
+
+  /// No description provided for @clearSavedCredentialsConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除已保存的账号密码'**
+  String get clearSavedCredentialsConfirmTitle;
+
+  /// No description provided for @clearSavedCredentialsConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除后，登录页将不再自动填充账号和密码。'**
+  String get clearSavedCredentialsConfirmMessage;
+
+  /// No description provided for @credentialsCleared.
+  ///
+  /// In zh, this message translates to:
+  /// **'已清除保存的账号密码'**
+  String get credentialsCleared;
+
+  /// No description provided for @credentialsClearFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除失败，请重试'**
+  String get credentialsClearFailed;
+
+  /// No description provided for @changeServerAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改服务器'**
+  String get changeServerAction;
+
+  /// No description provided for @changeServerWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改服务器地址会退出当前账号，并需要重新登录。'**
+  String get changeServerWarning;
+
+  /// No description provided for @featureComingSoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'该功能将在后续版本提供'**
+  String get featureComingSoon;
+
+  /// No description provided for @languageSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'语言'**
+  String get languageSectionTitle;
+
+  /// No description provided for @languageChinese.
+  ///
+  /// In zh, this message translates to:
+  /// **'简体中文'**
+  String get languageChinese;
+
+  /// No description provided for @languageMoreComing.
+  ///
+  /// In zh, this message translates to:
+  /// **'更多语言将在后续版本提供'**
+  String get languageMoreComing;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['zh'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      return AppLocalizationsZh();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

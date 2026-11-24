@@ -1,3 +1,6 @@
-// TODO(项目骨架): 应用常量（默认端口、超时等）
-//
-// 约定见 docs/项目设计约定.md
+/// Application-wide constants.
+abstract final class AppConstants {
+  /// Virtual default notebook id. It is only rendered when the backend returns
+  /// it; the UI must never inject it before the response.
+  static const int kDefaultNotebookId = -1;
+}

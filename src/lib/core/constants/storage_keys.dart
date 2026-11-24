@@ -1,3 +1,16 @@
-// TODO(项目骨架): 本地存储键名
-//
-// 约定见 docs/项目设计约定.md
+/// Local storage keys for non-sensitive application configuration.
+abstract final class StorageKeys {
+  static const String serverHost = 'server_host';
+  static const String serverPort = 'server_port';
+  static const String serverUseHttps = 'server_use_https';
+
+  static const String authToken = 'auth_token';
+  static const String authUserId = 'auth_user_id';
+  static const String authUserType = 'auth_user_type';
+  static const String authExpiresAt = 'auth_expires_at';
+  static const String authServerIdentity = 'auth_server_identity';
+
+  static const String savedUsername = 'saved_username';
+  static const String savedPassword = 'saved_password';
+  static const String savedServerIdentity = 'saved_server_identity';
+}

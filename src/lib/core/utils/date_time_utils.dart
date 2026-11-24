@@ -1,3 +1,12 @@
-// TODO(项目骨架): UTC 时间与过期判断
-//
-// 约定见 docs/项目设计约定.md
+import 'package:intl/intl.dart';
+
+/// Date/time formatting helpers.
+///
+/// Views display device-local time; the API stores UTC.
+abstract final class DateTimeUtils {
+  static final DateFormat _localDateTime = DateFormat('yyyy-MM-dd HH:mm');
+
+  static String formatLocalDateTime(DateTime value) {
+    return _localDateTime.format(value.toLocal());
+  }
+}

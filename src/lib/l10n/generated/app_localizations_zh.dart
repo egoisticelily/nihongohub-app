@@ -1,0 +1,617 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appName => 'NihongoHub';
+
+  @override
+  String get copyrightNotice => '© 2026 TsukasaSakuraochi';
+
+  @override
+  String get loginSubtitle => '登录以继续你的日语学习';
+
+  @override
+  String get serverSettingsTooltip => '服务器设置';
+
+  @override
+  String get serverSettingsSaved => '服务器设置已保存';
+
+  @override
+  String get serverSettingsLoadFailed => '读取服务器设置失败，请重试';
+
+  @override
+  String get serverSettingsSaveFailed => '保存服务器设置失败，请重试';
+
+  @override
+  String get serverRequired => '请先配置服务器地址';
+
+  @override
+  String get loginTitle => '账号登录';
+
+  @override
+  String get loginDescription => '使用你的 NihongoHub 账号继续';
+
+  @override
+  String get usernameLabel => '用户名';
+
+  @override
+  String get usernameHint => '请输入用户名';
+
+  @override
+  String get passwordLabel => '密码';
+
+  @override
+  String get passwordHint => '请输入密码';
+
+  @override
+  String get showPasswordTooltip => '显示密码';
+
+  @override
+  String get hidePasswordTooltip => '隐藏密码';
+
+  @override
+  String get loginButton => '登录';
+
+  @override
+  String get loginBlockedByServer => '配置服务器后才能登录';
+
+  @override
+  String get serverConfigured => '服务器已配置';
+
+  @override
+  String get serverNotConfigured => '服务器未配置';
+
+  @override
+  String get serverSettingsHint => '点击设置可修改服务器地址';
+
+  @override
+  String get serverSetupHint => '请先填写 NihongoHub 服务器地址';
+
+  @override
+  String get settingsAction => '设置';
+
+  @override
+  String get goToSettingsAction => '去设置';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get serverSectionTitle => '服务器';
+
+  @override
+  String get serverSectionDescription => '配置 NihongoHub 后端地址，保存后返回登录页';
+
+  @override
+  String get serverHostLabel => '服务器地址';
+
+  @override
+  String get serverHostHint => '例如 192.168.1.10 或 api.example.com';
+
+  @override
+  String get serverPortLabel => '端口';
+
+  @override
+  String get serverPortHint => '留空使用默认端口（443 / 80）';
+
+  @override
+  String get enableHttps => '启用 HTTPS';
+
+  @override
+  String get httpsEnabledHint => '使用加密连接（推荐）';
+
+  @override
+  String get httpEnabledHint => '使用明文 HTTP 连接';
+
+  @override
+  String get httpWarning => 'HTTP 为明文传输，仅建议在本地或测试环境使用。';
+
+  @override
+  String get finalAddressLabel => '最终地址';
+
+  @override
+  String get finalAddressEmpty => '填写服务器地址后显示最终地址';
+
+  @override
+  String get saveButton => '保存';
+
+  @override
+  String get validationHostRequired => '请输入服务器地址';
+
+  @override
+  String get validationHostInvalid => '请输入域名或 IP，不要包含协议、路径或空格';
+
+  @override
+  String get validationPortInvalid => '端口需为 1–65535 的整数';
+
+  @override
+  String get validationUsernameRequired => '请输入用户名';
+
+  @override
+  String get validationPasswordRequired => '请输入密码';
+
+  @override
+  String get authErrorNetwork => '无法连接服务器，请检查网络或服务器地址';
+
+  @override
+  String get authErrorTimeout => '连接超时，请检查网络或服务器地址';
+
+  @override
+  String get authErrorTls => 'HTTPS 证书校验失败；如为本地测试环境，可尝试使用 HTTP';
+
+  @override
+  String get authErrorInvalidCredentials => '用户名或密码错误，或账号已被禁用';
+
+  @override
+  String get authErrorUnauthorized => '登录状态已失效，请重新登录';
+
+  @override
+  String get authErrorBadRequest => '请求内容有误，请检查输入';
+
+  @override
+  String get authErrorServer => '服务器暂时不可用，请稍后重试';
+
+  @override
+  String get authErrorEndpoint => '服务器未提供预期的接口，请检查服务器地址';
+
+  @override
+  String get authErrorInvalidResponse => '服务器返回了无法识别的数据，请检查服务器地址';
+
+  @override
+  String get authErrorStorage => '保存登录状态失败，请重试';
+
+  @override
+  String get authErrorUnknown => '发生未知错误，请稍后重试';
+
+  @override
+  String get restoringSession => '正在恢复登录状态';
+
+  @override
+  String get accountUserIdLabel => '用户 ID';
+
+  @override
+  String get accountUserTypeLabel => '用户类型';
+
+  @override
+  String get accountTokenExpiresLabel => 'Token 有效期至';
+
+  @override
+  String get userTypeAdmin => '管理员';
+
+  @override
+  String get userTypeUser => '普通用户';
+
+  @override
+  String get userTypeUnknown => '未知';
+
+  @override
+  String get logoutButton => '退出登录';
+
+  @override
+  String get logoutConfirmTitle => '退出登录';
+
+  @override
+  String get logoutConfirmMessage => '将清除本地保存的登录状态，下次使用需要重新登录。';
+
+  @override
+  String get cancelAction => '取消';
+
+  @override
+  String get confirmAction => '确认';
+
+  @override
+  String get notebooksTabLabel => '单词本';
+
+  @override
+  String get practiceTabLabel => '学习';
+
+  @override
+  String get settingsTabLabel => '设置';
+
+  @override
+  String get batchSelectAction => '批量选择';
+
+  @override
+  String get defaultNotebookTitle => '默认单词本';
+
+  @override
+  String get readOnlyLabel => '只读';
+
+  @override
+  String get notebooksPageTitle => '单词本';
+
+  @override
+  String get newNotebookAction => '新建单词本';
+
+  @override
+  String get tagFilterTitle => '标签筛选';
+
+  @override
+  String get tagFilterEmptyHint => '加载单词本后会显示已有标签';
+
+  @override
+  String get allTagsLabel => '全部';
+
+  @override
+  String get tagsLabel => '标签';
+
+  @override
+  String get notebookNoteLabel => '备注';
+
+  @override
+  String get notebooksEmptyTitle => '还没有单词本';
+
+  @override
+  String get notebooksEmptyDescription => '从服务器加载单词本后，它们会显示在这里。';
+
+  @override
+  String get notebookWordsSectionTitle => '单词列表';
+
+  @override
+  String get notebookWordsEmptyTitle => '该单词本还没有单词';
+
+  @override
+  String get notebookWordsEmptyDescription => '点击“添加单词”创建并加入该单词本。';
+
+  @override
+  String get virtualNotebookReadOnlyHint =>
+      '默认单词本为只读容器，不能修改名称、备注、标签或删除。单词列表会从服务器实时查询；单词本身可编辑，并可添加到其他普通单词本，默认本不能作为添加目标。';
+
+  @override
+  String notebooksSelectedCount(int count) {
+    return '已选择 $count 项';
+  }
+
+  @override
+  String get selectAllAction => '全选';
+
+  @override
+  String get exitSelectionAction => '退出选择';
+
+  @override
+  String get deleteAction => '删除';
+
+  @override
+  String get editAction => '编辑';
+
+  @override
+  String get editNotebookAction => '编辑单词本';
+
+  @override
+  String get moreActionsLabel => '更多操作';
+
+  @override
+  String get notebookFilterEmptyTitle => '没有匹配的单词本';
+
+  @override
+  String get notebookFilterEmptyDescription => '尝试清除标签筛选。';
+
+  @override
+  String get clearFilterAction => '清除筛选';
+
+  @override
+  String get notebookDeleteConfirmTitle => '删除单词本';
+
+  @override
+  String get notebookDeleteConfirmMessage => '将删除该单词本，是否继续？';
+
+  @override
+  String get notebookDeleted => '单词本已删除';
+
+  @override
+  String get deleteSelectedNotebooksTitle => '批量删除单词本';
+
+  @override
+  String deleteSelectedNotebooksMessage(int count) {
+    return '将删除选中的 $count 个单词本，是否继续？';
+  }
+
+  @override
+  String get notebooksDeleted => '已删除选中的单词本';
+
+  @override
+  String get notebookCreateTitle => '新建单词本';
+
+  @override
+  String get notebookEditTitle => '编辑单词本';
+
+  @override
+  String get notebookFieldsHint => '名称和备注由你填写；标签由系统维护，不能手动修改。';
+
+  @override
+  String get notebookNameLabel => '名称';
+
+  @override
+  String get notebookNameHint => '例如 N5 单词';
+
+  @override
+  String get notebookNoteHint => '可选，用于说明这个单词本';
+
+  @override
+  String get notebookNoTagsLabel => '无标签';
+
+  @override
+  String get validationNotebookNameRequired => '请输入单词本名称';
+
+  @override
+  String get batchDeleteFailedTitle => '部分项目删除失败';
+
+  @override
+  String batchDeleteFailedDescription(int count) {
+    return '$count 个项目未能删除，请稍后重试。';
+  }
+
+  @override
+  String batchDeleteFailedItem(int id) {
+    return 'ID $id：删除失败';
+  }
+
+  @override
+  String get batchDeleteFailedUnknownItem => '有项目删除失败';
+
+  @override
+  String get retryAction => '重试';
+
+  @override
+  String wordsSelectedCount(int count) {
+    return '已选择 $count 个单词';
+  }
+
+  @override
+  String get newWordAction => '新建单词';
+
+  @override
+  String get wordGlobalSearchLabel => '全局搜索';
+
+  @override
+  String get wordSearchHint => '搜索汉字、假名或释义';
+
+  @override
+  String get clearSearchAction => '清除搜索';
+
+  @override
+  String get wordGlobalEffectHint => '单词是全局实体；修改或删除会影响所有单词本；添加到其他单词本不会移除当前关联。';
+
+  @override
+  String wordPartialLoadWarning(int count) {
+    return '部分单词未能加载（$count 项）';
+  }
+
+  @override
+  String get wordSearchEmptyTitle => '没有匹配的单词';
+
+  @override
+  String get wordSearchEmptyDescription => '尝试更换关键词。';
+
+  @override
+  String get wordsEmptyTitle => '还没有单词';
+
+  @override
+  String get wordsEmptyDescription => '新建第一个单词后，它会显示在这里。';
+
+  @override
+  String get wordNotInNotebook => '未加入普通单词本';
+
+  @override
+  String get deleteWordConfirmTitle => '删除单词';
+
+  @override
+  String get deleteWordConfirmMessage => '该操作会从所有单词本中移除该单词，是否继续？';
+
+  @override
+  String get wordDeleted => '单词已删除';
+
+  @override
+  String get deleteSelectedWordsTitle => '批量删除单词';
+
+  @override
+  String deleteSelectedWordsMessage(int count) {
+    return '将从所有单词本中移除选中的 $count 个单词，是否继续？';
+  }
+
+  @override
+  String get wordsDeleted => '已删除选中的单词';
+
+  @override
+  String get wordCreateTitle => '新建单词';
+
+  @override
+  String get wordEditTitle => '编辑单词';
+
+  @override
+  String get wordKannjiLabel => '汉字';
+
+  @override
+  String get wordKanaLabel => '假名';
+
+  @override
+  String get wordAccentLabel => '音调';
+
+  @override
+  String get wordMeaningLabel => '释义';
+
+  @override
+  String get wordNoteLabel => '备注';
+
+  @override
+  String get wordKannjiHint => '例如 食べる';
+
+  @override
+  String get wordKanaHint => '例如 たべる';
+
+  @override
+  String get wordAccentHint => '数字，可留空';
+
+  @override
+  String get wordMeaningHint => '例如 吃';
+
+  @override
+  String get wordNoteHint => '可选备注';
+
+  @override
+  String get validationKanaRequired => '请输入假名';
+
+  @override
+  String get validationMeaningRequired => '请输入释义';
+
+  @override
+  String get validationAccentInvalid => '音调需为整数';
+
+  @override
+  String get wordCreateGlobalHint => '新建单词不会自动加入普通单词本；它会出现在默认单词本中。';
+
+  @override
+  String get wordEditGlobalHint => '修改会影响该单词在所有单词本中的显示。';
+
+  @override
+  String get addWordAction => '添加单词';
+
+  @override
+  String get wordManagementHint => '长按单词或点击右侧菜单可管理单词；编辑单词内容会影响所有单词本。';
+
+  @override
+  String get wordActionsSheetTitle => '单词操作';
+
+  @override
+  String get editWordContentAction => '编辑单词内容';
+
+  @override
+  String get addToOtherNotebookAction => '添加到其他单词本';
+
+  @override
+  String get removeFromCurrentNotebookAction => '从当前单词本移除';
+
+  @override
+  String get removeWordFromNotebookTitle => '移除单词';
+
+  @override
+  String removeWordFromNotebookMessage(String notebook) {
+    return '将把该单词从《$notebook》中移除，单词本身和其他单词本中的关联不会删除。';
+  }
+
+  @override
+  String get wordRemovedFromNotebook => '已从当前单词本移除';
+
+  @override
+  String get addToNotebookSheetTitle => '添加到其他单词本';
+
+  @override
+  String get addToNotebookHint => '只新增关联，不会从当前单词本移除。';
+
+  @override
+  String get addToNotebookEmptyTitle => '没有可添加的单词本';
+
+  @override
+  String get addToNotebookEmptyDescription => '该单词已在所有可用单词本中，或还没有其他普通单词本。';
+
+  @override
+  String get wordAssociationRejected => '无法添加：该单词可能已在目标单词本中，或目标单词本不可用。';
+
+  @override
+  String wordAddedToNotebook(String notebook) {
+    return '已添加到《$notebook》';
+  }
+
+  @override
+  String get wordAlreadyInNotebook => '该单词已在目标单词本中';
+
+  @override
+  String wordCreateAndAddHint(String notebook) {
+    return '保存后会创建该单词并加入《$notebook》。单词本身仍是全局实体，可同时属于多个单词本。';
+  }
+
+  @override
+  String get wordCreatePendingAssociationHint =>
+      '单词已创建，但尚未加入单词本；再次点击保存只会重试加入操作。';
+
+  @override
+  String get wordCreateLookupPendingHint => '单词可能已创建；再次点击保存会重试查找并加入单词本。';
+
+  @override
+  String wordAccentChip(int accent) {
+    return '音调 $accent';
+  }
+
+  @override
+  String get practicePageTitle => '学习';
+
+  @override
+  String get practiceIntroTitle => '本地练习';
+
+  @override
+  String get practiceIntroDescription => '题目、答案判断和学习进度都在本机完成，不会提交到服务器。';
+
+  @override
+  String get practiceScopeLabel => '学习范围';
+
+  @override
+  String get practiceScopePlaceholder => '选择单词本';
+
+  @override
+  String get practiceScopeHint => '从服务器加载单词本后选择';
+
+  @override
+  String get practiceDirectionLabel => '练习方向';
+
+  @override
+  String get practiceDirectionKana => '释义 → 假名';
+
+  @override
+  String get practiceDirectionKannji => '释义 → 汉字';
+
+  @override
+  String get startPracticeAction => '开始学习';
+
+  @override
+  String get practiceComingSoonDescription => '取词、出题和判分将在后续阶段接入。';
+
+  @override
+  String get settingsAccountSectionTitle => '账号';
+
+  @override
+  String get apiBaseUrlLabel => 'API 地址';
+
+  @override
+  String get savedCredentialsDescription => '登录页会自动填充最近一次成功登录的账号和密码。';
+
+  @override
+  String get clearSavedCredentialsAction => '清除已保存的账号密码';
+
+  @override
+  String get clearSavedCredentialsConfirmTitle => '清除已保存的账号密码';
+
+  @override
+  String get clearSavedCredentialsConfirmMessage => '清除后，登录页将不再自动填充账号和密码。';
+
+  @override
+  String get credentialsCleared => '已清除保存的账号密码';
+
+  @override
+  String get credentialsClearFailed => '清除失败，请重试';
+
+  @override
+  String get changeServerAction => '修改服务器';
+
+  @override
+  String get changeServerWarning => '修改服务器地址会退出当前账号，并需要重新登录。';
+
+  @override
+  String get featureComingSoon => '该功能将在后续版本提供';
+
+  @override
+  String get languageSectionTitle => '语言';
+
+  @override
+  String get languageChinese => '简体中文';
+
+  @override
+  String get languageMoreComing => '更多语言将在后续版本提供';
+}
