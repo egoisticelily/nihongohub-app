@@ -151,6 +151,30 @@ class AuthController extends Notifier<AuthState> {
     }
   }
 
+  /// Changes the current password, updates the saved credential and forces a
+  /// fresh login by clearing the local token.
+  Future<void> changePassword({required String newPassword}) async {
+    final session = state.session;
+    if (session == null) {
+      throw const AppException(AppErrorType.authentication);
+    }
+
+    await ref
+        .read(authServiceProvider)
+        .changePassword(session: session, newPassword: newPassword);
+    await logout();
+  }
+
+  Future<SavedCredentials?> loadSavedCredentialsForSession() {
+    final session = state.session;
+    if (session == null) {
+      return Future.value(null);
+    }
+    return ref
+        .read(authServiceProvider)
+        .loadSavedCredentialsForSession(session);
+  }
+
   Future<SavedCredentials?> loadSavedCredentials(ServerConfig config) {
     return ref.read(authServiceProvider).loadSavedCredentials(config);
   }

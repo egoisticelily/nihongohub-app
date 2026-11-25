@@ -135,7 +135,7 @@ class VocabularyNotebookRepository {
       body: RequestBuilder.withToken(
         session.token,
         data: <String, Object?>{
-          'noteBooks': filtered
+          'notebooks': filtered
               .map((id) => <String, Object?>{'id': id})
               .toList(),
         },

@@ -97,71 +97,46 @@ class _ServerConfigFormState extends State<ServerConfigForm> {
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: 12,
+            Text(
+              l10n.serverProtocolLabel,
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
               ),
-              decoration: BoxDecoration(
-                color: AppColors.fieldFill,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: (_useHttps ? AppColors.primary : AppColors.warning)
-                          .withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                    ),
-                    child: Icon(
-                      _useHttps
-                          ? Icons.lock_outline_rounded
-                          : Icons.lock_open_rounded,
-                      color: _useHttps ? AppColors.primary : AppColors.warning,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm + 2),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.enableHttps,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _useHttps
-                              ? l10n.httpsEnabledHint
-                              : l10n.httpEnabledHint,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Switch(
-                    value: _useHttps,
-                    onChanged: _isSaving
-                        ? null
-                        : (value) {
-                            setState(() {
-                              _useHttps = value;
-                            });
-                          },
-                  ),
-                ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(
+                  value: true,
+                  label: Text(l10n.serverProtocolHttps),
+                  icon: const Icon(Icons.lock_outline_rounded),
+                ),
+                ButtonSegment(
+                  value: false,
+                  label: Text(l10n.serverProtocolHttp),
+                  icon: const Icon(Icons.lock_open_rounded),
+                ),
+              ],
+              selected: <bool>{_useHttps},
+              onSelectionChanged: _isSaving
+                  ? null
+                  : (values) {
+                      if (values.isNotEmpty) {
+                        setState(() {
+                          _useHttps = values.first;
+                        });
+                      }
+                    },
+              showSelectedIcon: false,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _useHttps ? l10n.httpsEnabledHint : l10n.httpEnabledHint,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
               ),
             ),
             AnimatedCrossFade(

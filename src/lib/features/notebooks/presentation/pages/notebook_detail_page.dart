@@ -250,6 +250,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
                 child: WordCard(
                   word: word,
+                  showNotInNotebookHint: _isVirtual,
                   selectionMode: _selectionMode,
                   selected: _selectedIds.contains(word.id),
                   selectable: _isVirtual,

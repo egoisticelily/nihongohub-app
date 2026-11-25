@@ -58,7 +58,7 @@ class WordRepository {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final response = await _client.post(
       baseUrl: session.apiBaseUrl,
@@ -92,7 +92,7 @@ class WordRepository {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final response = await _client.post(
       baseUrl: session.apiBaseUrl,

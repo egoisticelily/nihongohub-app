@@ -135,7 +135,7 @@ class FakeVocabularyNotebookService extends VocabularyNotebookService {
     required AuthSession session,
     required Notebook notebook,
     required String name,
-    required String? note,
+    String? note,
   }) async {
     final index = notebooks.indexWhere((item) => item.id == notebook.id);
     if (index < 0) {
@@ -246,7 +246,7 @@ class FakeWordService extends WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final id = _nextId();
     words.add(
@@ -269,7 +269,7 @@ class FakeWordService extends WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final normalizedKannji = _normalize(kannji);
     final normalizedKana = kana.trim();
@@ -305,7 +305,7 @@ class FakeWordService extends WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final index = words.indexWhere((word) => word.id == id);
     if (index < 0) {

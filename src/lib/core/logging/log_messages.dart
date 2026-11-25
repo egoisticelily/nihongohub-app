@@ -20,6 +20,12 @@ abstract final class AppLogMessages {
   static const String loginFailed = 'Login failed';
   static const String loginSessionSaved =
       'Login session saved to secure storage';
+  static const String passwordChangeSucceeded = 'Password changed';
+  static const String passwordChangeFailed = 'Password change failed';
+  static const String savedPasswordUpdatedAfterChange =
+      'Saved password updated after password change';
+  static const String savedPasswordUpdateAfterChangeFailed =
+      'Failed to update saved password after password change';
 
   static const String sessionRestoreFailed =
       'Failed to restore authentication session';

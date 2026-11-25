@@ -19,6 +19,39 @@ class _SearchWordRepository extends WordRepository {
   }
 }
 
+class _CapturingWordRepository extends WordRepository {
+  _CapturingWordRepository() : super(client: ApiClient());
+
+  String? createdNote;
+  String? updatedNote;
+
+  @override
+  Future<int?> create({
+    required AuthSession session,
+    required String? kannji,
+    required String kana,
+    required int? akusennto,
+    required String meaning,
+    String? note,
+  }) async {
+    createdNote = note;
+    return 1;
+  }
+
+  @override
+  Future<void> update({
+    required AuthSession session,
+    required int id,
+    required String? kannji,
+    required String kana,
+    required int? akusennto,
+    required String meaning,
+    String? note,
+  }) async {
+    updatedNote = note;
+  }
+}
+
 void main() {
   final session = AuthSession(
     token: 'token',
@@ -79,5 +112,30 @@ void main() {
       ),
       throwsA(isA<AppException>()),
     );
+  });
+
+  test('blank or omitted word notes are sent as null', () async {
+    final repository = _CapturingWordRepository();
+    final service = WordService(repository: repository);
+
+    await service.create(
+      session: session,
+      kannji: null,
+      kana: 'かな',
+      akusennto: null,
+      meaning: '假名',
+    );
+    expect(repository.createdNote, isNull);
+
+    await service.update(
+      session: session,
+      id: 1,
+      kannji: null,
+      kana: 'かな',
+      akusennto: null,
+      meaning: '假名',
+      note: '   ',
+    );
+    expect(repository.updatedNote, isNull);
   });
 }

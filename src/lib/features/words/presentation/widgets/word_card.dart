@@ -15,6 +15,7 @@ class WordCard extends StatelessWidget {
   const WordCard({
     super.key,
     required this.word,
+    this.showNotInNotebookHint = true,
     this.selectionMode = false,
     this.selected = false,
     this.selectable = false,
@@ -24,6 +25,11 @@ class WordCard extends StatelessWidget {
   });
 
   final Word word;
+
+  /// Shows "not in a normal notebook" only when the word has no real notebook
+  /// associations. Normal notebook details pass false because membership is
+  /// implied by the page itself.
+  final bool showNotInNotebookHint;
   final bool selectionMode;
   final bool selected;
   final bool selectable;
@@ -44,6 +50,8 @@ class WordCard extends StatelessWidget {
       notebookTagsSet.addAll(notebook.tags);
     }
     final notebookTags = notebookTagsSet.toList()..sort();
+    final showNotInNotebook =
+        showNotInNotebookHint && word.vocabularynotebooks.isEmpty;
     final hasActions = !selectionMode && onManage != null;
 
     return GestureDetector(
@@ -140,7 +148,7 @@ class WordCard extends StatelessWidget {
                     ),
                   ],
                   const SizedBox(height: AppSpacing.sm),
-                  if (notebookTags.isEmpty)
+                  if (showNotInNotebook)
                     Text(
                       l10n.wordNotInNotebook,
                       style: const TextStyle(
@@ -148,7 +156,7 @@ class WordCard extends StatelessWidget {
                         fontSize: 11,
                       ),
                     )
-                  else
+                  else if (notebookTags.isNotEmpty)
                     Wrap(
                       spacing: 6,
                       runSpacing: 6,

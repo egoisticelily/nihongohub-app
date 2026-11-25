@@ -136,7 +136,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get validationUsernameRequired => '请输入用户名';
 
   @override
-  String get validationPasswordRequired => '请输入密码';
+  String get validationPasswordRequired => '请输入新密码';
 
   @override
   String get authErrorNetwork => '无法连接服务器，请检查网络或服务器地址';
@@ -454,7 +454,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wordMeaningHint => '例如 吃';
 
   @override
-  String get wordNoteHint => '可选备注';
+  String get wordNoteHint => '可选，留空即可';
 
   @override
   String get validationKanaRequired => '请输入假名';
@@ -598,10 +598,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String get credentialsClearFailed => '清除失败，请重试';
 
   @override
+  String get changePasswordAction => '修改密码';
+
+  @override
+  String get passwordChangePageTitle => '修改密码';
+
+  @override
+  String get passwordChangeInfo => '修改成功后需要使用新密码重新登录；已保存的密码会同步更新。';
+
+  @override
+  String get newPasswordLabel => '新密码';
+
+  @override
+  String get newPasswordHint => '至少 8 位';
+
+  @override
+  String get confirmNewPasswordLabel => '确认新密码';
+
+  @override
+  String get confirmNewPasswordHint => '再次输入新密码';
+
+  @override
+  String get validationPasswordMinLength => '密码至少 8 位';
+
+  @override
+  String get validationPasswordMismatch => '两次输入的密码不一致';
+
+  @override
+  String get validationPasswordSameAsOld => '新密码不能与原密码相同';
+
+  @override
+  String get passwordChangeRejected => '新密码不符合要求，请检查后重试';
+
+  @override
+  String get passwordChangedPleaseLogin => '密码已修改，请使用新密码重新登录';
+
+  @override
+  String get serverProtocolLabel => '连接协议';
+
+  @override
+  String get serverProtocolHttps => 'HTTPS';
+
+  @override
+  String get serverProtocolHttp => 'HTTP';
+
+  @override
   String get changeServerAction => '修改服务器';
 
   @override
   String get changeServerWarning => '修改服务器地址会退出当前账号，并需要重新登录。';
+
+  @override
+  String get serverChangedPleaseLogin => '服务器地址已修改，请重新登录';
 
   @override
   String get featureComingSoon => '该功能将在后续版本提供';

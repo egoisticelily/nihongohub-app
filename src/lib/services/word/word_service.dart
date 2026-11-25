@@ -37,7 +37,7 @@ class WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) {
     final normalizedKana = kana.trim();
     final normalizedMeaning = meaning.trim();
@@ -63,7 +63,7 @@ class WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final normalizedKannji = _normalizeOptional(kannji);
     final normalizedKana = kana.trim();
@@ -99,7 +99,7 @@ class WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) async {
     final createdId = await create(
       session: session,
@@ -129,7 +129,7 @@ class WordService {
     required String kana,
     required int? akusennto,
     required String meaning,
-    required String? note,
+    String? note,
   }) {
     final normalizedKana = kana.trim();
     final normalizedMeaning = meaning.trim();

@@ -1,6 +1,7 @@
 import '../../core/constants/api_constants.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/request_builder.dart';
+import '../models/auth/auth_session.dart';
 import '../models/auth/login_result.dart';
 import '../models/server/server_config.dart';
 
@@ -23,6 +24,25 @@ class AuthRepository {
 
     response.ensureSuccess();
     return LoginResult.fromJson(response.requireDataMap());
+  }
+
+  /// Changes the password of the user bound to [session]'s token.
+  ///
+  /// The endpoint does not accept an old password and only needs the new one.
+  Future<void> changePassword({
+    required AuthSession session,
+    required String newPassword,
+  }) async {
+    final response = await _client.post(
+      baseUrl: session.apiBaseUrl,
+      path: ApiConstants.userPasswordChange,
+      body: RequestBuilder.withToken(
+        session.token,
+        data: <String, Object?>{'password': newPassword},
+      ),
+    );
+
+    response.ensureSuccess();
   }
 
   /// Validates the current session with the heartbeat endpoint.

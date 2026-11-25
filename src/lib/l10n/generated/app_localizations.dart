@@ -349,7 +349,7 @@ abstract class AppLocalizations {
   /// No description provided for @validationPasswordRequired.
   ///
   /// In zh, this message translates to:
-  /// **'请输入密码'**
+  /// **'请输入新密码'**
   String get validationPasswordRequired;
 
   /// No description provided for @authErrorNetwork.
@@ -955,7 +955,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordNoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'可选备注'**
+  /// **'可选，留空即可'**
   String get wordNoteHint;
 
   /// No description provided for @validationKanaRequired.
@@ -1222,6 +1222,96 @@ abstract class AppLocalizations {
   /// **'清除失败，请重试'**
   String get credentialsClearFailed;
 
+  /// No description provided for @changePasswordAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改密码'**
+  String get changePasswordAction;
+
+  /// No description provided for @passwordChangePageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改密码'**
+  String get passwordChangePageTitle;
+
+  /// No description provided for @passwordChangeInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改成功后需要使用新密码重新登录；已保存的密码会同步更新。'**
+  String get passwordChangeInfo;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'新密码'**
+  String get newPasswordLabel;
+
+  /// No description provided for @newPasswordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少 8 位'**
+  String get newPasswordHint;
+
+  /// No description provided for @confirmNewPasswordLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认新密码'**
+  String get confirmNewPasswordLabel;
+
+  /// No description provided for @confirmNewPasswordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次输入新密码'**
+  String get confirmNewPasswordHint;
+
+  /// No description provided for @validationPasswordMinLength.
+  ///
+  /// In zh, this message translates to:
+  /// **'密码至少 8 位'**
+  String get validationPasswordMinLength;
+
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'两次输入的密码不一致'**
+  String get validationPasswordMismatch;
+
+  /// No description provided for @validationPasswordSameAsOld.
+  ///
+  /// In zh, this message translates to:
+  /// **'新密码不能与原密码相同'**
+  String get validationPasswordSameAsOld;
+
+  /// No description provided for @passwordChangeRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'新密码不符合要求，请检查后重试'**
+  String get passwordChangeRejected;
+
+  /// No description provided for @passwordChangedPleaseLogin.
+  ///
+  /// In zh, this message translates to:
+  /// **'密码已修改，请使用新密码重新登录'**
+  String get passwordChangedPleaseLogin;
+
+  /// No description provided for @serverProtocolLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接协议'**
+  String get serverProtocolLabel;
+
+  /// No description provided for @serverProtocolHttps.
+  ///
+  /// In zh, this message translates to:
+  /// **'HTTPS'**
+  String get serverProtocolHttps;
+
+  /// No description provided for @serverProtocolHttp.
+  ///
+  /// In zh, this message translates to:
+  /// **'HTTP'**
+  String get serverProtocolHttp;
+
   /// No description provided for @changeServerAction.
   ///
   /// In zh, this message translates to:
@@ -1233,6 +1323,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'修改服务器地址会退出当前账号，并需要重新登录。'**
   String get changeServerWarning;
+
+  /// No description provided for @serverChangedPleaseLogin.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器地址已修改，请重新登录'**
+  String get serverChangedPleaseLogin;
 
   /// No description provided for @featureComingSoon.
   ///

@@ -3,8 +3,9 @@ import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/errors/app_exception.dart';
+import '../../../../core/errors/error_mapper.dart';
 import '../../../../core/widgets/app_background.dart';
-import '../../../../core/widgets/coming_soon_snackbar.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../data/models/auth/auth_session.dart';
 import '../../../../data/models/server/server_config.dart';
@@ -13,6 +14,7 @@ import '../widgets/account_info_section.dart';
 import '../widgets/language_section.dart';
 import '../widgets/server_config_form.dart';
 import '../widgets/settings_section_card.dart';
+import 'password_change_page.dart';
 
 /// P10 settings page shared by two modes:
 ///
@@ -27,6 +29,7 @@ class SettingsPage extends StatelessWidget {
     this.session,
     this.onLogout,
     this.onClearSavedCredentials,
+    this.onServerChanged,
     this.showBackButton = true,
     this.embedded = false,
   }) : assert(
@@ -39,6 +42,7 @@ class SettingsPage extends StatelessWidget {
   final AuthSession? session;
   final Future<void> Function()? onLogout;
   final Future<void> Function()? onClearSavedCredentials;
+  final Future<void> Function()? onServerChanged;
   final bool showBackButton;
 
   /// When embedded in the tab shell, the shell already paints the shared
@@ -76,8 +80,10 @@ class SettingsPage extends StatelessWidget {
                   ? _buildPreLogin(l10n)
                   : _AuthenticatedSettingsBody(
                       session: session,
+                      configService: configService,
                       onLogout: onLogout,
                       onClearSavedCredentials: onClearSavedCredentials,
+                      onServerChanged: onServerChanged,
                     ),
             ),
           ),
@@ -112,13 +118,17 @@ class SettingsPage extends StatelessWidget {
 class _AuthenticatedSettingsBody extends StatefulWidget {
   const _AuthenticatedSettingsBody({
     required this.session,
+    this.configService,
     this.onLogout,
     this.onClearSavedCredentials,
+    this.onServerChanged,
   });
 
   final AuthSession session;
+  final ServerConfigService? configService;
   final Future<void> Function()? onLogout;
   final Future<void> Function()? onClearSavedCredentials;
+  final Future<void> Function()? onServerChanged;
 
   @override
   State<_AuthenticatedSettingsBody> createState() =>
@@ -189,7 +199,25 @@ class _AuthenticatedSettingsBodyState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AccountInfoSection(session: widget.session),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () {
+              Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const PasswordChangePage()),
+              );
+            },
+            icon: const Icon(Icons.password_rounded, size: 18),
+            label: Text(l10n.changePasswordAction),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 36),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
         Text(
           l10n.savedCredentialsDescription,
           style: const TextStyle(
@@ -272,7 +300,7 @@ class _AuthenticatedSettingsBodyState
         Align(
           alignment: Alignment.centerRight,
           child: TextButton.icon(
-            onPressed: () => showComingSoonSnackBar(context),
+            onPressed: () => _changeServer(context, l10n),
             icon: const Icon(Icons.edit_outlined, size: 18),
             label: Text(l10n.changeServerAction),
           ),
@@ -331,6 +359,70 @@ class _AuthenticatedSettingsBodyState
         return;
       }
       _showMessage(context, l10n.credentialsClearFailed);
+    }
+  }
+
+  Future<void> _changeServer(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
+    final configService = widget.configService;
+    if (configService == null) {
+      return;
+    }
+
+    final confirmed = await showConfirmDialog(
+      context: context,
+      title: l10n.changeServerAction,
+      message: l10n.changeServerWarning,
+      confirmLabel: l10n.confirmAction,
+      cancelLabel: l10n.cancelAction,
+      isDestructive: true,
+    );
+    if (confirmed != true || !context.mounted) {
+      return;
+    }
+
+    ServerConfig? currentConfig;
+    try {
+      currentConfig = await configService.load();
+    } on AppException catch (error) {
+      if (!context.mounted) {
+        return;
+      }
+      _showMessage(context, ErrorMapper.userMessage(error, l10n));
+      return;
+    } catch (_) {
+      if (!context.mounted) {
+        return;
+      }
+      _showMessage(context, l10n.serverSettingsLoadFailed);
+      return;
+    }
+    if (!context.mounted) {
+      return;
+    }
+
+    final result = await Navigator.of(context).push<ServerConfig>(
+      MaterialPageRoute(
+        builder: (_) => SettingsPage(
+          initialConfig: currentConfig,
+          configService: configService,
+        ),
+      ),
+    );
+    if (result == null || !context.mounted) {
+      return;
+    }
+    if (result.serverIdentity == widget.session.serverIdentity) {
+      _showMessage(context, l10n.serverSettingsSaved);
+      return;
+    }
+
+    final onServerChanged = widget.onServerChanged;
+    if (onServerChanged != null) {
+      _showMessage(context, l10n.serverChangedPleaseLogin);
+      await onServerChanged();
     }
   }
 

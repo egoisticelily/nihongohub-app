@@ -1,3 +1,4 @@
+import '../../core/errors/api_error_code.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/logging/log_messages.dart';
@@ -136,12 +137,95 @@ class AuthService {
     return session;
   }
 
+  /// Changes the current user's password.
+  ///
+  /// The backend only rejects empty/whitespace passwords; the app also enforces
+  /// the minimum length used by the password form.
+  Future<void> changePassword({
+    required AuthSession session,
+    required String newPassword,
+  }) async {
+    if (newPassword.trim().isEmpty || newPassword.length < 8) {
+      throw const AppException(
+        AppErrorType.api,
+        apiCode: ApiErrorCode.invalidParameter,
+        message: 'New password is empty or shorter than 8 characters',
+      );
+    }
+
+    try {
+      await _repository.changePassword(
+        session: session,
+        newPassword: newPassword,
+      );
+      AppLogger.info(AppLogMessages.passwordChangeSucceeded);
+    } catch (error) {
+      AppLogger.warning(
+        '${AppLogMessages.passwordChangeFailed}: ${error.runtimeType}',
+      );
+      rethrow;
+    }
+
+    await _updateSavedPasswordAfterChange(
+      session: session,
+      newPassword: newPassword,
+    );
+  }
+
+  Future<void> _updateSavedPasswordAfterChange({
+    required AuthSession session,
+    required String newPassword,
+  }) async {
+    try {
+      final saved = await _credentialStorage.read();
+      if (saved == null || saved.serverIdentity != session.serverIdentity) {
+        return;
+      }
+      await _credentialStorage.write(
+        SavedCredentials(
+          username: saved.username,
+          password: newPassword,
+          serverIdentity: saved.serverIdentity,
+        ),
+      );
+      AppLogger.info(AppLogMessages.savedPasswordUpdatedAfterChange);
+    } catch (error, stackTrace) {
+      AppLogger.error(
+        AppLogMessages.savedPasswordUpdateAfterChangeFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      // A stale saved password would fail the next prefill, so remove it.
+      try {
+        await _credentialStorage.clear();
+      } catch (clearError, clearStackTrace) {
+        AppLogger.error(
+          AppLogMessages.savedCredentialsClearFailed,
+          error: clearError,
+          stackTrace: clearStackTrace,
+        );
+      }
+    }
+  }
+
   /// Returns credentials saved for [config]'s server, or `null` when absent or
   /// bound to a different server.
-  Future<SavedCredentials?> loadSavedCredentials(ServerConfig config) async {
+  Future<SavedCredentials?> loadSavedCredentials(ServerConfig config) {
+    return _loadSavedCredentialsForServer(config.serverIdentity);
+  }
+
+  Future<SavedCredentials?> loadSavedCredentialsForSession(
+    AuthSession session,
+  ) {
+    return _loadSavedCredentialsForServer(session.serverIdentity);
+  }
+
+  Future<SavedCredentials?> _loadSavedCredentialsForServer(
+    String serverIdentity,
+  ) async {
     try {
       final credentials = await _credentialStorage.read();
-      if (credentials == null || !credentials.matchesServer(config)) {
+      if (credentials == null || credentials.serverIdentity != serverIdentity) {
         return null;
       }
       return credentials;

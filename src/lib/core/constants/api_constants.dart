@@ -3,6 +3,7 @@ abstract final class ApiConstants {
   static const String apiPrefix = '/api/v1';
 
   static const String authLogin = '/auth/login';
+  static const String userPasswordChange = '/user/password-change';
   static const String statusHeartbeat = '/status/heartbeat-detection';
 
   static const String notebooksList = '/vocabulary-notebooks/list';

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/providers.dart';
 import '../../../../core/logging/app_logger.dart';
 import '../../../../core/logging/log_messages.dart';
 import '../../../../core/widgets/app_background.dart';
@@ -49,10 +50,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             const PracticeHomePage(),
             SettingsPage(
               session: session,
+              configService: ref.read(serverConfigServiceProvider),
               showBackButton: false,
               embedded: true,
               onLogout: _handleLogout,
               onClearSavedCredentials: _handleClearSavedCredentials,
+              onServerChanged: _handleServerChanged,
             ),
           ],
         ),
@@ -85,5 +88,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   Future<void> _handleClearSavedCredentials() async {
     await ref.read(authControllerProvider.notifier).clearSavedCredentials();
+  }
+
+  Future<void> _handleServerChanged() async {
+    await ref.read(authControllerProvider.notifier).logout();
   }
 }
