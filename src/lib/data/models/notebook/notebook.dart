@@ -3,8 +3,8 @@ import '../../../core/errors/app_exception.dart';
 
 /// Notebook summary used by the list and detail UI.
 ///
-/// Tags are system-maintained classification metadata; only `note` is a
-/// user-editable field in the current design.
+/// Tags are internal metadata and are not shown or edited in the UI. `name`
+/// and `note` are the user-editable fields.
 class Notebook {
   const Notebook({
     required this.id,

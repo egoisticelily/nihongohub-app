@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_mapper.dart';
@@ -15,9 +14,9 @@ import '../../../../core/widgets/loading_state_view.dart';
 import '../../../../data/models/notebook/notebook.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
+import '../../../words/presentation/pages/word_search_page.dart';
 import 'notebook_edit_page.dart';
 import '../widgets/notebook_card.dart';
-import '../widgets/tag_filter_bar.dart';
 
 /// P5 notebook list, the home tab.
 ///
@@ -37,8 +36,6 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
   bool _isLoading = true;
   AppException? _error;
   List<Notebook> _notebooks = const <Notebook>[];
-  List<String> _allTags = const <String>[];
-  String? _selectedTag;
   bool _selectionMode = false;
   final Set<int> _selectedIds = <int>{};
   int _loadSequence = 0;
@@ -99,6 +96,11 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
 
     return [
       IconButton(
+        onPressed: _openSearch,
+        tooltip: l10n.wordSearchAction,
+        icon: const Icon(Icons.search_rounded),
+      ),
+      IconButton(
         onPressed: hasSelectable ? _enterSelection : null,
         tooltip: l10n.batchSelectAction,
         icon: const Icon(Icons.checklist_rounded),
@@ -126,7 +128,7 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
             constraints: const BoxConstraints(maxWidth: 520),
             child: ErrorStateView(
               message: ErrorMapper.userMessage(error, l10n),
-              onRetry: () => _load(tag: _selectedTag, clearData: true),
+              onRetry: () => _load(clearData: true),
             ),
           ),
         ),
@@ -134,7 +136,7 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
     }
 
     return RefreshIndicator(
-      onRefresh: () => _load(tag: _selectedTag),
+      onRefresh: () => _load(),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(
@@ -148,21 +150,6 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
             const LinearProgressIndicator(minHeight: 2),
             const SizedBox(height: AppSpacing.md),
           ],
-          Text(
-            l10n.tagFilterTitle,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          TagFilterBar(
-            tags: _allTags,
-            selectedTag: _selectedTag,
-            onTagSelected: _selectTag,
-          ),
-          const SizedBox(height: AppSpacing.lg),
           if (_notebooks.isEmpty)
             _buildEmptyState(context, l10n)
           else
@@ -193,16 +180,6 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
   }
 
   Widget _buildEmptyState(BuildContext context, AppLocalizations l10n) {
-    if (_selectedTag != null) {
-      return EmptyStateView(
-        icon: Icons.filter_alt_off_outlined,
-        title: l10n.notebookFilterEmptyTitle,
-        description: l10n.notebookFilterEmptyDescription,
-        actionLabel: l10n.clearFilterAction,
-        onAction: () => _selectTag(null),
-      );
-    }
-
     return EmptyStateView(
       icon: Icons.collections_bookmark_outlined,
       title: l10n.notebooksEmptyTitle,
@@ -212,7 +189,7 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
     );
   }
 
-  Future<void> _load({String? tag, bool clearData = false}) async {
+  Future<void> _load({bool clearData = false}) async {
     if (!mounted) {
       return;
     }
@@ -230,22 +207,17 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
       }
       _isLoading = true;
       _error = null;
-      _selectedTag = tag;
     });
 
     try {
-      final service = ref.read(vocabularyNotebookServiceProvider);
-      final notebooks = tag == null
-          ? await service.list(session)
-          : await service.searchByTag(session, tag);
+      final notebooks = await ref
+          .read(vocabularyNotebookServiceProvider)
+          .list(session);
       if (!mounted || requestId != _loadSequence) {
         return;
       }
       setState(() {
         _notebooks = notebooks;
-        if (tag == null) {
-          _allTags = _collectTags(notebooks);
-        }
         _isLoading = false;
       });
     } on AppException catch (error) {
@@ -282,20 +254,9 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
     _showMessage(ErrorMapper.userMessage(error, l10n));
   }
 
-  List<String> _collectTags(List<Notebook> notebooks) {
-    final tags = <String>{};
-    for (final notebook in notebooks) {
-      tags.addAll(notebook.tags);
-    }
-    final result = tags.toList()..sort();
-    return result;
-  }
-
-  void _selectTag(String? tag) {
-    if (tag == _selectedTag) {
-      return;
-    }
-    _load(tag: tag, clearData: true);
+  Future<void> _openSearch() async {
+    await Navigator.of(context)
+        .push<void>(MaterialPageRoute(builder: (_) => const WordSearchPage()));
   }
 
   Future<void> _openCreate() async {
@@ -305,7 +266,7 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
     if (!mounted || created != true) {
       return;
     }
-    await _load(tag: null, clearData: true);
+    await _load(clearData: true);
   }
 
   Future<void> _editNotebook(Notebook notebook) async {
@@ -317,7 +278,8 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
     if (!mounted || updated != true) {
       return;
     }
-    await _load(tag: _selectedTag);
+    ref.read(notebookWordsCacheProvider).clear();
+    await _load();
   }
 
   Future<void> _deleteNotebook(Notebook notebook) async {
@@ -347,7 +309,8 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
         return;
       }
       _showMessage(l10n.notebookDeleted);
-      await _load(tag: _selectedTag);
+      ref.read(notebookWordsCacheProvider).clear();
+      await _load();
     } on AppException catch (error) {
       if (!mounted) {
         return;
@@ -444,14 +407,15 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
       if (!mounted) {
         return;
       }
+      ref.read(notebookWordsCacheProvider).clear();
       if (failures.isEmpty) {
         _exitSelection();
         _showMessage(l10n.notebooksDeleted);
-        await _load(tag: _selectedTag);
+        await _load();
         return;
       }
 
-      await _load(tag: _selectedTag);
+      await _load();
       if (!mounted) {
         return;
       }

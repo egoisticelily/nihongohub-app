@@ -9,6 +9,7 @@ import '../data/repositories/word_repository.dart';
 import '../services/auth/auth_service.dart';
 import '../services/notebook/vocabulary_notebook_service.dart';
 import '../services/server_config/server_config_service.dart';
+import '../services/word/notebook_words_cache.dart';
 import '../services/word/word_service.dart';
 
 /// Application-wide dependency providers.
@@ -60,4 +61,8 @@ final wordRepositoryProvider = Provider<WordRepository>(
 
 final wordServiceProvider = Provider<WordService>(
   (ref) => WordService(repository: ref.watch(wordRepositoryProvider)),
+);
+
+final notebookWordsCacheProvider = Provider<NotebookWordsCache>(
+  (ref) => NotebookWordsCache(ref.watch(wordServiceProvider)),
 );

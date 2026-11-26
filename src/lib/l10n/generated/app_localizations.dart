@@ -484,6 +484,12 @@ abstract class AppLocalizations {
   /// **'确认'**
   String get confirmAction;
 
+  /// No description provided for @closeAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get closeAction;
+
   /// No description provided for @notebooksTabLabel.
   ///
   /// In zh, this message translates to:
@@ -709,7 +715,7 @@ abstract class AppLocalizations {
   /// No description provided for @notebookFieldsHint.
   ///
   /// In zh, this message translates to:
-  /// **'名称和备注由你填写；标签由系统维护，不能手动修改。'**
+  /// **'名称和备注由你填写。'**
   String get notebookFieldsHint;
 
   /// No description provided for @notebookNameLabel.
@@ -795,6 +801,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'搜索汉字、假名或释义'**
   String get wordSearchHint;
+
+  /// No description provided for @wordSearchPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索单词'**
+  String get wordSearchPageTitle;
+
+  /// No description provided for @wordSearchAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索'**
+  String get wordSearchAction;
+
+  /// No description provided for @wordSearchInitialHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入关键词后搜索全部单词'**
+  String get wordSearchInitialHint;
 
   /// No description provided for @clearSearchAction.
   ///
@@ -891,6 +915,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'编辑单词'**
   String get wordEditTitle;
+
+  /// No description provided for @wordDetailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'单词详情'**
+  String get wordDetailTitle;
+
+  /// No description provided for @wordNotebooksLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'所属单词本'**
+  String get wordNotebooksLabel;
 
   /// No description provided for @wordKannjiLabel.
   ///

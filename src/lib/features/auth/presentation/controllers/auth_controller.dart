@@ -133,6 +133,7 @@ class AuthController extends Notifier<AuthState> {
         stackTrace: stackTrace,
       );
     } finally {
+      ref.read(notebookWordsCacheProvider).clear();
       state = const AuthState.unauthenticated();
     }
   }
@@ -140,6 +141,7 @@ class AuthController extends Notifier<AuthState> {
   /// Clears the local session after a protected API reports an expired token.
   Future<void> handleUnauthorized() async {
     await ref.read(authServiceProvider).clearSession();
+    ref.read(notebookWordsCacheProvider).clear();
     state = AuthState.unauthenticated(
       error: const AppException(AppErrorType.authentication),
     );

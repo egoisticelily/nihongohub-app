@@ -205,6 +205,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get confirmAction => '确认';
 
   @override
+  String get closeAction => '关闭';
+
+  @override
   String get notebooksTabLabel => '单词本';
 
   @override
@@ -321,7 +324,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notebookEditTitle => '编辑单词本';
 
   @override
-  String get notebookFieldsHint => '名称和备注由你填写；标签由系统维护，不能手动修改。';
+  String get notebookFieldsHint => '名称和备注由你填写。';
 
   @override
   String get notebookNameLabel => '名称';
@@ -370,6 +373,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wordSearchHint => '搜索汉字、假名或释义';
+
+  @override
+  String get wordSearchPageTitle => '搜索单词';
+
+  @override
+  String get wordSearchAction => '搜索';
+
+  @override
+  String get wordSearchInitialHint => '输入关键词后搜索全部单词';
 
   @override
   String get clearSearchAction => '清除搜索';
@@ -422,6 +434,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wordEditTitle => '编辑单词';
+
+  @override
+  String get wordDetailTitle => '单词详情';
+
+  @override
+  String get wordNotebooksLabel => '所属单词本';
 
   @override
   String get wordKannjiLabel => '汉字';

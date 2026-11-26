@@ -11,7 +11,6 @@ import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_text_field.dart';
-import '../../../../core/widgets/tag_chip.dart';
 import '../../../../data/models/notebook/notebook.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
@@ -57,7 +56,6 @@ class _NotebookEditPageState extends ConsumerState<NotebookEditPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final notebook = widget.notebook;
     final error = _error;
 
     return AppBackground(
@@ -88,10 +86,6 @@ class _NotebookEditPageState extends ConsumerState<NotebookEditPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _InfoBanner(message: l10n.notebookFieldsHint),
-                      if (notebook != null) ...[
-                        const SizedBox(height: AppSpacing.md),
-                        _ReadOnlyTagsInfo(notebook: notebook),
-                      ],
                       const SizedBox(height: AppSpacing.md),
                       AppCard(
                         child: Column(
@@ -213,49 +207,6 @@ class _NotebookEditPageState extends ConsumerState<NotebookEditPage> {
       return;
     }
     Navigator.of(context).pop(true);
-  }
-}
-
-class _ReadOnlyTagsInfo extends StatelessWidget {
-  const _ReadOnlyTagsInfo({required this.notebook});
-
-  final Notebook notebook;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final tags = notebook.tags;
-
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.tagsLabel,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 6),
-          if (tags.isEmpty)
-            Text(
-              l10n.notebookNoTagsLabel,
-              style: const TextStyle(
-                color: AppColors.textTertiary,
-                fontSize: 12,
-              ),
-            )
-          else
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: tags.map((tag) => TagChip(label: tag)).toList(),
-            ),
-        ],
-      ),
-    );
   }
 }
 

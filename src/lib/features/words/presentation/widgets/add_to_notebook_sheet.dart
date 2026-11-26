@@ -173,7 +173,6 @@ class _AddToNotebookSheetState extends ConsumerState<AddToNotebookSheet> {
       itemBuilder: (context, index) {
         final notebook = _notebooks[index];
         final note = notebook.note?.trim() ?? '';
-        final subtitle = note.isNotEmpty ? note : notebook.tags.join(' · ');
 
         return ListTile(
           contentPadding: EdgeInsets.zero,
@@ -200,10 +199,10 @@ class _AddToNotebookSheetState extends ConsumerState<AddToNotebookSheet> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          subtitle: subtitle.isEmpty
+          subtitle: note.isEmpty
               ? null
               : Text(
-                  subtitle,
+                  note,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

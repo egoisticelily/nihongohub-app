@@ -4,7 +4,6 @@ import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/tag_chip.dart';
 import '../../../../data/models/notebook/notebook.dart';
 
 /// Notebook list card. Rendered only for notebooks returned by the backend.
@@ -125,16 +124,6 @@ class NotebookCard extends StatelessWidget {
                         fontSize: 12,
                         height: 1.4,
                       ),
-                    ),
-                  ],
-                  if (notebook.tags.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: notebook.tags
-                          .map((tag) => TagChip(label: tag))
-                          .toList(),
                     ),
                   ],
                 ],

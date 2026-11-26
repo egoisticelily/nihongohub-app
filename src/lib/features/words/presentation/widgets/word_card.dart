@@ -4,13 +4,12 @@ import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/tag_chip.dart';
 import '../../../../data/models/word/word.dart';
 
 /// Word card used inside a notebook detail.
 ///
-/// Tapping the card opens the word edit page. Long-pressing it or pressing the
-/// overflow button opens the word action panel supplied by [onManage].
+/// Tapping the card opens the word detail page. Long-pressing it or pressing
+/// the overflow button opens the word action panel supplied by [onManage].
 class WordCard extends StatelessWidget {
   const WordCard({
     super.key,
@@ -45,11 +44,6 @@ class WordCard extends StatelessWidget {
     final title = showKannji ? kannji : word.kana;
     final note = word.note?.trim() ?? '';
     final accent = word.akusennto;
-    final notebookTagsSet = <String>{};
-    for (final notebook in word.vocabularynotebooks) {
-      notebookTagsSet.addAll(notebook.tags);
-    }
-    final notebookTags = notebookTagsSet.toList()..sort();
     final showNotInNotebook =
         showNotInNotebookHint && word.vocabularynotebooks.isEmpty;
     final hasActions = !selectionMode && onManage != null;
@@ -155,14 +149,6 @@ class WordCard extends StatelessWidget {
                         color: AppColors.textTertiary,
                         fontSize: 11,
                       ),
-                    )
-                  else if (notebookTags.isNotEmpty)
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: notebookTags
-                          .map((tag) => TagChip(label: tag))
-                          .toList(),
                     ),
                 ],
               ),

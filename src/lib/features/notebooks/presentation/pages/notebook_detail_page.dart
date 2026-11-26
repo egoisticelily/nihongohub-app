@@ -5,26 +5,23 @@ import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../core/errors/api_error_code.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_mapper.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/batch_failure_dialog.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
 import '../../../../core/widgets/loading_state_view.dart';
-import '../../../../core/widgets/tag_chip.dart';
 import '../../../../data/models/common/api_message.dart';
 import '../../../../data/models/notebook/notebook.dart';
 import '../../../../data/models/word/word.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
+import '../../../words/presentation/pages/word_detail_page.dart';
 import '../../../words/presentation/pages/word_edit_page.dart';
-import '../../../words/presentation/widgets/add_to_notebook_sheet.dart';
-import '../../../words/presentation/widgets/word_actions_sheet.dart';
+import '../../../words/presentation/utils/word_actions.dart';
 import '../../../words/presentation/widgets/word_card.dart';
 
 /// P7 notebook detail and word list.
@@ -44,12 +41,10 @@ class NotebookDetailPage extends ConsumerStatefulWidget {
 }
 
 class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
-  final _searchController = TextEditingController();
   bool _isLoading = true;
   AppException? _error;
   List<Word> _words = const <Word>[];
   List<ApiMessage> _messages = const <ApiMessage>[];
-  String? _searchQuery;
   bool _selectionMode = false;
   final Set<int> _selectedIds = <int>{};
   int _loadSequence = 0;
@@ -60,12 +55,6 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
   void initState() {
     super.initState();
     Future<void>.microtask(() => _loadWords());
-  }
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
   }
 
   @override
@@ -148,7 +137,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
             constraints: const BoxConstraints(maxWidth: 520),
             child: ErrorStateView(
               message: ErrorMapper.userMessage(error, l10n),
-              onRetry: () => _loadWords(query: _searchQuery),
+              onRetry: () => _loadWords(refresh: true),
             ),
           ),
         ),
@@ -156,7 +145,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     }
 
     return RefreshIndicator(
-      onRefresh: () => _loadWords(query: _searchQuery),
+      onRefresh: () => _loadWords(refresh: true),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(
@@ -175,42 +164,6 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
             const SizedBox(height: AppSpacing.md),
           ],
           _NotebookHeader(notebook: widget.notebook),
-          if (_isVirtual) ...[
-            const SizedBox(height: AppSpacing.md),
-            if (!_selectionMode) ...[
-              AppTextField(
-                label: l10n.wordGlobalSearchLabel,
-                hint: l10n.wordSearchHint,
-                prefixIcon: Icons.search,
-                controller: _searchController,
-                textInputAction: TextInputAction.search,
-                onFieldSubmitted: (_) => _submitSearch(),
-                suffixIcon: IconButton(
-                  onPressed: _submitSearch,
-                  tooltip: l10n.wordGlobalSearchLabel,
-                  icon: const Icon(Icons.arrow_forward_rounded, size: 20),
-                ),
-              ),
-              if (_searchQuery != null)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: _clearSearch,
-                    icon: const Icon(Icons.close_rounded, size: 18),
-                    label: Text(l10n.clearSearchAction),
-                  ),
-                ),
-            ],
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.wordGlobalEffectHint,
-              style: const TextStyle(
-                color: AppColors.textTertiary,
-                fontSize: 12,
-                height: 1.4,
-              ),
-            ),
-          ],
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
@@ -256,7 +209,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
                   selectable: _isVirtual,
                   onSelectionChanged: (selected) =>
                       _toggleWordSelection(word.id, selected),
-                  onTap: () => _editWord(word),
+                  onTap: () => _openWordDetail(word),
                   onManage: () => _manageWord(word),
                 ),
               ),
@@ -267,16 +220,6 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
   }
 
   Widget _buildEmptyWords(BuildContext context, AppLocalizations l10n) {
-    if (_searchQuery != null) {
-      return EmptyStateView(
-        icon: Icons.search_off_rounded,
-        title: l10n.wordSearchEmptyTitle,
-        description: l10n.wordSearchEmptyDescription,
-        actionLabel: l10n.clearSearchAction,
-        onAction: _clearSearch,
-      );
-    }
-
     if (_isVirtual) {
       return EmptyStateView(
         icon: Icons.menu_book_outlined,
@@ -296,7 +239,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     );
   }
 
-  Future<void> _loadWords({String? query}) async {
+  Future<void> _loadWords({bool refresh = false}) async {
     if (!mounted) {
       return;
     }
@@ -306,29 +249,21 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     }
     final requestId = ++_loadSequence;
 
-    final normalizedQuery = query?.trim();
-    final effectiveQuery = normalizedQuery == null || normalizedQuery.isEmpty
-        ? null
-        : normalizedQuery;
-    final queryChanged = effectiveQuery != _searchQuery;
-
     setState(() {
-      if (queryChanged) {
-        _words = const <Word>[];
-        _messages = const <ApiMessage>[];
-      }
       _isLoading = true;
       _error = null;
-      _searchQuery = effectiveQuery;
       _selectionMode = false;
       _selectedIds.clear();
     });
 
     try {
-      final service = ref.read(wordServiceProvider);
-      final result = effectiveQuery == null
-          ? await service.wordsOf(session, widget.notebook.id)
-          : await service.search(session, effectiveQuery);
+      final result = await ref
+          .read(notebookWordsCacheProvider)
+          .load(
+            session: session,
+            notebookId: widget.notebook.id,
+            refresh: refresh,
+          );
       if (!mounted || requestId != _loadSequence) {
         return;
       }
@@ -374,13 +309,9 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     _showMessage(ErrorMapper.userMessage(error, l10n));
   }
 
-  void _submitSearch() {
-    _loadWords(query: _searchController.text);
-  }
-
-  void _clearSearch() {
-    _searchController.clear();
-    _loadWords();
+  Future<void> _reloadAfterMutation() async {
+    ref.read(notebookWordsCacheProvider).clear();
+    await _loadWords(refresh: true);
   }
 
   Future<void> _createWord() async {
@@ -394,208 +325,33 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     if (!mounted || created != true) {
       return;
     }
-    _searchController.clear();
-    await _loadWords();
+    await _reloadAfterMutation();
   }
 
-  Future<void> _editWord(Word word) async {
-    final updated = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => WordEditPage.edit(word: word)),
+  Future<void> _openWordDetail(Word word) async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            WordDetailPage(word: word, currentNotebook: widget.notebook),
+      ),
     );
-    if (!mounted || updated != true) {
+    if (!mounted || changed != true) {
       return;
     }
-    await _loadWords(query: _searchQuery);
+    await _reloadAfterMutation();
   }
 
   Future<void> _manageWord(Word word) async {
-    final action = await showWordActionsSheet(
+    final changed = await showAndHandleWordActions(
       context: context,
+      ref: ref,
       word: word,
-      isVirtualNotebook: _isVirtual,
+      currentNotebook: widget.notebook,
     );
-    if (!mounted || action == null) {
+    if (!mounted || !changed) {
       return;
     }
-
-    if (action == WordAction.editContent) {
-      await _editWord(word);
-      return;
-    }
-    if (action == WordAction.addToNotebook) {
-      await _addWordToOtherNotebook(word);
-      return;
-    }
-    if (action == WordAction.removeFromNotebook) {
-      await _removeWordFromCurrentNotebook(word);
-      return;
-    }
-    await _deleteWord(word);
-  }
-
-  Future<void> _addWordToOtherNotebook(Word word) async {
-    final l10n = AppLocalizations.of(context);
-    final target = await showModalBottomSheet<Notebook>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => AddToNotebookSheet(
-        word: word,
-        currentNotebookId: _isVirtual ? null : widget.notebook.id,
-      ),
-    );
-    if (!mounted || target == null) {
-      return;
-    }
-
-    final session = ref.read(authControllerProvider).session;
-    if (session == null) {
-      return;
-    }
-
-    try {
-      await ref
-          .read(vocabularyNotebookServiceProvider)
-          .addWord(session: session, wordId: word.id, notebookId: target.id);
-      if (!mounted) {
-        return;
-      }
-      _showMessage(l10n.wordAddedToNotebook(target.name));
-      await _loadWords(query: _searchQuery);
-    } on AppException catch (error) {
-      if (!mounted) {
-        return;
-      }
-      if (error.isAuthenticationFailure) {
-        await handleAuthFailure(context, ref);
-        return;
-      }
-      _showMessage(
-        error.apiCode == ApiErrorCode.invalidParameter
-            ? l10n.wordAssociationRejected
-            : ErrorMapper.userMessage(error, l10n),
-      );
-      await _loadWords(query: _searchQuery);
-    } catch (error) {
-      if (!mounted) {
-        return;
-      }
-      _showMessage(
-        ErrorMapper.userMessage(
-          AppException(AppErrorType.unknown, cause: error),
-          l10n,
-        ),
-      );
-      await _loadWords(query: _searchQuery);
-    }
-  }
-
-  Future<void> _removeWordFromCurrentNotebook(Word word) async {
-    if (_isVirtual) {
-      return;
-    }
-    final l10n = AppLocalizations.of(context);
-    final confirmed = await showConfirmDialog(
-      context: context,
-      title: l10n.removeWordFromNotebookTitle,
-      message: l10n.removeWordFromNotebookMessage(widget.notebook.name),
-      confirmLabel: l10n.removeFromCurrentNotebookAction,
-      cancelLabel: l10n.cancelAction,
-      isDestructive: true,
-    );
-    if (confirmed != true || !mounted) {
-      return;
-    }
-
-    final session = ref.read(authControllerProvider).session;
-    if (session == null) {
-      return;
-    }
-
-    try {
-      await ref
-          .read(vocabularyNotebookServiceProvider)
-          .removeWord(
-            session: session,
-            wordId: word.id,
-            notebookId: widget.notebook.id,
-          );
-      if (!mounted) {
-        return;
-      }
-      _showMessage(l10n.wordRemovedFromNotebook);
-      await _loadWords(query: _searchQuery);
-    } on AppException catch (error) {
-      if (!mounted) {
-        return;
-      }
-      if (error.isAuthenticationFailure) {
-        await handleAuthFailure(context, ref);
-        return;
-      }
-      _showMessage(ErrorMapper.userMessage(error, l10n));
-    } catch (error) {
-      if (!mounted) {
-        return;
-      }
-      _showMessage(
-        ErrorMapper.userMessage(
-          AppException(AppErrorType.unknown, cause: error),
-          l10n,
-        ),
-      );
-    }
-  }
-
-  Future<void> _deleteWord(Word word) async {
-    final l10n = AppLocalizations.of(context);
-    final confirmed = await showConfirmDialog(
-      context: context,
-      title: l10n.deleteWordConfirmTitle,
-      message: l10n.deleteWordConfirmMessage,
-      confirmLabel: l10n.confirmAction,
-      cancelLabel: l10n.cancelAction,
-      isDestructive: true,
-    );
-    if (confirmed != true || !mounted) {
-      return;
-    }
-
-    final session = ref.read(authControllerProvider).session;
-    if (session == null) {
-      return;
-    }
-
-    try {
-      await ref.read(wordServiceProvider).delete(session: session, id: word.id);
-      if (!mounted) {
-        return;
-      }
-      _showMessage(l10n.wordDeleted);
-      await _loadWords(query: _searchQuery);
-    } on AppException catch (error) {
-      if (!mounted) {
-        return;
-      }
-      if (error.isAuthenticationFailure) {
-        await handleAuthFailure(context, ref);
-        return;
-      }
-      if (!mounted) {
-        return;
-      }
-      _showMessage(ErrorMapper.userMessage(error, l10n));
-    } catch (error) {
-      if (!mounted) {
-        return;
-      }
-      _showMessage(
-        ErrorMapper.userMessage(
-          AppException(AppErrorType.unknown, cause: error),
-          l10n,
-        ),
-      );
-    }
+    await _reloadAfterMutation();
   }
 
   void _enterSelection() {
@@ -667,11 +423,11 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
       if (failures.isEmpty) {
         _exitSelection();
         _showMessage(l10n.wordsDeleted);
-        await _loadWords(query: _searchQuery);
+        await _reloadAfterMutation();
         return;
       }
 
-      await _loadWords(query: _searchQuery);
+      await _reloadAfterMutation();
       if (!mounted) {
         return;
       }
@@ -798,25 +554,6 @@ class _NotebookHeader extends StatelessWidget {
                 fontSize: 13,
                 height: 1.5,
               ),
-            ),
-          ],
-          if (notebook.tags.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              l10n.tagsLabel,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: notebook.tags
-                  .map((tag) => TagChip(label: tag))
-                  .toList(),
             ),
           ],
         ],
