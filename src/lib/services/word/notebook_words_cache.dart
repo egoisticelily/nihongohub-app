@@ -10,14 +10,15 @@ import 'word_service.dart';
 ///   are considered available; other notebooks are derived from that list
 ///   without an extra request.
 /// - A manual refresh fetches the requested notebook again.
-/// - The cache belongs to one login session (token) and is reset when the token
-///   changes or [clear] is called after a mutation.
+/// - The cache belongs to one login session (token + server) and is reset when
+///   either changes or [clear] is called after a mutation.
 class NotebookWordsCache {
   NotebookWordsCache(this._wordService);
 
   final WordService _wordService;
   final Map<int, WordSearchResult> _results = <int, WordSearchResult>{};
-  String? _sessionToken;
+  String? _sessionKey;
+  int _generation = 0;
   bool _hasAllWords = false;
 
   Future<WordSearchResult> load({
@@ -28,8 +29,11 @@ class NotebookWordsCache {
     _ensureSession(session);
 
     if (refresh) {
+      final generation = _generation;
       final result = await _wordService.wordsOf(session, notebookId);
-      _store(notebookId, result);
+      if (generation == _generation) {
+        _store(notebookId, result);
+      }
       return result;
     }
 
@@ -56,8 +60,11 @@ class NotebookWordsCache {
       }
     }
 
+    final generation = _generation;
     final result = await _wordService.wordsOf(session, notebookId);
-    _store(notebookId, result);
+    if (generation == _generation) {
+      _store(notebookId, result);
+    }
     return result;
   }
 
@@ -65,13 +72,16 @@ class NotebookWordsCache {
   void clear() {
     _results.clear();
     _hasAllWords = false;
+    _generation++;
   }
 
   void _ensureSession(AuthSession session) {
-    if (_sessionToken != session.token) {
-      _sessionToken = session.token;
+    final key = '${session.token}|${session.serverIdentity}';
+    if (_sessionKey != key) {
+      _sessionKey = key;
       _results.clear();
       _hasAllWords = false;
+      _generation++;
     }
   }
 

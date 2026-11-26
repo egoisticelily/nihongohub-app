@@ -97,6 +97,29 @@ void main() {
     expect(service.requestedNotebooks, <int>[12, 12]);
   });
 
+  test(
+    'server changes reset the cache even when the token is unchanged',
+    () async {
+      final service = _CountingWordService(
+        allWords: const <Word>[Word(id: 1, kana: 'べんきょう', meaning: '学习')],
+      );
+      final cache = NotebookWordsCache(service);
+
+      await cache.load(session: session, notebookId: 12);
+      expect(service.calls, 1);
+
+      final otherServer = AuthSession(
+        token: session.token,
+        userId: session.userId,
+        userType: session.userType,
+        expiresAt: session.expiresAt,
+        serverIdentity: 'https://other.example.com:443',
+      );
+      await cache.load(session: otherServer, notebookId: 12);
+      expect(service.calls, 2);
+    },
+  );
+
   test('clear and token changes reset the cache', () async {
     final service = _CountingWordService(
       allWords: const <Word>[Word(id: 1, kana: 'べんきょう', meaning: '学习')],

@@ -202,6 +202,36 @@ abstract class AppLocalizations {
   /// **'配置服务器后才能登录'**
   String get loginBlockedByServer;
 
+  /// No description provided for @storedSessionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存的登录状态'**
+  String get storedSessionTitle;
+
+  /// No description provided for @storedSessionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用上次保存的 Token 继续登录，无需重新输入账号密码。'**
+  String get storedSessionDescription;
+
+  /// No description provided for @continueWithTokenAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续登录'**
+  String get continueWithTokenAction;
+
+  /// No description provided for @sessionCheckFailedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法验证登录状态'**
+  String get sessionCheckFailedTitle;
+
+  /// No description provided for @sessionCheckFailedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'可能是服务器问题。你可以重试，或使用账号密码重新登录。'**
+  String get sessionCheckFailedHint;
+
   /// No description provided for @serverConfigured.
   ///
   /// In zh, this message translates to:
@@ -499,7 +529,7 @@ abstract class AppLocalizations {
   /// No description provided for @practiceTabLabel.
   ///
   /// In zh, this message translates to:
-  /// **'学习'**
+  /// **'练习'**
   String get practiceTabLabel;
 
   /// No description provided for @settingsTabLabel.
@@ -904,6 +934,102 @@ abstract class AppLocalizations {
   /// **'已删除选中的单词'**
   String get wordsDeleted;
 
+  /// No description provided for @batchWordActionsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量操作'**
+  String get batchWordActionsLabel;
+
+  /// No description provided for @batchWordActionsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选择 {count} 个单词'**
+  String batchWordActionsTitle(int count);
+
+  /// No description provided for @batchWordActionsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量操作会逐条执行，并统计成功和失败数量。'**
+  String get batchWordActionsHint;
+
+  /// No description provided for @removeSelectedWordsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从当前单词本移除'**
+  String get removeSelectedWordsTitle;
+
+  /// No description provided for @removeSelectedWordsMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将把选中的 {count} 个单词从当前单词本移除，单词本身不会被删除。'**
+  String removeSelectedWordsMessage(int count);
+
+  /// No description provided for @batchOperationInProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在处理，请稍候…'**
+  String get batchOperationInProgress;
+
+  /// No description provided for @batchOperationTargetHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'将选中的 {count} 个单词添加到该单词本'**
+  String batchOperationTargetHint(int count);
+
+  /// No description provided for @batchOperationResultTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量操作完成'**
+  String get batchOperationResultTitle;
+
+  /// No description provided for @batchOperationSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'成功 {success} 个，失败 {failed} 个'**
+  String batchOperationSummary(int success, int failed);
+
+  /// No description provided for @batchOperationNoFailures.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部成功。'**
+  String get batchOperationNoFailures;
+
+  /// No description provided for @batchOperationFailuresLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'失败详情'**
+  String get batchOperationFailuresLabel;
+
+  /// No description provided for @batchOperationFailedItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'{word}（ID {id}）'**
+  String batchOperationFailedItem(String word, int id);
+
+  /// No description provided for @batchOperationSeverityInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'提示'**
+  String get batchOperationSeverityInfo;
+
+  /// No description provided for @batchOperationSeverityWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'警告'**
+  String get batchOperationSeverityWarning;
+
+  /// No description provided for @batchOperationSeverityError.
+  ///
+  /// In zh, this message translates to:
+  /// **'错误'**
+  String get batchOperationSeverityError;
+
+  /// No description provided for @batchOperationSeverityCritical.
+  ///
+  /// In zh, this message translates to:
+  /// **'严重'**
+  String get batchOperationSeverityCritical;
+
   /// No description provided for @wordCreateTitle.
   ///
   /// In zh, this message translates to:
@@ -1141,7 +1267,7 @@ abstract class AppLocalizations {
   /// No description provided for @practicePageTitle.
   ///
   /// In zh, this message translates to:
-  /// **'学习'**
+  /// **'练习'**
   String get practicePageTitle;
 
   /// No description provided for @practiceIntroTitle.
@@ -1153,26 +1279,104 @@ abstract class AppLocalizations {
   /// No description provided for @practiceIntroDescription.
   ///
   /// In zh, this message translates to:
-  /// **'题目、答案判断和学习进度都在本机完成，不会提交到服务器。'**
+  /// **'出题、判分和进度都在本机完成，不会提交到服务器。'**
   String get practiceIntroDescription;
 
   /// No description provided for @practiceScopeLabel.
   ///
   /// In zh, this message translates to:
-  /// **'学习范围'**
+  /// **'练习范围'**
   String get practiceScopeLabel;
 
   /// No description provided for @practiceScopePlaceholder.
   ///
   /// In zh, this message translates to:
-  /// **'选择单词本'**
+  /// **'选择单词本或单词'**
   String get practiceScopePlaceholder;
 
   /// No description provided for @practiceScopeHint.
   ///
   /// In zh, this message translates to:
-  /// **'从服务器加载单词本后选择'**
+  /// **'可整本选择，也可跨单词本逐词勾选'**
   String get practiceScopeHint;
+
+  /// No description provided for @practiceScopeWordCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选 {count} 个单词'**
+  String practiceScopeWordCount(int count);
+
+  /// No description provided for @practiceScopeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择练习范围'**
+  String get practiceScopeTitle;
+
+  /// No description provided for @practiceScopeEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有单词可选'**
+  String get practiceScopeEmptyTitle;
+
+  /// No description provided for @practiceScopeEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'先在单词本中添加单词，再回来选择练习范围。'**
+  String get practiceScopeEmptyDescription;
+
+  /// No description provided for @practiceScopeLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载单词本失败'**
+  String get practiceScopeLoadFailed;
+
+  /// No description provided for @practiceScopeWordsLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载单词失败'**
+  String get practiceScopeWordsLoadFailed;
+
+  /// No description provided for @practiceScopeNotebookWords.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个单词'**
+  String practiceScopeNotebookWords(int count);
+
+  /// No description provided for @practiceScopeSelectNotebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'整本选择'**
+  String get practiceScopeSelectNotebook;
+
+  /// No description provided for @practiceScopeDeselectNotebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消整本'**
+  String get practiceScopeDeselectNotebook;
+
+  /// No description provided for @practiceScopeSelectedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选 {count} 个单词'**
+  String practiceScopeSelectedCount(int count);
+
+  /// No description provided for @practiceScopeApplyAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用所选单词'**
+  String get practiceScopeApplyAction;
+
+  /// No description provided for @practiceScopeClearAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空'**
+  String get practiceScopeClearAction;
+
+  /// No description provided for @practiceScopeDefaultNotebookHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'包含全部单词'**
+  String get practiceScopeDefaultNotebookHint;
 
   /// No description provided for @practiceDirectionLabel.
   ///
@@ -1180,29 +1384,317 @@ abstract class AppLocalizations {
   /// **'练习方向'**
   String get practiceDirectionLabel;
 
-  /// No description provided for @practiceDirectionKana.
+  /// No description provided for @practiceDirectionKanaKanji.
   ///
   /// In zh, this message translates to:
-  /// **'释义 → 假名'**
-  String get practiceDirectionKana;
+  /// **'假名-汉字'**
+  String get practiceDirectionKanaKanji;
 
-  /// No description provided for @practiceDirectionKannji.
+  /// No description provided for @practiceDirectionMeaningKana.
   ///
   /// In zh, this message translates to:
-  /// **'释义 → 汉字'**
-  String get practiceDirectionKannji;
+  /// **'释义-假名'**
+  String get practiceDirectionMeaningKana;
+
+  /// No description provided for @practiceDirectionKanaKanjiHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'看汉字写假名，或看假名写汉字（输入题）'**
+  String get practiceDirectionKanaKanjiHint;
+
+  /// No description provided for @practiceDirectionMeaningKanaHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'看假名选释义，或看释义选假名（选择题）'**
+  String get practiceDirectionMeaningKanaHint;
+
+  /// No description provided for @practiceDirectionNeedsKanji.
+  ///
+  /// In zh, this message translates to:
+  /// **'该方向需要所选单词中至少一个有汉字'**
+  String get practiceDirectionNeedsKanji;
+
+  /// No description provided for @practiceCountLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'题目数量'**
+  String get practiceCountLabel;
+
+  /// No description provided for @practiceCountAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get practiceCountAll;
+
+  /// No description provided for @practiceCountAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'可用 {count} 个单词'**
+  String practiceCountAvailable(int count);
+
+  /// No description provided for @practiceNoEligibleWords.
+  ///
+  /// In zh, this message translates to:
+  /// **'所选单词中没有可以用于该方向的题目'**
+  String get practiceNoEligibleWords;
+
+  /// No description provided for @practiceExcludeNoKanjiTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分单词无法使用'**
+  String get practiceExcludeNoKanjiTitle;
+
+  /// No description provided for @practiceExcludeNoKanjiMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'所选单词中有 {count} 个没有汉字，不会进入“假名-汉字”方向的题目。'**
+  String practiceExcludeNoKanjiMessage(int count);
+
+  /// No description provided for @practiceContinueAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续练习'**
+  String get practiceContinueAction;
 
   /// No description provided for @startPracticeAction.
   ///
   /// In zh, this message translates to:
-  /// **'开始学习'**
+  /// **'开始练习'**
   String get startPracticeAction;
 
-  /// No description provided for @practiceComingSoonDescription.
+  /// No description provided for @practiceExitConfirmTitle.
   ///
   /// In zh, this message translates to:
-  /// **'取词、出题和判分将在后续阶段接入。'**
-  String get practiceComingSoonDescription;
+  /// **'退出练习'**
+  String get practiceExitConfirmTitle;
+
+  /// No description provided for @practiceExitConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前练习进度将不会保存，确定退出吗？'**
+  String get practiceExitConfirmMessage;
+
+  /// No description provided for @practiceProgressLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {current} / {total} 题'**
+  String practiceProgressLabel(int current, int total);
+
+  /// No description provided for @practicePromptKanjiToKana.
+  ///
+  /// In zh, this message translates to:
+  /// **'写出假名和音拍'**
+  String get practicePromptKanjiToKana;
+
+  /// No description provided for @practicePromptKanaToKanji.
+  ///
+  /// In zh, this message translates to:
+  /// **'写出汉字'**
+  String get practicePromptKanaToKanji;
+
+  /// No description provided for @practicePromptKanaToMeaning.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择正确的释义'**
+  String get practicePromptKanaToMeaning;
+
+  /// No description provided for @practicePromptMeaningToKana.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择正确的假名和音拍'**
+  String get practicePromptMeaningToKana;
+
+  /// No description provided for @practiceKanaLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'假名'**
+  String get practiceKanaLabel;
+
+  /// No description provided for @practiceAccentLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'音拍'**
+  String get practiceAccentLabel;
+
+  /// No description provided for @practiceAccentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'可留空'**
+  String get practiceAccentHint;
+
+  /// No description provided for @practiceKanjiLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'汉字'**
+  String get practiceKanjiLabel;
+
+  /// No description provided for @practiceInputModeKeyboard.
+  ///
+  /// In zh, this message translates to:
+  /// **'键盘'**
+  String get practiceInputModeKeyboard;
+
+  /// No description provided for @practiceInputModeHandwriting.
+  ///
+  /// In zh, this message translates to:
+  /// **'手写'**
+  String get practiceInputModeHandwriting;
+
+  /// No description provided for @practiceSwitchKatakana.
+  ///
+  /// In zh, this message translates to:
+  /// **'カナ'**
+  String get practiceSwitchKatakana;
+
+  /// No description provided for @practiceSwitchHiragana.
+  ///
+  /// In zh, this message translates to:
+  /// **'かな'**
+  String get practiceSwitchHiragana;
+
+  /// No description provided for @practiceHandwritingHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'在下方区域书写'**
+  String get practiceHandwritingHint;
+
+  /// No description provided for @practiceHandwritingCandidates.
+  ///
+  /// In zh, this message translates to:
+  /// **'识别结果'**
+  String get practiceHandwritingCandidates;
+
+  /// No description provided for @practiceHandwritingNoCandidates.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有识别到内容，请重试'**
+  String get practiceHandwritingNoCandidates;
+
+  /// No description provided for @practiceHandwritingClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除笔迹'**
+  String get practiceHandwritingClear;
+
+  /// No description provided for @practiceHandwritingRecognize.
+  ///
+  /// In zh, this message translates to:
+  /// **'识别'**
+  String get practiceHandwritingRecognize;
+
+  /// No description provided for @practiceHandwritingModelDownload.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载手写识别模型'**
+  String get practiceHandwritingModelDownload;
+
+  /// No description provided for @practiceHandwritingModelDownloading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载模型…'**
+  String get practiceHandwritingModelDownloading;
+
+  /// No description provided for @practiceHandwritingModelHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'首次使用手写需要下载日语识别模型。'**
+  String get practiceHandwritingModelHint;
+
+  /// No description provided for @practiceHandwritingUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'手写暂不可用，请使用键盘输入'**
+  String get practiceHandwritingUnavailable;
+
+  /// No description provided for @practiceHandwritingUseKeyboard.
+  ///
+  /// In zh, this message translates to:
+  /// **'改用键盘'**
+  String get practiceHandwritingUseKeyboard;
+
+  /// No description provided for @practiceSubmitAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'提交'**
+  String get practiceSubmitAction;
+
+  /// No description provided for @practiceNextAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一题'**
+  String get practiceNextAction;
+
+  /// No description provided for @practiceCorrectLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'回答正确'**
+  String get practiceCorrectLabel;
+
+  /// No description provided for @practiceWrongLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'回答错误'**
+  String get practiceWrongLabel;
+
+  /// No description provided for @practiceYourAnswerLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的答案'**
+  String get practiceYourAnswerLabel;
+
+  /// No description provided for @practiceCorrectAnswerLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'正确答案'**
+  String get practiceCorrectAnswerLabel;
+
+  /// No description provided for @practiceResultTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'练习结果'**
+  String get practiceResultTitle;
+
+  /// No description provided for @practiceResultTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'总题数'**
+  String get practiceResultTotal;
+
+  /// No description provided for @practiceResultCorrect.
+  ///
+  /// In zh, this message translates to:
+  /// **'正确'**
+  String get practiceResultCorrect;
+
+  /// No description provided for @practiceResultWrong.
+  ///
+  /// In zh, this message translates to:
+  /// **'错误'**
+  String get practiceResultWrong;
+
+  /// No description provided for @practiceResultAccuracy.
+  ///
+  /// In zh, this message translates to:
+  /// **'正确率'**
+  String get practiceResultAccuracy;
+
+  /// No description provided for @practiceAgainAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'再练一次'**
+  String get practiceAgainAction;
+
+  /// No description provided for @practiceBackHomeAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回练习首页'**
+  String get practiceBackHomeAction;
+
+  /// No description provided for @practiceNoQuestions.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有生成任何题目'**
+  String get practiceNoQuestions;
 
   /// No description provided for @settingsAccountSectionTitle.
   ///
@@ -1375,14 +1867,14 @@ abstract class AppLocalizations {
   /// No description provided for @changeServerWarning.
   ///
   /// In zh, this message translates to:
-  /// **'修改服务器地址会退出当前账号，并需要重新登录。'**
+  /// **'修改服务器地址后将退出当前账号并返回登录页；当前 Token 会保留，可用旧 Token 或账号密码重新登录。'**
   String get changeServerWarning;
 
-  /// No description provided for @serverChangedPleaseLogin.
+  /// No description provided for @serverChangedReloginTokenKept.
   ///
   /// In zh, this message translates to:
-  /// **'服务器地址已修改，请重新登录'**
-  String get serverChangedPleaseLogin;
+  /// **'服务器地址已修改，请重新登录（已保留当前 Token）'**
+  String get serverChangedReloginTokenKept;
 
   /// No description provided for @featureComingSoon.
   ///
@@ -1419,6 +1911,108 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'更多语言将在后续版本提供'**
   String get languageMoreComing;
+
+  /// No description provided for @storageSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'存储空间'**
+  String get storageSectionTitle;
+
+  /// No description provided for @storageSectionHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看和清理日志文件'**
+  String get storageSectionHint;
+
+  /// No description provided for @storageSettingsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'存储空间'**
+  String get storageSettingsTitle;
+
+  /// No description provided for @storageLogsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'日志文件'**
+  String get storageLogsLabel;
+
+  /// No description provided for @storageTotalSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'共 {count} 个文件，{size}'**
+  String storageTotalSummary(int count, String size);
+
+  /// No description provided for @storageEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无日志文件'**
+  String get storageEmptyTitle;
+
+  /// No description provided for @storageEmptyDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量操作出错后，日志会显示在这里。'**
+  String get storageEmptyDescription;
+
+  /// No description provided for @storageDeleteAllAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除全部'**
+  String get storageDeleteAllAction;
+
+  /// No description provided for @storageDeleteFileConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除日志文件'**
+  String get storageDeleteFileConfirmTitle;
+
+  /// No description provided for @storageDeleteFileConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将删除该日志文件，是否继续？'**
+  String get storageDeleteFileConfirmMessage;
+
+  /// No description provided for @storageDeleteAllConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除全部日志'**
+  String get storageDeleteAllConfirmTitle;
+
+  /// No description provided for @storageDeleteAllConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将删除所有本地日志文件，是否继续？'**
+  String get storageDeleteAllConfirmMessage;
+
+  /// No description provided for @storageDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'日志已删除'**
+  String get storageDeleted;
+
+  /// No description provided for @storageDeleteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除日志失败，请重试'**
+  String get storageDeleteFailed;
+
+  /// No description provided for @storageScanFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫描日志文件失败'**
+  String get storageScanFailed;
+
+  /// No description provided for @storageRefreshAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新'**
+  String get storageRefreshAction;
+
+  /// No description provided for @storageFileMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'{size} · {time}'**
+  String storageFileMeta(String size, String time);
 }
 
 class _AppLocalizationsDelegate

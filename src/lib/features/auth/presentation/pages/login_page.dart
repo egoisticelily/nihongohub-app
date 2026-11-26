@@ -19,6 +19,7 @@ import '../../../settings/presentation/pages/settings_page.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/login_form.dart';
 import '../widgets/server_status_card.dart';
+import '../widgets/stored_session_card.dart';
 
 /// First application screen: NihongoHub account login.
 ///
@@ -36,6 +37,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   late final Future<void> _loginDataLoad;
   ServerConfig? _serverConfig;
   SavedCredentials? _savedCredentials;
+  bool _hasStoredSession = false;
 
   @override
   void initState() {
@@ -51,6 +53,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final authState = ref.watch(authControllerProvider);
     final serverConfigured = _serverConfig?.isConfigured ?? false;
     final error = authState.error;
+    final isSessionCheckError =
+        authState.errorSource == AuthErrorSource.sessionCheck;
+    final showFormError =
+        error != null &&
+        (authState.errorSource == AuthErrorSource.login ||
+            error.isAuthenticationFailure);
+    final showStoredSession =
+        _hasStoredSession &&
+        serverConfigured &&
+        !(error != null && error.isAuthenticationFailure);
 
     return AppBackground(
       child: Scaffold(
@@ -124,6 +136,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             enabled: !authState.isLoggingIn,
                           ),
                           const SizedBox(height: AppSpacing.md),
+                          if (showStoredSession) ...[
+                            StoredSessionCard(
+                              isError:
+                                  isSessionCheckError &&
+                                  error != null &&
+                                  !error.isAuthenticationFailure,
+                              isLoading: authState.isLoggingIn,
+                              errorMessage: error == null
+                                  ? null
+                                  : ErrorMapper.userMessage(error, l10n),
+                              onContinue: _continueWithStoredSession,
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                          ],
                           LoginForm(
                             key: ValueKey(
                               'login-form-'
@@ -133,9 +159,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             isLoading: authState.isLoggingIn,
                             initialUsername: _savedCredentials?.username,
                             initialPassword: _savedCredentials?.password,
-                            errorMessage: error == null
-                                ? null
-                                : ErrorMapper.userMessage(error, l10n),
+                            errorMessage: showFormError
+                                ? ErrorMapper.userMessage(error, l10n)
+                                : null,
                             onLogin: _handleLogin,
                             onInputChanged: _clearAuthError,
                           ),
@@ -165,10 +191,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     try {
       final config = await _configService.load();
       SavedCredentials? credentials;
+      var hasStoredSession = false;
       if (config != null && config.isConfigured && mounted) {
-        credentials = await ref
-            .read(authControllerProvider.notifier)
-            .loadSavedCredentials(config);
+        final controller = ref.read(authControllerProvider.notifier);
+        await controller.rebindStoredSessionToServer(config);
+        credentials = await controller.loadSavedCredentials(config);
+        hasStoredSession = await controller.hasUsableStoredSession();
       }
       if (!mounted) {
         return;
@@ -176,6 +204,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       setState(() {
         _serverConfig = config;
         _savedCredentials = credentials;
+        _hasStoredSession = hasStoredSession;
       });
     } catch (error, stackTrace) {
       AppLogger.error(
@@ -210,15 +239,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     if (!mounted || result == null) {
       return;
     }
-    final credentials = await ref
-        .read(authControllerProvider.notifier)
-        .loadSavedCredentials(result);
+    final controller = ref.read(authControllerProvider.notifier);
+    await controller.rebindStoredSessionToServer(result);
+    final credentials = await controller.loadSavedCredentials(result);
+    final hasStoredSession = await controller.hasUsableStoredSession();
     if (!mounted) {
       return;
     }
     setState(() {
       _serverConfig = result;
       _savedCredentials = credentials;
+      _hasStoredSession = hasStoredSession;
     });
     _clearAuthError();
     AppLogger.debug(AppLogMessages.serverSettingsSaved);
@@ -236,6 +267,22 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     await ref
         .read(authControllerProvider.notifier)
         .login(config: config, username: username, password: password);
+  }
+
+  Future<void> _continueWithStoredSession() async {
+    await ref.read(authControllerProvider.notifier).loginWithStoredSession();
+    if (!mounted) {
+      return;
+    }
+    final hasStoredSession = await ref
+        .read(authControllerProvider.notifier)
+        .hasUsableStoredSession();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _hasStoredSession = hasStoredSession;
+    });
   }
 
   void _clearAuthError() {

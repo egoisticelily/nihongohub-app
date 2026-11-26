@@ -29,9 +29,9 @@ class AuthService {
 
   /// Returns a usable session or `null`.
   ///
-  /// A stored session is discarded when the current server no longer matches
-  /// its binding, or when the token has expired. When no server is configured
-  /// the token is neither read nor used.
+  /// A stored session is rebound to the current server when the saved address
+  /// no longer matches; only an expired token is discarded locally. When no
+  /// server is configured the token is neither read nor used.
   Future<AuthSession?> restoreSession() async {
     ServerConfig? config;
     try {
@@ -68,33 +68,116 @@ class AuthService {
       return null;
     }
 
-    if (!session.matchesServer(config)) {
-      AppLogger.warning(AppLogMessages.sessionClearedServerMismatch);
-      await _clearQuietly();
-      return null;
-    }
-
     if (session.isExpired) {
       AppLogger.info(AppLogMessages.sessionClearedExpired);
       await _clearQuietly();
       return null;
     }
 
-    // Every app start validates the restored token once. Any failure, including
-    // timeout, clears the local session and requires a fresh login.
+    if (!session.matchesServer(config)) {
+      AppLogger.warning(AppLogMessages.sessionServerMismatchRebound);
+      session = await rebindSessionToServer(session: session, config: config);
+    }
+
+    // Every app start validates the restored token once. Only an explicit
+    // token/authentication failure clears the local session; network, timeout
+    // and server errors keep the token so the user can retry.
     try {
       await _repository.heartbeat(config: config, token: session.token);
       AppLogger.info(AppLogMessages.sessionHeartbeatSucceeded);
     } catch (error) {
+      final isTokenFailure =
+          error is AppException && error.isAuthenticationFailure;
       AppLogger.warning(
         '${AppLogMessages.sessionHeartbeatFailed}: ${error.runtimeType}',
       );
-      await _clearQuietly();
+      if (isTokenFailure) {
+        AppLogger.info(AppLogMessages.sessionHeartbeatAuthFailed);
+        await _clearQuietly();
+      }
       rethrow;
     }
 
     AppLogger.info(AppLogMessages.sessionRestored);
     return session;
+  }
+
+  /// Returns true when a locally usable token exists for the current server.
+  /// Local expiry/server mismatches are treated as unusable without hitting the
+  /// network; the login page can then offer a token-based sign-in.
+  Future<bool> hasUsableStoredSession() async {
+    try {
+      final config = await _configService.load();
+      if (config == null || !config.isConfigured) {
+        return false;
+      }
+      final session = await _tokenStorage.read();
+      return session != null &&
+          session.matchesServer(config) &&
+          !session.isExpired;
+    } catch (error, stackTrace) {
+      AppLogger.error(
+        AppLogMessages.sessionStorageReadFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
+  }
+
+  /// Rebinds a session to [config] while keeping the token.
+  ///
+  /// Used after a user server change and when startup detects a changed server
+  /// binding. The next API request against the new server decides whether the
+  /// token is still valid.
+  Future<AuthSession> rebindSessionToServer({
+    required AuthSession session,
+    required ServerConfig config,
+  }) async {
+    if (session.matchesServer(config)) {
+      return session;
+    }
+    final updated = session.withServerIdentity(config.serverIdentity);
+    await _persistReboundSession(updated);
+    return updated;
+  }
+
+  /// Rebinds a stored, unexpired session after changing the server from the
+  /// login page. Returns true when a usable session now belongs to [config].
+  Future<bool> rebindStoredSessionToServer(ServerConfig config) async {
+    try {
+      final session = await _tokenStorage.read();
+      if (session == null || session.isExpired) {
+        return false;
+      }
+      if (session.matchesServer(config)) {
+        return true;
+      }
+      await rebindSessionToServer(session: session, config: config);
+      return true;
+    } catch (error, stackTrace) {
+      AppLogger.error(
+        AppLogMessages.sessionStorageReadFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
+  }
+
+  Future<void> _persistReboundSession(AuthSession session) async {
+    try {
+      await _tokenStorage.write(session);
+      AppLogger.info(AppLogMessages.sessionServerRebound);
+    } catch (error, stackTrace) {
+      // Keep the in-memory session usable; a later launch may require login if
+      // the new server binding could not be persisted.
+      AppLogger.error(
+        AppLogMessages.sessionServerRebindFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   Future<AuthSession> login({

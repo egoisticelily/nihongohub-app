@@ -18,6 +18,7 @@ import '../widgets/settings_info_row.dart';
 import '../widgets/settings_section_card.dart';
 import 'password_change_page.dart';
 import 'server_settings_page.dart';
+import 'storage_settings_page.dart';
 
 /// P10 settings page shared by two modes:
 ///
@@ -45,7 +46,7 @@ class SettingsPage extends StatelessWidget {
   final AuthSession? session;
   final Future<void> Function()? onLogout;
   final Future<void> Function()? onClearSavedCredentials;
-  final Future<void> Function()? onServerChanged;
+  final Future<void> Function(ServerConfig config)? onServerChanged;
   final bool showBackButton;
 
   /// When embedded in the tab shell, the shell already paints the shared
@@ -143,7 +144,7 @@ class _AuthenticatedSettingsBody extends StatefulWidget {
   final ServerConfigService? configService;
   final Future<void> Function()? onLogout;
   final Future<void> Function()? onClearSavedCredentials;
-  final Future<void> Function()? onServerChanged;
+  final Future<void> Function(ServerConfig config)? onServerChanged;
 
   @override
   State<_AuthenticatedSettingsBody> createState() =>
@@ -174,6 +175,22 @@ class _AuthenticatedSettingsBodyState
         ),
         const SizedBox(height: AppSpacing.md),
         const LanguageSection(),
+        const SizedBox(height: AppSpacing.md),
+        SettingsSectionCard(
+          icon: Icons.storage_rounded,
+          title: l10n.storageSectionTitle,
+          summary: l10n.storageSectionHint,
+          child: SettingsActionRow(
+            icon: Icons.description_outlined,
+            title: l10n.storageLogsLabel,
+            subtitle: l10n.storageSectionHint,
+            onTap: () {
+              Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const StorageSettingsPage()),
+              );
+            },
+          ),
+        ),
         if (widget.onLogout != null) ...[
           const SizedBox(height: AppSpacing.lg),
           OutlinedButton.icon(
@@ -368,8 +385,8 @@ class _AuthenticatedSettingsBodyState
 
     final onServerChanged = widget.onServerChanged;
     if (onServerChanged != null) {
-      _showMessage(context, l10n.serverChangedPleaseLogin);
-      await onServerChanged();
+      _showMessage(context, l10n.serverChangedReloginTokenKept);
+      await onServerChanged(result);
     }
   }
 

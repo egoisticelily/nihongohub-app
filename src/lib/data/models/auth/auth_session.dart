@@ -4,8 +4,10 @@ import 'login_result.dart';
 
 /// Locally persisted authentication session.
 ///
-/// [serverIdentity] binds the token to one normalized server so a token from
-/// server A is never sent to server B.
+/// [serverIdentity] is the normalized server the token currently belongs to.
+/// Normal requests never fall back to another server; an explicit user server
+/// change rebinds and persists the session so the token can be revalidated at
+/// the new address.
 class AuthSession {
   const AuthSession({
     required this.token,
@@ -42,4 +44,15 @@ class AuthSession {
 
   bool matchesServer(ServerConfig config) =>
       serverIdentity == config.serverIdentity;
+
+  /// Rebinds this session to a user-selected server while keeping the token.
+  AuthSession withServerIdentity(String identity) {
+    return AuthSession(
+      token: token,
+      userId: userId,
+      userType: userType,
+      expiresAt: expiresAt,
+      serverIdentity: identity,
+    );
+  }
 }

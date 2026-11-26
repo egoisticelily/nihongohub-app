@@ -10,6 +10,9 @@ import '../../../../data/models/server/server_config.dart';
 
 enum AuthStatus { restoring, unauthenticated, authenticated }
 
+/// Where the current [AuthState.error] came from.
+enum AuthErrorSource { sessionCheck, login }
+
 /// Authentication state shared by the bootstrap gate, login page and shell.
 class AuthState {
   const AuthState({
@@ -17,15 +20,17 @@ class AuthState {
     this.session,
     this.isLoggingIn = false,
     this.error,
+    this.errorSource,
   });
 
   const AuthState.restoring()
     : status = AuthStatus.restoring,
       session = null,
       isLoggingIn = false,
-      error = null;
+      error = null,
+      errorSource = null;
 
-  const AuthState.unauthenticated({this.error})
+  const AuthState.unauthenticated({this.error, this.errorSource})
     : status = AuthStatus.unauthenticated,
       session = null,
       isLoggingIn = false;
@@ -34,23 +39,27 @@ class AuthState {
     : status = AuthStatus.authenticated,
       session = value,
       isLoggingIn = false,
-      error = null;
+      error = null,
+      errorSource = null;
 
   final AuthStatus status;
   final AuthSession? session;
   final bool isLoggingIn;
   final AppException? error;
+  final AuthErrorSource? errorSource;
 
   AuthState copyWith({
     bool? isLoggingIn,
     AppException? error,
     bool clearError = false,
+    AuthErrorSource? errorSource,
   }) {
     return AuthState(
       status: status,
       session: session,
       isLoggingIn: isLoggingIn ?? this.isLoggingIn,
       error: clearError ? null : (error ?? this.error),
+      errorSource: clearError ? null : (errorSource ?? this.errorSource),
     );
   }
 }
@@ -77,7 +86,10 @@ class AuthController extends Notifier<AuthState> {
       AppLogger.warning(
         '${AppLogMessages.sessionRestoreFailed}: ${error.type.name}',
       );
-      state = AuthState.unauthenticated(error: error);
+      state = AuthState.unauthenticated(
+        error: error,
+        errorSource: AuthErrorSource.sessionCheck,
+      );
     } catch (error, stackTrace) {
       AppLogger.error(
         AppLogMessages.sessionRestoreFailed,
@@ -86,6 +98,7 @@ class AuthController extends Notifier<AuthState> {
       );
       state = AuthState.unauthenticated(
         error: AppException(AppErrorType.unknown, cause: error),
+        errorSource: AuthErrorSource.sessionCheck,
       );
     }
   }
@@ -109,7 +122,11 @@ class AuthController extends Notifier<AuthState> {
       state = AuthState.authenticated(session);
     } on AppException catch (error) {
       AppLogger.warning('${AppLogMessages.loginFailed}: ${error.type.name}');
-      state = state.copyWith(isLoggingIn: false, error: error);
+      state = state.copyWith(
+        isLoggingIn: false,
+        error: error,
+        errorSource: AuthErrorSource.login,
+      );
     } catch (error, stackTrace) {
       AppLogger.error(
         AppLogMessages.loginFailed,
@@ -119,6 +136,43 @@ class AuthController extends Notifier<AuthState> {
       state = state.copyWith(
         isLoggingIn: false,
         error: AppException(AppErrorType.unknown, cause: error),
+        errorSource: AuthErrorSource.login,
+      );
+    }
+  }
+
+  /// Re-validates the locally stored token with the heartbeat API and logs in
+  /// when it succeeds. Only an explicit token failure clears the token; other
+  /// failures keep it and are reported to the login page.
+  Future<void> loginWithStoredSession() async {
+    if (state.isLoggingIn) {
+      return;
+    }
+
+    state = state.copyWith(isLoggingIn: true, clearError: true);
+
+    try {
+      final session = await ref.read(authServiceProvider).restoreSession();
+      state = session == null
+          ? const AuthState.unauthenticated()
+          : AuthState.authenticated(session);
+    } on AppException catch (error) {
+      AppLogger.warning(
+        '${AppLogMessages.sessionRestoreFailed}: ${error.type.name}',
+      );
+      state = AuthState.unauthenticated(
+        error: error,
+        errorSource: AuthErrorSource.sessionCheck,
+      );
+    } catch (error, stackTrace) {
+      AppLogger.error(
+        AppLogMessages.sessionRestoreFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      state = AuthState.unauthenticated(
+        error: AppException(AppErrorType.unknown, cause: error),
+        errorSource: AuthErrorSource.sessionCheck,
       );
     }
   }
@@ -179,6 +233,29 @@ class AuthController extends Notifier<AuthState> {
 
   Future<SavedCredentials?> loadSavedCredentials(ServerConfig config) {
     return ref.read(authServiceProvider).loadSavedCredentials(config);
+  }
+
+  Future<bool> hasUsableStoredSession() {
+    return ref.read(authServiceProvider).hasUsableStoredSession();
+  }
+
+  Future<bool> rebindStoredSessionToServer(ServerConfig config) {
+    return ref.read(authServiceProvider).rebindStoredSessionToServer(config);
+  }
+
+  /// Keeps the token, rebinds it to [config], and returns to the login page.
+  ///
+  /// The in-memory session is ended deliberately so the user chooses whether to
+  /// continue with the kept token or sign in with the account password.
+  Future<void> returnToLoginAfterServerChange(ServerConfig config) async {
+    final session = state.session;
+    if (session != null && !session.matchesServer(config)) {
+      await ref
+          .read(authServiceProvider)
+          .rebindSessionToServer(session: session, config: config);
+    }
+    ref.read(notebookWordsCacheProvider).clear();
+    state = const AuthState.unauthenticated();
   }
 
   Future<void> clearSavedCredentials() {

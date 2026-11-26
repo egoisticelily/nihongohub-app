@@ -6,6 +6,7 @@ import '../../../../core/logging/app_logger.dart';
 import '../../../../core/logging/log_messages.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../data/models/notebook/notebook.dart';
+import '../../../../data/models/server/server_config.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../notebooks/presentation/pages/notebook_detail_page.dart';
 import '../../../notebooks/presentation/pages/notebook_list_page.dart';
@@ -90,7 +91,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     await ref.read(authControllerProvider.notifier).clearSavedCredentials();
   }
 
-  Future<void> _handleServerChanged() async {
-    await ref.read(authControllerProvider.notifier).logout();
+  Future<void> _handleServerChanged(ServerConfig config) async {
+    await ref
+        .read(authControllerProvider.notifier)
+        .returnToLoginAfterServerChange(config);
   }
 }

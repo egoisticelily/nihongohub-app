@@ -5,23 +5,28 @@ import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/errors/api_error_code.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_mapper.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/batch_failure_dialog.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
 import '../../../../core/widgets/loading_state_view.dart';
+import '../../../../data/models/auth/auth_session.dart';
 import '../../../../data/models/common/api_message.dart';
 import '../../../../data/models/notebook/notebook.dart';
 import '../../../../data/models/word/word.dart';
+import '../../../../services/diagnostics/batch_operation_runner.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
 import '../../../words/presentation/pages/word_detail_page.dart';
 import '../../../words/presentation/pages/word_edit_page.dart';
 import '../../../words/presentation/utils/word_actions.dart';
+import '../../../words/presentation/widgets/batch_add_to_notebook_sheet.dart';
+import '../../../words/presentation/widgets/batch_operation_result_dialog.dart';
+import '../../../words/presentation/widgets/batch_word_actions_sheet.dart';
 import '../../../words/presentation/widgets/word_card.dart';
 
 /// P7 notebook detail and word list.
@@ -47,6 +52,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
   List<ApiMessage> _messages = const <ApiMessage>[];
   bool _selectionMode = false;
   final Set<int> _selectedIds = <int>{};
+  bool _isBatchProcessing = false;
   int _loadSequence = 0;
 
   bool get _isVirtual => widget.notebook.isVirtual;
@@ -86,6 +92,9 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
   }
 
   List<Widget> _buildActions(AppLocalizations l10n) {
+    if (_isBatchProcessing) {
+      return const <Widget>[];
+    }
     if (_selectionMode) {
       return [
         IconButton(
@@ -94,9 +103,9 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
           icon: const Icon(Icons.select_all_rounded),
         ),
         IconButton(
-          onPressed: _selectedIds.isEmpty ? null : _deleteSelectedWords,
-          tooltip: l10n.deleteAction,
-          icon: const Icon(Icons.delete_outline_rounded),
+          onPressed: _selectedIds.isEmpty ? null : _openBatchWordActions,
+          tooltip: l10n.batchWordActionsLabel,
+          icon: const Icon(Icons.more_horiz_rounded),
         ),
         IconButton(
           onPressed: _exitSelection,
@@ -113,12 +122,11 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
         tooltip: _isVirtual ? l10n.newWordAction : l10n.addWordAction,
         icon: const Icon(Icons.add),
       ),
-      if (_isVirtual)
-        IconButton(
-          onPressed: _words.isEmpty ? null : _enterSelection,
-          tooltip: l10n.batchSelectAction,
-          icon: const Icon(Icons.checklist_rounded),
-        ),
+      IconButton(
+        onPressed: _words.isEmpty ? null : _enterSelection,
+        tooltip: l10n.batchSelectAction,
+        icon: const Icon(Icons.checklist_rounded),
+      ),
       const SizedBox(width: AppSpacing.sm),
     ];
   }
@@ -157,6 +165,18 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
         children: [
           if (_isLoading) ...[
             const LinearProgressIndicator(minHeight: 2),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          if (_isBatchProcessing) ...[
+            const LinearProgressIndicator(minHeight: 2),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.batchOperationInProgress,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+              ),
+            ),
             const SizedBox(height: AppSpacing.md),
           ],
           if (_isVirtual) ...[
@@ -206,7 +226,7 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
                   showNotInNotebookHint: _isVirtual,
                   selectionMode: _selectionMode,
                   selected: _selectedIds.contains(word.id),
-                  selectable: _isVirtual,
+                  selectable: true,
                   onSelectionChanged: (selected) =>
                       _toggleWordSelection(word.id, selected),
                   onTap: () => _openWordDetail(word),
@@ -389,17 +409,42 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     });
   }
 
-  Future<void> _deleteSelectedWords() async {
-    final l10n = AppLocalizations.of(context);
-    final ids = _selectedIds.toList();
-    if (ids.isEmpty) {
+  List<Word> _selectedWords() {
+    return _words.where((word) => _selectedIds.contains(word.id)).toList();
+  }
+
+  Future<void> _openBatchWordActions() async {
+    final words = _selectedWords();
+    if (words.isEmpty || _isBatchProcessing) {
       return;
     }
 
+    final action = await showBatchWordActionsSheet(
+      context: context,
+      count: words.length,
+      canRemoveFromCurrentNotebook: !_isVirtual,
+    );
+    if (!mounted || action == null) {
+      return;
+    }
+
+    if (action == BatchWordAction.delete) {
+      await _confirmBatchDelete(words);
+      return;
+    }
+    if (action == BatchWordAction.addToNotebook) {
+      await _batchAddToNotebook(words);
+      return;
+    }
+    await _confirmBatchRemove(words);
+  }
+
+  Future<void> _confirmBatchDelete(List<Word> words) async {
+    final l10n = AppLocalizations.of(context);
     final confirmed = await showConfirmDialog(
       context: context,
       title: l10n.deleteSelectedWordsTitle,
-      message: l10n.deleteSelectedWordsMessage(ids.length),
+      message: l10n.deleteSelectedWordsMessage(words.length),
       confirmLabel: l10n.confirmAction,
       cancelLabel: l10n.cancelAction,
       isDestructive: true,
@@ -412,45 +457,134 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
     if (session == null) {
       return;
     }
+    await _runBatch(
+      session: session,
+      operation: BatchOperationKind.deleteWords,
+      words: words,
+      notebookId: _isVirtual ? null : widget.notebook.id,
+      action: (word) =>
+          ref.read(wordServiceProvider).delete(session: session, id: word.id),
+    );
+  }
+
+  Future<void> _batchAddToNotebook(List<Word> words) async {
+    final target = await showModalBottomSheet<Notebook>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => BatchAddToNotebookSheet(
+        count: words.length,
+        currentNotebookId: _isVirtual ? null : widget.notebook.id,
+      ),
+    );
+    if (!mounted || target == null) {
+      return;
+    }
+
+    final session = ref.read(authControllerProvider).session;
+    if (session == null) {
+      return;
+    }
+    final notebookService = ref.read(vocabularyNotebookServiceProvider);
+    await _runBatch(
+      session: session,
+      operation: BatchOperationKind.addToNotebook,
+      words: words,
+      notebookId: target.id,
+      action: (word) async {
+        try {
+          await notebookService.addWord(
+            session: session,
+            wordId: word.id,
+            notebookId: target.id,
+          );
+        } on AppException catch (error) {
+          // 1004 means the association already exists; the desired state is
+          // already reached for a batch add.
+          if (error.apiCode == ApiErrorCode.invalidParameter) {
+            return;
+          }
+          rethrow;
+        }
+      },
+    );
+  }
+
+  Future<void> _confirmBatchRemove(List<Word> words) async {
+    if (_isVirtual) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showConfirmDialog(
+      context: context,
+      title: l10n.removeSelectedWordsTitle,
+      message: l10n.removeSelectedWordsMessage(words.length),
+      confirmLabel: l10n.removeFromCurrentNotebookAction,
+      cancelLabel: l10n.cancelAction,
+      isDestructive: true,
+    );
+    if (confirmed != true || !mounted) {
+      return;
+    }
+
+    final session = ref.read(authControllerProvider).session;
+    if (session == null) {
+      return;
+    }
+    final notebookService = ref.read(vocabularyNotebookServiceProvider);
+    await _runBatch(
+      session: session,
+      operation: BatchOperationKind.removeFromNotebook,
+      words: words,
+      notebookId: widget.notebook.id,
+      action: (word) async {
+        await notebookService.removeWord(
+          session: session,
+          wordId: word.id,
+          notebookId: widget.notebook.id,
+        );
+      },
+    );
+  }
+
+  Future<void> _runBatch({
+    required AuthSession session,
+    required BatchOperationKind operation,
+    required List<Word> words,
+    required Future<void> Function(Word word) action,
+    int? notebookId,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _isBatchProcessing = true;
+    });
 
     try {
-      final failures = await ref
-          .read(wordServiceProvider)
-          .deleteBatch(session: session, ids: ids);
+      final report = await ref
+          .read(batchOperationRunnerProvider)
+          .run(
+            session: session,
+            operation: operation,
+            words: words,
+            action: action,
+            notebookId: notebookId,
+          );
       if (!mounted) {
         return;
       }
-      if (failures.isEmpty) {
-        _exitSelection();
-        _showMessage(l10n.wordsDeleted);
-        await _reloadAfterMutation();
-        return;
-      }
-
-      await _reloadAfterMutation();
+      ref.read(notebookWordsCacheProvider).clear();
+      await _loadWords(refresh: true);
       if (!mounted) {
         return;
       }
-      final failedIds = failures
-          .map((failure) => failure.id)
-          .whereType<int>()
-          .toSet();
-      setState(() {
-        _selectionMode = failedIds.isNotEmpty;
-        _selectedIds
-          ..clear()
-          ..addAll(failedIds);
-      });
-      await showBatchDeleteFailuresDialog(context: context, failures: failures);
+      _exitSelection();
+      await showBatchOperationResultDialog(context: context, report: report);
     } on AppException catch (error) {
       if (!mounted) {
         return;
       }
       if (error.isAuthenticationFailure) {
         await handleAuthFailure(context, ref);
-        return;
-      }
-      if (!mounted) {
         return;
       }
       _showMessage(ErrorMapper.userMessage(error, l10n));
@@ -464,6 +598,12 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
           l10n,
         ),
       );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isBatchProcessing = false;
+        });
+      }
     }
   }
 

@@ -88,9 +88,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('设置'), findsOneWidget);
-    expect(find.text('服务器地址'), findsWidgets);
-    expect(find.text('启用 HTTPS'), findsOneWidget);
     expect(find.text('简体中文'), findsOneWidget);
+
+    // The server card is collapsed by default; expand it to reveal the form.
+    await tester.tap(find.text('服务器'));
+    await tester.pumpAndSettle();
+    expect(find.text('HTTPS'), findsOneWidget);
+    expect(find.text('HTTP'), findsOneWidget);
   });
 
   testWidgets('shows the login form when a server is configured', (
@@ -164,7 +168,7 @@ void main() {
     expect(_navBar(tester).selectedIndex, 0);
     expect(find.text('还没有单词本'), findsOneWidget);
     expect(_navLabel('单词本'), findsOneWidget);
-    expect(_navLabel('学习'), findsOneWidget);
+    expect(_navLabel('练习'), findsOneWidget);
     expect(_navLabel('设置'), findsOneWidget);
 
     await tester.tap(_navIcon(Icons.settings_outlined));
@@ -191,7 +195,7 @@ void main() {
     expect(find.text('清除已保存的账号密码'), findsOneWidget);
   });
 
-  testWidgets('requires login when the startup heartbeat fails', (
+  testWidgets('keeps token and offers retry when startup heartbeat fails', (
     tester,
   ) async {
     const config = ServerConfig(host: 'example.com');
@@ -207,7 +211,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('账号登录'), findsOneWidget);
-    expect(find.text('连接超时，请检查网络或服务器地址'), findsOneWidget);
+    expect(find.text('无法验证登录状态'), findsOneWidget);
+    expect(find.textContaining('连接超时，请检查网络或服务器地址'), findsOneWidget);
   });
 
   testWidgets('switches to the practice tab', (tester) async {

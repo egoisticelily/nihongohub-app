@@ -64,6 +64,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginBlockedByServer => '配置服务器后才能登录';
 
   @override
+  String get storedSessionTitle => '已保存的登录状态';
+
+  @override
+  String get storedSessionDescription => '使用上次保存的 Token 继续登录，无需重新输入账号密码。';
+
+  @override
+  String get continueWithTokenAction => '继续登录';
+
+  @override
+  String get sessionCheckFailedTitle => '无法验证登录状态';
+
+  @override
+  String get sessionCheckFailedHint => '可能是服务器问题。你可以重试，或使用账号密码重新登录。';
+
+  @override
   String get serverConfigured => '服务器已配置';
 
   @override
@@ -211,7 +226,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notebooksTabLabel => '单词本';
 
   @override
-  String get practiceTabLabel => '学习';
+  String get practiceTabLabel => '练习';
 
   @override
   String get settingsTabLabel => '设置';
@@ -430,6 +445,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wordsDeleted => '已删除选中的单词';
 
   @override
+  String get batchWordActionsLabel => '批量操作';
+
+  @override
+  String batchWordActionsTitle(int count) {
+    return '已选择 $count 个单词';
+  }
+
+  @override
+  String get batchWordActionsHint => '批量操作会逐条执行，并统计成功和失败数量。';
+
+  @override
+  String get removeSelectedWordsTitle => '从当前单词本移除';
+
+  @override
+  String removeSelectedWordsMessage(int count) {
+    return '将把选中的 $count 个单词从当前单词本移除，单词本身不会被删除。';
+  }
+
+  @override
+  String get batchOperationInProgress => '正在处理，请稍候…';
+
+  @override
+  String batchOperationTargetHint(int count) {
+    return '将选中的 $count 个单词添加到该单词本';
+  }
+
+  @override
+  String get batchOperationResultTitle => '批量操作完成';
+
+  @override
+  String batchOperationSummary(int success, int failed) {
+    return '成功 $success 个，失败 $failed 个';
+  }
+
+  @override
+  String get batchOperationNoFailures => '全部成功。';
+
+  @override
+  String get batchOperationFailuresLabel => '失败详情';
+
+  @override
+  String batchOperationFailedItem(String word, int id) {
+    return '$word（ID $id）';
+  }
+
+  @override
+  String get batchOperationSeverityInfo => '提示';
+
+  @override
+  String get batchOperationSeverityWarning => '警告';
+
+  @override
+  String get batchOperationSeverityError => '错误';
+
+  @override
+  String get batchOperationSeverityCritical => '严重';
+
+  @override
   String get wordCreateTitle => '新建单词';
 
   @override
@@ -556,37 +629,232 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get practicePageTitle => '学习';
+  String get practicePageTitle => '练习';
 
   @override
   String get practiceIntroTitle => '本地练习';
 
   @override
-  String get practiceIntroDescription => '题目、答案判断和学习进度都在本机完成，不会提交到服务器。';
+  String get practiceIntroDescription => '出题、判分和进度都在本机完成，不会提交到服务器。';
 
   @override
-  String get practiceScopeLabel => '学习范围';
+  String get practiceScopeLabel => '练习范围';
 
   @override
-  String get practiceScopePlaceholder => '选择单词本';
+  String get practiceScopePlaceholder => '选择单词本或单词';
 
   @override
-  String get practiceScopeHint => '从服务器加载单词本后选择';
+  String get practiceScopeHint => '可整本选择，也可跨单词本逐词勾选';
+
+  @override
+  String practiceScopeWordCount(int count) {
+    return '已选 $count 个单词';
+  }
+
+  @override
+  String get practiceScopeTitle => '选择练习范围';
+
+  @override
+  String get practiceScopeEmptyTitle => '还没有单词可选';
+
+  @override
+  String get practiceScopeEmptyDescription => '先在单词本中添加单词，再回来选择练习范围。';
+
+  @override
+  String get practiceScopeLoadFailed => '加载单词本失败';
+
+  @override
+  String get practiceScopeWordsLoadFailed => '加载单词失败';
+
+  @override
+  String practiceScopeNotebookWords(int count) {
+    return '$count 个单词';
+  }
+
+  @override
+  String get practiceScopeSelectNotebook => '整本选择';
+
+  @override
+  String get practiceScopeDeselectNotebook => '取消整本';
+
+  @override
+  String practiceScopeSelectedCount(int count) {
+    return '已选 $count 个单词';
+  }
+
+  @override
+  String get practiceScopeApplyAction => '使用所选单词';
+
+  @override
+  String get practiceScopeClearAction => '清空';
+
+  @override
+  String get practiceScopeDefaultNotebookHint => '包含全部单词';
 
   @override
   String get practiceDirectionLabel => '练习方向';
 
   @override
-  String get practiceDirectionKana => '释义 → 假名';
+  String get practiceDirectionKanaKanji => '假名-汉字';
 
   @override
-  String get practiceDirectionKannji => '释义 → 汉字';
+  String get practiceDirectionMeaningKana => '释义-假名';
 
   @override
-  String get startPracticeAction => '开始学习';
+  String get practiceDirectionKanaKanjiHint => '看汉字写假名，或看假名写汉字（输入题）';
 
   @override
-  String get practiceComingSoonDescription => '取词、出题和判分将在后续阶段接入。';
+  String get practiceDirectionMeaningKanaHint => '看假名选释义，或看释义选假名（选择题）';
+
+  @override
+  String get practiceDirectionNeedsKanji => '该方向需要所选单词中至少一个有汉字';
+
+  @override
+  String get practiceCountLabel => '题目数量';
+
+  @override
+  String get practiceCountAll => '全部';
+
+  @override
+  String practiceCountAvailable(int count) {
+    return '可用 $count 个单词';
+  }
+
+  @override
+  String get practiceNoEligibleWords => '所选单词中没有可以用于该方向的题目';
+
+  @override
+  String get practiceExcludeNoKanjiTitle => '部分单词无法使用';
+
+  @override
+  String practiceExcludeNoKanjiMessage(int count) {
+    return '所选单词中有 $count 个没有汉字，不会进入“假名-汉字”方向的题目。';
+  }
+
+  @override
+  String get practiceContinueAction => '继续练习';
+
+  @override
+  String get startPracticeAction => '开始练习';
+
+  @override
+  String get practiceExitConfirmTitle => '退出练习';
+
+  @override
+  String get practiceExitConfirmMessage => '当前练习进度将不会保存，确定退出吗？';
+
+  @override
+  String practiceProgressLabel(int current, int total) {
+    return '第 $current / $total 题';
+  }
+
+  @override
+  String get practicePromptKanjiToKana => '写出假名和音拍';
+
+  @override
+  String get practicePromptKanaToKanji => '写出汉字';
+
+  @override
+  String get practicePromptKanaToMeaning => '选择正确的释义';
+
+  @override
+  String get practicePromptMeaningToKana => '选择正确的假名和音拍';
+
+  @override
+  String get practiceKanaLabel => '假名';
+
+  @override
+  String get practiceAccentLabel => '音拍';
+
+  @override
+  String get practiceAccentHint => '可留空';
+
+  @override
+  String get practiceKanjiLabel => '汉字';
+
+  @override
+  String get practiceInputModeKeyboard => '键盘';
+
+  @override
+  String get practiceInputModeHandwriting => '手写';
+
+  @override
+  String get practiceSwitchKatakana => 'カナ';
+
+  @override
+  String get practiceSwitchHiragana => 'かな';
+
+  @override
+  String get practiceHandwritingHint => '在下方区域书写';
+
+  @override
+  String get practiceHandwritingCandidates => '识别结果';
+
+  @override
+  String get practiceHandwritingNoCandidates => '没有识别到内容，请重试';
+
+  @override
+  String get practiceHandwritingClear => '清除笔迹';
+
+  @override
+  String get practiceHandwritingRecognize => '识别';
+
+  @override
+  String get practiceHandwritingModelDownload => '下载手写识别模型';
+
+  @override
+  String get practiceHandwritingModelDownloading => '正在下载模型…';
+
+  @override
+  String get practiceHandwritingModelHint => '首次使用手写需要下载日语识别模型。';
+
+  @override
+  String get practiceHandwritingUnavailable => '手写暂不可用，请使用键盘输入';
+
+  @override
+  String get practiceHandwritingUseKeyboard => '改用键盘';
+
+  @override
+  String get practiceSubmitAction => '提交';
+
+  @override
+  String get practiceNextAction => '下一题';
+
+  @override
+  String get practiceCorrectLabel => '回答正确';
+
+  @override
+  String get practiceWrongLabel => '回答错误';
+
+  @override
+  String get practiceYourAnswerLabel => '你的答案';
+
+  @override
+  String get practiceCorrectAnswerLabel => '正确答案';
+
+  @override
+  String get practiceResultTitle => '练习结果';
+
+  @override
+  String get practiceResultTotal => '总题数';
+
+  @override
+  String get practiceResultCorrect => '正确';
+
+  @override
+  String get practiceResultWrong => '错误';
+
+  @override
+  String get practiceResultAccuracy => '正确率';
+
+  @override
+  String get practiceAgainAction => '再练一次';
+
+  @override
+  String get practiceBackHomeAction => '返回练习首页';
+
+  @override
+  String get practiceNoQuestions => '没有生成任何题目';
 
   @override
   String get settingsAccountSectionTitle => '账号';
@@ -673,10 +941,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverSettingsPageDescription => '配置 NihongoHub 后端地址、端口和连接协议。';
 
   @override
-  String get changeServerWarning => '修改服务器地址会退出当前账号，并需要重新登录。';
+  String get changeServerWarning =>
+      '修改服务器地址后将退出当前账号并返回登录页；当前 Token 会保留，可用旧 Token 或账号密码重新登录。';
 
   @override
-  String get serverChangedPleaseLogin => '服务器地址已修改，请重新登录';
+  String get serverChangedReloginTokenKept => '服务器地址已修改，请重新登录（已保留当前 Token）';
 
   @override
   String get featureComingSoon => '该功能将在后续版本提供';
@@ -695,4 +964,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageMoreComing => '更多语言将在后续版本提供';
+
+  @override
+  String get storageSectionTitle => '存储空间';
+
+  @override
+  String get storageSectionHint => '查看和清理日志文件';
+
+  @override
+  String get storageSettingsTitle => '存储空间';
+
+  @override
+  String get storageLogsLabel => '日志文件';
+
+  @override
+  String storageTotalSummary(int count, String size) {
+    return '共 $count 个文件，$size';
+  }
+
+  @override
+  String get storageEmptyTitle => '暂无日志文件';
+
+  @override
+  String get storageEmptyDescription => '批量操作出错后，日志会显示在这里。';
+
+  @override
+  String get storageDeleteAllAction => '删除全部';
+
+  @override
+  String get storageDeleteFileConfirmTitle => '删除日志文件';
+
+  @override
+  String get storageDeleteFileConfirmMessage => '将删除该日志文件，是否继续？';
+
+  @override
+  String get storageDeleteAllConfirmTitle => '删除全部日志';
+
+  @override
+  String get storageDeleteAllConfirmMessage => '将删除所有本地日志文件，是否继续？';
+
+  @override
+  String get storageDeleted => '日志已删除';
+
+  @override
+  String get storageDeleteFailed => '删除日志失败，请重试';
+
+  @override
+  String get storageScanFailed => '扫描日志文件失败';
+
+  @override
+  String get storageRefreshAction => '刷新';
+
+  @override
+  String storageFileMeta(String size, String time) {
+    return '$size · $time';
+  }
 }
