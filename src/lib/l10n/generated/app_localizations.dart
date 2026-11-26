@@ -217,7 +217,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverSettingsHint.
   ///
   /// In zh, this message translates to:
-  /// **'点击设置可修改服务器地址'**
+  /// **'修改地址、端口或连接协议'**
   String get serverSettingsHint;
 
   /// No description provided for @serverSetupHint.
@@ -279,12 +279,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'留空使用默认端口（443 / 80）'**
   String get serverPortHint;
-
-  /// No description provided for @enableHttps.
-  ///
-  /// In zh, this message translates to:
-  /// **'启用 HTTPS'**
-  String get enableHttps;
 
   /// No description provided for @httpsEnabledHint.
   ///
@@ -1180,18 +1174,6 @@ abstract class AppLocalizations {
   /// **'账号'**
   String get settingsAccountSectionTitle;
 
-  /// No description provided for @apiBaseUrlLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'API 地址'**
-  String get apiBaseUrlLabel;
-
-  /// No description provided for @savedCredentialsDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'登录页会自动填充最近一次成功登录的账号和密码。'**
-  String get savedCredentialsDescription;
-
   /// No description provided for @clearSavedCredentialsAction.
   ///
   /// In zh, this message translates to:
@@ -1227,6 +1209,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'修改密码'**
   String get changePasswordAction;
+
+  /// No description provided for @passwordChangeRowHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改后需要使用新密码重新登录'**
+  String get passwordChangeRowHint;
+
+  /// No description provided for @clearSavedCredentialsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录页将不再自动填充账号和密码'**
+  String get clearSavedCredentialsHint;
 
   /// No description provided for @passwordChangePageTitle.
   ///
@@ -1312,11 +1306,35 @@ abstract class AppLocalizations {
   /// **'HTTP'**
   String get serverProtocolHttp;
 
-  /// No description provided for @changeServerAction.
+  /// No description provided for @serverHostSummaryLabel.
   ///
   /// In zh, this message translates to:
-  /// **'修改服务器'**
-  String get changeServerAction;
+  /// **'主机'**
+  String get serverHostSummaryLabel;
+
+  /// No description provided for @serverPortSummaryLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'端口'**
+  String get serverPortSummaryLabel;
+
+  /// No description provided for @serverProtocolSummaryLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'协议'**
+  String get serverProtocolSummaryLabel;
+
+  /// No description provided for @serverSettingsPageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器设置'**
+  String get serverSettingsPageTitle;
+
+  /// No description provided for @serverSettingsPageDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'配置 NihongoHub 后端地址、端口和连接协议。'**
+  String get serverSettingsPageDescription;
 
   /// No description provided for @changeServerWarning.
   ///
@@ -1341,6 +1359,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'语言'**
   String get languageSectionTitle;
+
+  /// No description provided for @changeLanguageAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'更改语言'**
+  String get changeLanguageAction;
+
+  /// No description provided for @languageCurrentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前界面语言'**
+  String get languageCurrentHint;
 
   /// No description provided for @languageChinese.
   ///

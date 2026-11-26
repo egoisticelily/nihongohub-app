@@ -70,7 +70,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverNotConfigured => '服务器未配置';
 
   @override
-  String get serverSettingsHint => '点击设置可修改服务器地址';
+  String get serverSettingsHint => '修改地址、端口或连接协议';
 
   @override
   String get serverSetupHint => '请先填写 NihongoHub 服务器地址';
@@ -101,9 +101,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get serverPortHint => '留空使用默认端口（443 / 80）';
-
-  @override
-  String get enableHttps => '启用 HTTPS';
 
   @override
   String get httpsEnabledHint => '使用加密连接（推荐）';
@@ -577,12 +574,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAccountSectionTitle => '账号';
 
   @override
-  String get apiBaseUrlLabel => 'API 地址';
-
-  @override
-  String get savedCredentialsDescription => '登录页会自动填充最近一次成功登录的账号和密码。';
-
-  @override
   String get clearSavedCredentialsAction => '清除已保存的账号密码';
 
   @override
@@ -599,6 +590,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get changePasswordAction => '修改密码';
+
+  @override
+  String get passwordChangeRowHint => '修改后需要使用新密码重新登录';
+
+  @override
+  String get clearSavedCredentialsHint => '登录页将不再自动填充账号和密码';
 
   @override
   String get passwordChangePageTitle => '修改密码';
@@ -643,7 +640,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverProtocolHttp => 'HTTP';
 
   @override
-  String get changeServerAction => '修改服务器';
+  String get serverHostSummaryLabel => '主机';
+
+  @override
+  String get serverPortSummaryLabel => '端口';
+
+  @override
+  String get serverProtocolSummaryLabel => '协议';
+
+  @override
+  String get serverSettingsPageTitle => '服务器设置';
+
+  @override
+  String get serverSettingsPageDescription => '配置 NihongoHub 后端地址、端口和连接协议。';
 
   @override
   String get changeServerWarning => '修改服务器地址会退出当前账号，并需要重新登录。';
@@ -656,6 +665,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageSectionTitle => '语言';
+
+  @override
+  String get changeLanguageAction => '更改语言';
+
+  @override
+  String get languageCurrentHint => '当前界面语言';
 
   @override
   String get languageChinese => '简体中文';

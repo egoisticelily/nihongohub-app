@@ -18,10 +18,20 @@ class ServerConfigForm extends StatefulWidget {
     super.key,
     this.initialConfig,
     required this.configService,
+    this.confirmSave,
+    this.showCard = true,
   });
 
   final ServerConfig? initialConfig;
   final ServerConfigService configService;
+
+  /// Optional confirmation invoked immediately before saving. Returning false
+  /// aborts the save without changing the form.
+  final Future<bool> Function(ServerConfig config)? confirmSave;
+
+  /// When false, the form is rendered without its own outer card so it can be
+  /// embedded in a settings section card.
+  final bool showCard;
 
   @override
   State<ServerConfigForm> createState() => _ServerConfigFormState();
@@ -67,161 +77,161 @@ class _ServerConfigFormState extends State<ServerConfigForm> {
         ? l10n.finalAddressEmpty
         : previewConfig.apiBaseUrl;
 
-    return Form(
+    final form = Form(
       key: _formKey,
-      child: AppCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AppTextField(
-              label: l10n.serverHostLabel,
-              hint: l10n.serverHostHint,
-              prefixIcon: Icons.dns_outlined,
-              controller: _hostController,
-              enabled: !_isSaving,
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.next,
-              validator: (value) => AppValidators.serverHost(value, l10n),
-              onChanged: (_) => setState(() {}),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTextField(
+            label: l10n.serverHostLabel,
+            hint: l10n.serverHostHint,
+            prefixIcon: Icons.dns_outlined,
+            controller: _hostController,
+            enabled: !_isSaving,
+            keyboardType: TextInputType.url,
+            textInputAction: TextInputAction.next,
+            validator: (value) => AppValidators.serverHost(value, l10n),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppTextField(
+            label: l10n.serverPortLabel,
+            hint: l10n.serverPortHint,
+            prefixIcon: Icons.numbers,
+            controller: _portController,
+            enabled: !_isSaving,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            validator: (value) => AppValidators.serverPort(value, l10n),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            l10n.serverProtocolLabel,
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
             ),
-            const SizedBox(height: AppSpacing.md),
-            AppTextField(
-              label: l10n.serverPortLabel,
-              hint: l10n.serverPortHint,
-              prefixIcon: Icons.numbers,
-              controller: _portController,
-              enabled: !_isSaving,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              validator: (value) => AppValidators.serverPort(value, l10n),
-              onChanged: (_) => setState(() {}),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Text(
-              l10n.serverProtocolLabel,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(
+                value: true,
+                label: Text(l10n.serverProtocolHttps),
+                icon: const Icon(Icons.lock_outline_rounded),
               ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(
-                  value: true,
-                  label: Text(l10n.serverProtocolHttps),
-                  icon: const Icon(Icons.lock_outline_rounded),
-                ),
-                ButtonSegment(
-                  value: false,
-                  label: Text(l10n.serverProtocolHttp),
-                  icon: const Icon(Icons.lock_open_rounded),
-                ),
-              ],
-              selected: <bool>{_useHttps},
-              onSelectionChanged: _isSaving
-                  ? null
-                  : (values) {
-                      if (values.isNotEmpty) {
-                        setState(() {
-                          _useHttps = values.first;
-                        });
-                      }
-                    },
-              showSelectedIcon: false,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              _useHttps ? l10n.httpsEnabledHint : l10n.httpEnabledHint,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
+              ButtonSegment(
+                value: false,
+                label: Text(l10n.serverProtocolHttp),
+                icon: const Icon(Icons.lock_open_rounded),
               ),
+            ],
+            selected: <bool>{_useHttps},
+            onSelectionChanged: _isSaving
+                ? null
+                : (values) {
+                    if (values.isNotEmpty) {
+                      setState(() {
+                        _useHttps = values.first;
+                      });
+                    }
+                  },
+            showSelectedIcon: false,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            _useHttps ? l10n.httpsEnabledHint : l10n.httpEnabledHint,
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 12,
             ),
-            AnimatedCrossFade(
-              duration: const Duration(milliseconds: 200),
-              crossFadeState: _useHttps
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
-              firstChild: const SizedBox.shrink(),
-              secondChild: Container(
-                width: double.infinity,
-                margin: const EdgeInsets.only(top: AppSpacing.md),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.warningSurface,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                  border: Border.all(color: AppColors.warningBorder),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.warning_amber_rounded,
-                      color: AppColors.warning,
-                      size: 18,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        l10n.httpWarning,
-                        style: const TextStyle(
-                          color: AppColors.warning,
-                          fontSize: 12,
-                          height: 1.4,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Container(
+          ),
+          AnimatedCrossFade(
+            duration: const Duration(milliseconds: 200),
+            crossFadeState: _useHttps
+                ? CrossFadeState.showFirst
+                : CrossFadeState.showSecond,
+            firstChild: const SizedBox.shrink(),
+            secondChild: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(14),
+              margin: const EdgeInsets.only(top: AppSpacing.md),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.fieldFill,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                border: Border.all(color: AppColors.border),
+                color: AppColors.warningSurface,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                border: Border.all(color: AppColors.warningBorder),
               ),
-              child: Column(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.finalAddressLabel,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  const Icon(
+                    Icons.warning_amber_rounded,
+                    color: AppColors.warning,
+                    size: 18,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    preview,
-                    style: TextStyle(
-                      color: host.isEmpty
-                          ? AppColors.textTertiary
-                          : AppColors.textPrimary,
-                      fontSize: 13,
-                      fontFamily: 'monospace',
-                      height: 1.4,
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.httpWarning,
+                      style: const TextStyle(
+                        color: AppColors.warning,
+                        fontSize: 12,
+                        height: 1.4,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.lg),
-            AppButton(
-              label: l10n.saveButton,
-              isLoading: _isSaving,
-              onPressed: _isSaving ? null : _save,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.fieldFill,
+              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              border: Border.all(color: AppColors.border),
             ),
-          ],
-        ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.finalAddressLabel,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  preview,
+                  style: TextStyle(
+                    color: host.isEmpty
+                        ? AppColors.textTertiary
+                        : AppColors.textPrimary,
+                    fontSize: 13,
+                    fontFamily: 'monospace',
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AppButton(
+            label: l10n.saveButton,
+            isLoading: _isSaving,
+            onPressed: _isSaving ? null : _save,
+          ),
+        ],
       ),
     );
+
+    return widget.showCard ? AppCard(child: form) : form;
   }
 
   Future<void> _save() async {
@@ -238,6 +248,14 @@ class _ServerConfigFormState extends State<ServerConfigForm> {
       port: port.isEmpty ? null : int.parse(port),
       useHttps: _useHttps,
     );
+
+    final confirmSave = widget.confirmSave;
+    if (confirmSave != null) {
+      final confirmed = await confirmSave(config);
+      if (!mounted || !confirmed) {
+        return;
+      }
+    }
 
     setState(() {
       _isSaving = true;
