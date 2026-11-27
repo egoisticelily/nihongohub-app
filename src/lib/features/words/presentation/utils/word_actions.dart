@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../core/errors/api_error_code.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_mapper.dart';
@@ -11,7 +13,6 @@ import '../../../../data/models/notebook/notebook.dart';
 import '../../../../data/models/word/word.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
-import '../pages/word_edit_page.dart';
 import '../widgets/add_to_notebook_sheet.dart';
 import '../widgets/word_actions_sheet.dart';
 
@@ -60,8 +61,9 @@ bool _markChanged(WidgetRef ref, bool changed) {
 }
 
 Future<bool> _editWord(BuildContext context, Word word) async {
-  final updated = await Navigator.of(context).push<bool>(
-    MaterialPageRoute(builder: (_) => WordEditPage.edit(word: word)),
+  final updated = await context.push<bool>(
+    RoutePaths.wordEdit(word.id),
+    extra: word,
   );
   return updated == true;
 }

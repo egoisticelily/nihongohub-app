@@ -4,9 +4,9 @@ import '../../../../core/utils/romaji_kana.dart';
 
 /// Editing state for a kana answer typed with the romaji keyboard.
 ///
-/// Only the raw romaji buffer is stored. Kana is derived from it after every
-/// key, so backspace and retyping always yield the same kana for the same
-/// romaji.
+/// Only the pending romaji buffer is stored. Completed syllables are converted
+/// to kana immediately, using the script mode at that moment, so switching
+/// between hiragana and katakana never rewrites text that was already entered.
 class KanaInputController extends ChangeNotifier {
   KanaInputController();
 
@@ -16,29 +16,21 @@ class KanaInputController extends ChangeNotifier {
   String _committedKana = '';
   bool _katakanaMode = false;
 
-  /// Whether the answer is displayed and submitted as katakana.
+  /// Whether the next completed syllable is produced as katakana.
   bool get katakanaMode => _katakanaMode;
 
-  /// The stored kana is always hiragana; conversion happens on read.
-  String get _kana => _committedKana + _result.committed;
-
-  String _finalize(String kana) =>
-      _katakanaMode ? RomajiKanaConverter.hiraganaToKatakana(kana) : kana;
-
-  /// Confirmed kana, including kana appended from handwriting.
-  String get text => _finalize(_kana);
+  /// Confirmed kana, already in the script it was entered with.
+  String get text => _committedKana;
 
   /// Trailing romaji that is not yet a complete syllable.
-  String get pendingRomaji => _result.pending;
+  String get pendingRomaji => _buffer;
 
   /// Kana plus the pending romaji, for display only.
-  String get displayText => '${_finalize(_kana)}$pendingRomaji';
+  String get displayText => '$_committedKana$_buffer';
 
   bool get isEmpty => _buffer.isEmpty && _committedKana.isEmpty;
 
-  bool get canSubmit => text.isNotEmpty && pendingRomaji.isEmpty;
-
-  RomajiKanaResult get _result => RomajiKanaConverter.convert(_buffer);
+  bool get canSubmit => _committedKana.isNotEmpty && _buffer.isEmpty;
 
   void toggleKatakanaMode() {
     _katakanaMode = !_katakanaMode;
@@ -50,6 +42,13 @@ class KanaInputController extends ChangeNotifier {
       return;
     }
     _buffer = '$_buffer$key';
+    final result = RomajiKanaConverter.convert(_buffer);
+    if (result.committed.isNotEmpty) {
+      // Only the newly completed syllable is converted; earlier characters are
+      // left untouched.
+      _committedKana = '$_committedKana${_finalize(result.committed)}';
+      _buffer = result.pending;
+    }
     notifyListeners();
   }
 
@@ -79,24 +78,26 @@ class KanaInputController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Appends kana produced by handwriting or the small-kana keys.
+  /// Appends kana produced by handwriting or a direct kana key.
   void appendKana(String kana) {
     if (kana.isEmpty || displayText.length + kana.length > maxLength) {
       return;
     }
-    // A pending syllable is committed as typed before appending, so `k` + ん
-    // keeps the k rather than dropping it.
-    _committedKana = '$_committedKana${_result.committed}$kana';
-    _buffer = pendingRomaji;
+    // A full kana means any unfinished romaji is abandoned.
+    _buffer = '';
+    _committedKana = '$_committedKana${_finalize(kana)}';
     notifyListeners();
   }
 
   /// Replaces everything with handwritten kana.
   void replaceKana(String kana) {
-    _committedKana = kana;
     _buffer = '';
+    _committedKana = _finalize(kana);
     notifyListeners();
   }
+
+  String _finalize(String kana) =>
+      _katakanaMode ? RomajiKanaConverter.hiraganaToKatakana(kana) : kana;
 
   int _lastKanaLength(String value) {
     final runes = value.runes.toList();

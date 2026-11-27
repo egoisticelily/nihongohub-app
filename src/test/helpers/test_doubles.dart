@@ -1,4 +1,5 @@
 import 'package:nihongohub_app/core/errors/app_exception.dart';
+import 'package:nihongohub_app/core/logging/error_log_context.dart';
 import 'package:nihongohub_app/core/network/api_client.dart';
 import 'package:nihongohub_app/core/storage/secure_credential_storage.dart';
 import 'package:nihongohub_app/core/storage/secure_token_storage.dart';
@@ -84,6 +85,7 @@ class FakeAuthRepository extends AuthRepository {
   Future<void> heartbeat({
     required ServerConfig config,
     required String token,
+    ErrorLogContext? logContext,
   }) async {
     if (!heartbeatSucceeds) {
       throw const AppException(AppErrorType.timeout);

@@ -1,9 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Languages the app is designed to support.
-///
-/// Only [zhCN] is enabled for now. [en] and [ja] reserve the future
-/// localization entry points; no translations are provided yet.
+/// Languages the app can display.
 enum AppLanguage {
   zhCN('zh', 'CN'),
   en('en', null),
@@ -19,7 +16,19 @@ enum AppLanguage {
     return code == null ? Locale(languageCode) : Locale(languageCode, code);
   }
 
-  bool get isSupported => this == AppLanguage.zhCN;
+  static const AppLanguage defaultLanguage = AppLanguage.zhCN;
 
-  static const AppLanguage current = AppLanguage.zhCN;
+  static AppLanguage? fromLanguageCode(String? code) {
+    final normalized = code?.trim().toLowerCase();
+    if (normalized == null || normalized.isEmpty) {
+      return null;
+    }
+
+    return switch (normalized.split(RegExp('[-_]')).first) {
+      'zh' => AppLanguage.zhCN,
+      'en' => AppLanguage.en,
+      'ja' => AppLanguage.ja,
+      _ => null,
+    };
+  }
 }

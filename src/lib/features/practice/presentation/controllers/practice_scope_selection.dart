@@ -4,93 +4,124 @@ import '../../../../data/models/word/word.dart';
 
 /// Selection state shared across every notebook in the scope page.
 ///
-/// A word can live in several notebooks; its checked state is keyed by word id
-/// so checking it in one notebook checks it everywhere.
+/// Whole-notebook selection is tracked explicitly, separately from individual
+/// words. This matters when one notebook happens to contain every word: the
+/// default notebook must not appear "selected as a whole" just because another
+/// notebook's selection covered its words.
 class PracticeScopeSelection extends ChangeNotifier {
   PracticeScopeSelection({List<Word> initial = const <Word>[]})
-    : _selected = <int, Word>{for (final word in initial) word.id: word};
+    : _individualWords = <int, Word>{for (final word in initial) word.id: word};
 
-  final Map<int, Word> _selected;
+  /// Words explicitly checked by the user.
+  final Map<int, Word> _individualWords;
+
+  /// Notebooks explicitly selected with "select whole notebook".
+  final Set<int> _wholeNotebooks = <int>{};
+
+  /// Words excluded from a whole-notebook selection by unchecking them.
+  final Set<int> _excludedWords = <int>{};
 
   /// Words of each notebook the page has loaded, keyed by notebook id.
   final Map<int, List<Word>> _notebookWords = <int, List<Word>>{};
 
-  List<Word> get words => _selected.values.toList(growable: false);
+  List<Word> get words => _effectiveWords().values.toList(growable: false);
 
-  int get count => _selected.length;
+  int get count => _effectiveWords().length;
 
-  bool isSelected(int wordId) => _selected.containsKey(wordId);
+  bool get isEmpty => count == 0;
 
-  bool get isEmpty => _selected.isEmpty;
+  bool isSelected(int wordId) {
+    if (_excludedWords.contains(wordId)) {
+      return false;
+    }
+    if (_individualWords.containsKey(wordId)) {
+      return true;
+    }
+    for (final notebookId in _wholeNotebooks) {
+      final words = _notebookWords[notebookId];
+      if (words != null && words.any((word) => word.id == wordId)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-  /// Restores a selection previously made on this page.
+  /// True only when the user explicitly selected the whole notebook.
+  ///
+  /// It is deliberately not derived from every word being checked, so selecting
+  /// a notebook that contains all words does not mark other notebooks as
+  /// selected.
+  bool isNotebookFullySelected(int notebookId) =>
+      _wholeNotebooks.contains(notebookId);
+
+  /// Restores a previous selection as individual words.
   void setInitial(List<Word> words) {
-    _selected
+    _individualWords
       ..clear()
       ..addEntries(words.map((word) => MapEntry(word.id, word)));
+    _wholeNotebooks.clear();
+    _excludedWords.clear();
     notifyListeners();
   }
 
-  /// Tells the selection which words a notebook contains, so that cancelling
-  /// a whole notebook can keep words still covered by another whole notebook.
+  /// Tells the selection which words a notebook contains.
   void registerNotebook(int notebookId, List<Word> words) {
     _notebookWords[notebookId] = words;
   }
 
   void toggle(Word word) {
-    if (_selected.containsKey(word.id)) {
-      _selected.remove(word.id);
+    if (isSelected(word.id)) {
+      _individualWords.remove(word.id);
+      _excludedWords.add(word.id);
     } else {
-      _selected[word.id] = word;
+      _excludedWords.remove(word.id);
+      _individualWords[word.id] = word;
     }
     notifyListeners();
   }
 
-  /// Selects or clears every word of one notebook.
+  /// Selects or clears one notebook as a whole.
   ///
-  /// Clearing keeps a word that another fully selected notebook also contains,
-  /// because cancelling this notebook does not mean cancelling that one.
+  /// Selecting clears exclusions for that notebook's words. Clearing only drops
+  /// the whole-notebook flag: individually selected words stay, and words
+  /// covered by another whole notebook stay.
   void setNotebook(int notebookId, {required bool selected}) {
-    final words = _notebookWords[notebookId] ?? const <Word>[];
     if (selected) {
+      _wholeNotebooks.add(notebookId);
+      final words = _notebookWords[notebookId] ?? const <Word>[];
       for (final word in words) {
-        _selected[word.id] = word;
+        _excludedWords.remove(word.id);
       }
     } else {
-      final keptByOthers = _wordIdsOfOtherWholeNotebooks(notebookId);
-      for (final word in words) {
-        if (!keptByOthers.contains(word.id)) {
-          _selected.remove(word.id);
-        }
-      }
+      _wholeNotebooks.remove(notebookId);
     }
     notifyListeners();
-  }
-
-  bool isNotebookFullySelected(int notebookId) {
-    final words = _notebookWords[notebookId];
-    if (words == null || words.isEmpty) {
-      return false;
-    }
-    return words.every((word) => _selected.containsKey(word.id));
   }
 
   void clear() {
-    if (_selected.isEmpty) {
+    if (isEmpty && _wholeNotebooks.isEmpty && _individualWords.isEmpty) {
       return;
     }
-    _selected.clear();
+    _individualWords.clear();
+    _wholeNotebooks.clear();
+    _excludedWords.clear();
     notifyListeners();
   }
 
-  Set<int> _wordIdsOfOtherWholeNotebooks(int excludedNotebookId) {
-    final ids = <int>{};
-    for (final entry in _notebookWords.entries) {
-      if (entry.key != excludedNotebookId &&
-          isNotebookFullySelected(entry.key)) {
-        ids.addAll(entry.value.map((word) => word.id));
+  Map<int, Word> _effectiveWords() {
+    final result = <int, Word>{};
+    for (final notebookId in _wholeNotebooks) {
+      for (final word in _notebookWords[notebookId] ?? const <Word>[]) {
+        if (!_excludedWords.contains(word.id)) {
+          result[word.id] = word;
+        }
       }
     }
-    return ids;
+    for (final entry in _individualWords.entries) {
+      if (!_excludedWords.contains(entry.key)) {
+        result[entry.key] = entry.value;
+      }
+    }
+    return result;
   }
 }

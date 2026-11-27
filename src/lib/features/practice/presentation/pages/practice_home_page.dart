@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -12,8 +14,6 @@ import '../../../../data/models/word/word.dart';
 import '../../../../services/practice/models/practice_direction.dart';
 import '../../../../services/practice/models/practice_scope.dart';
 import '../../../../services/practice/models/practice_question.dart';
-import 'practice_scope_page.dart';
-import 'practice_session_page.dart';
 import '../widgets/direction_selector.dart';
 
 /// Question count presets offered before a session. `null` means "all".
@@ -270,10 +270,9 @@ class _PracticeHomePageState extends ConsumerState<PracticeHomePage> {
   }
 
   Future<void> _pickScope() async {
-    final result = await Navigator.of(context).push<List<Word>>(
-      MaterialPageRoute(
-        builder: (_) => PracticeScopePage(initialSelection: _selectedWords),
-      ),
+    final result = await context.push<List<Word>>(
+      RoutePaths.practiceScope,
+      extra: _selectedWords,
     );
     if (result == null || !mounted) {
       return;
@@ -324,11 +323,7 @@ class _PracticeHomePageState extends ConsumerState<PracticeHomePage> {
         _showMessage(l10n.practiceNoQuestions);
         return;
       }
-      await Navigator.of(context).push<void>(
-        MaterialPageRoute(
-          builder: (_) => PracticeSessionPage(session: session),
-        ),
-      );
+      await context.push<void>(RoutePaths.practiceSession, extra: session);
     } finally {
       if (mounted) {
         setState(() => _isStarting = false);

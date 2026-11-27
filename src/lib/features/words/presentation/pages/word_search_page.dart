@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
+import '../../../../app/router/route_args.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/app_exception.dart';
@@ -18,7 +21,6 @@ import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
 import '../utils/word_actions.dart';
 import '../widgets/word_card.dart';
-import 'word_detail_page.dart';
 
 /// Global word search page opened from the notebook list.
 ///
@@ -277,9 +279,10 @@ class _WordSearchPageState extends ConsumerState<WordSearchPage> {
   }
 
   Future<void> _openWordDetail(Word word) async {
-    final changed = await Navigator.of(
-      context,
-    ).push<bool>(MaterialPageRoute(builder: (_) => WordDetailPage(word: word)));
+    final changed = await context.push<bool>(
+      RoutePaths.wordDetail(word.id),
+      extra: WordDetailRouteArgs(word: word),
+    );
     if (!mounted || changed != true) {
       return;
     }

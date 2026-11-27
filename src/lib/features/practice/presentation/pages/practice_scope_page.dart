@@ -49,13 +49,22 @@ class _PracticeScopePageState extends ConsumerState<PracticeScopePage> {
   void initState() {
     super.initState();
     _selection.setInitial(widget.initialSelection);
+    _selection.addListener(_onSelectionChanged);
     Future<void>.microtask(_loadNotebooks);
   }
 
   @override
   void dispose() {
-    _selection.dispose();
+    _selection
+      ..removeListener(_onSelectionChanged)
+      ..dispose();
     super.dispose();
+  }
+
+  void _onSelectionChanged() {
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   Future<void> _loadNotebooks() async {
@@ -285,20 +294,21 @@ class _PracticeScopePageState extends ConsumerState<PracticeScopePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
-            onTap: () => setState(() {
-              entry.isExpanded = !entry.isExpanded;
-            }),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.md - 2,
-                AppSpacing.sm,
-                AppSpacing.md - 2,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.sm,
+              AppSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() {
+                      entry.isExpanded = !entry.isExpanded;
+                    }),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -332,29 +342,32 @@ class _PracticeScopePageState extends ConsumerState<PracticeScopePage> {
                       ],
                     ),
                   ),
-                  if (hasWords)
-                    TextButton(
-                      onPressed: () => setState(() {
-                        _selection.setNotebook(
-                          notebook.id,
-                          selected: !allSelected,
-                        );
-                      }),
-                      child: Text(
-                        allSelected
-                            ? l10n.practiceScopeDeselectNotebook
-                            : l10n.practiceScopeSelectNotebook,
-                      ),
+                ),
+                if (hasWords)
+                  TextButton(
+                    onPressed: () => _selection.setNotebook(
+                      notebook.id,
+                      selected: !allSelected,
                     ),
-                  Icon(
+                    child: Text(
+                      allSelected
+                          ? l10n.practiceScopeDeselectNotebook
+                          : l10n.practiceScopeSelectNotebook,
+                    ),
+                  ),
+                IconButton(
+                  onPressed: () => setState(() {
+                    entry.isExpanded = !entry.isExpanded;
+                  }),
+                  tooltip: l10n.practiceScopeExpandTooltip,
+                  icon: Icon(
                     entry.isExpanded
                         ? Icons.expand_less_rounded
                         : Icons.expand_more_rounded,
                     color: AppColors.textTertiary,
                   ),
-                  const SizedBox(width: AppSpacing.xs),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
           if (entry.isExpanded) ...[

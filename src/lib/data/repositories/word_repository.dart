@@ -1,5 +1,7 @@
 import '../../core/constants/api_constants.dart';
 import '../../core/errors/api_error_code.dart';
+import '../../core/errors/app_exception.dart';
+import '../../core/logging/error_reporter.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/request_builder.dart';
 import '../models/auth/auth_session.dart';
@@ -11,9 +13,12 @@ import '../models/word/word_search_result.dart';
 /// Word reads always carry a notebook id. There is no repository method that
 /// fetches all words without a notebook context.
 class WordRepository {
-  WordRepository({required ApiClient client}) : _client = client;
+  WordRepository({required ApiClient client, ErrorReporter? errorReporter})
+    : _client = client,
+      _errorReporter = errorReporter;
 
   final ApiClient _client;
+  final ErrorReporter? _errorReporter;
 
   Future<WordSearchResult> searchByNotebook(
     AuthSession session,
@@ -23,6 +28,7 @@ class WordRepository {
       session: session,
       path: ApiConstants.wordsSearchByNotebook,
       data: <String, Object?>{'id': notebookId},
+      notebookId: notebookId,
     );
   }
 
@@ -38,14 +44,28 @@ class WordRepository {
     required AuthSession session,
     required String path,
     required Map<String, Object?> data,
+    int? notebookId,
   }) async {
     final response = await _client.post(
       baseUrl: session.apiBaseUrl,
       path: path,
       body: RequestBuilder.withToken(session.token, data: data),
+      logContext: session.errorLogContext,
+      notebookId: notebookId,
     );
-    response.ensureSuccess();
-    return WordSearchResult.fromJson(response.requireDataMap());
+    try {
+      response.ensureSuccess();
+      return WordSearchResult.fromJson(response.requireDataMap());
+    } on AppException catch (error) {
+      throw await logApiFailure(
+        reporter: _errorReporter,
+        error: error,
+        operation: 'words.fetch',
+        endpoint: path,
+        context: session.errorLogContext,
+        notebookId: notebookId,
+      );
+    }
   }
 
   /// Creates a word and returns its id when the backend includes one.
@@ -73,6 +93,7 @@ class WordRepository {
           'note': note,
         },
       ),
+      logContext: session.errorLogContext,
     );
     response.ensureSuccess();
     final data = response.data;
@@ -108,6 +129,8 @@ class WordRepository {
           'note': note,
         },
       ),
+      logContext: session.errorLogContext,
+      wordId: id,
     );
     response.ensureSuccess();
   }
@@ -120,6 +143,8 @@ class WordRepository {
         session.token,
         data: <String, Object?>{'id': id},
       ),
+      logContext: session.errorLogContext,
+      wordId: id,
     );
     response.ensureSuccess();
   }
@@ -142,6 +167,7 @@ class WordRepository {
           'words': filtered.map((id) => <String, Object?>{'id': id}).toList(),
         },
       ),
+      logContext: session.errorLogContext,
     );
 
     if (response.isSuccessful) {

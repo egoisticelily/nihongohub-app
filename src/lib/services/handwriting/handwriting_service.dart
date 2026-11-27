@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/app_logger.dart';
+import '../../../core/logging/error_reporter.dart';
+import '../../../core/logging/error_severity.dart';
 import '../../../core/logging/log_messages.dart';
 import '../../app/providers.dart';
 import 'handwriting_engine.dart';
@@ -31,9 +33,12 @@ enum HandwritingOutcome { recognized, noCandidates, failed }
 /// UI. Recognition errors become [HandwritingOutcome.failed] so the caller can
 /// fall back to the on-screen kana keyboard.
 class HandwritingService extends Notifier<HandwritingState> {
+  ErrorReporter? _errorReporter;
+
   @override
   HandwritingState build() {
     final engine = ref.watch(handwritingEngineProvider);
+    _errorReporter = ref.read(errorReportServiceProvider);
     ref.onDispose(engine.close);
     return const HandwritingState();
   }
@@ -87,6 +92,12 @@ class HandwritingService extends Notifier<HandwritingState> {
         AppLogMessages.handwritingRecognizeFailed,
         error: error,
         stackTrace: stackTrace,
+      );
+      await _errorReporter?.recordAppError(
+        operation: 'handwriting.recognize',
+        error: error,
+        severity: ErrorSeverity.error,
+        detail: 'Handwriting recognition failed',
       );
       _setStatus(HandwritingModelStatus.unknown);
       return (HandwritingOutcome.failed, const <HandwritingCandidate>[]);

@@ -179,7 +179,7 @@ class _PasswordChangePageState extends ConsumerState<PasswordChangePage> {
     final l10n = AppLocalizations.of(context);
     final password = value ?? '';
     if (password.trim().isEmpty) {
-      return l10n.validationPasswordRequired;
+      return l10n.validationNewPasswordRequired;
     }
     if (password.length < 8) {
       return l10n.validationPasswordMinLength;

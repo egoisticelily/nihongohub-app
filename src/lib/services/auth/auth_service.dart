@@ -1,6 +1,9 @@
 import '../../core/errors/api_error_code.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/logging/app_logger.dart';
+import '../../core/logging/error_log_context.dart';
+import '../../core/logging/error_reporter.dart';
+import '../../core/logging/error_severity.dart';
 import '../../core/logging/log_messages.dart';
 import '../../core/storage/secure_credential_storage.dart';
 import '../../core/storage/secure_token_storage.dart';
@@ -17,15 +20,43 @@ class AuthService {
     required TokenStorage tokenStorage,
     required CredentialStorage credentialStorage,
     required ServerConfigService configService,
+    ErrorReporter? errorReporter,
   }) : _repository = repository,
        _tokenStorage = tokenStorage,
        _credentialStorage = credentialStorage,
-       _configService = configService;
+       _configService = configService,
+       _errorReporter = errorReporter;
 
   final AuthRepository _repository;
   final TokenStorage _tokenStorage;
   final CredentialStorage _credentialStorage;
   final ServerConfigService _configService;
+  final ErrorReporter? _errorReporter;
+
+  Future<void> _report({
+    required String operation,
+    required Object error,
+    required String detail,
+    AuthSession? session,
+    String? serverIdentity,
+  }) {
+    final reporter = _errorReporter;
+    if (reporter == null) {
+      return Future<void>.value();
+    }
+    final context =
+        session?.errorLogContext ??
+        (serverIdentity == null
+            ? null
+            : ErrorLogContext(serverIdentity: serverIdentity));
+    return reporter.recordAppError(
+      operation: operation,
+      error: error,
+      severity: ErrorSeverity.error,
+      context: context,
+      detail: detail,
+    );
+  }
 
   /// Returns a usable session or `null`.
   ///
@@ -59,6 +90,11 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
+      await _report(
+        operation: 'auth.session.read',
+        error: error,
+        detail: 'Failed to read the stored authentication session',
+      );
       await _clearQuietly();
       return null;
     }
@@ -83,7 +119,11 @@ class AuthService {
     // token/authentication failure clears the local session; network, timeout
     // and server errors keep the token so the user can retry.
     try {
-      await _repository.heartbeat(config: config, token: session.token);
+      await _repository.heartbeat(
+        config: config,
+        token: session.token,
+        logContext: session.errorLogContext,
+      );
       AppLogger.info(AppLogMessages.sessionHeartbeatSucceeded);
     } catch (error) {
       final isTokenFailure =
@@ -106,11 +146,17 @@ class AuthService {
   /// Local expiry/server mismatches are treated as unusable without hitting the
   /// network; the login page can then offer a token-based sign-in.
   Future<bool> hasUsableStoredSession() async {
+    ServerConfig? config;
     try {
-      final config = await _configService.load();
-      if (config == null || !config.isConfigured) {
-        return false;
-      }
+      config = await _configService.load();
+    } catch (_) {
+      return false;
+    }
+    if (config == null || !config.isConfigured) {
+      return false;
+    }
+
+    try {
       final session = await _tokenStorage.read();
       return session != null &&
           session.matchesServer(config) &&
@@ -120,6 +166,12 @@ class AuthService {
         AppLogMessages.sessionStorageReadFailed,
         error: error,
         stackTrace: stackTrace,
+      );
+      await _report(
+        operation: 'auth.session.available',
+        error: error,
+        detail: 'Failed to read the stored authentication session',
+        serverIdentity: config.serverIdentity,
       );
       return false;
     }
@@ -161,6 +213,12 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
+      await _report(
+        operation: 'auth.session.rebind_stored',
+        error: error,
+        detail: 'Failed to read the stored session before rebinding',
+        serverIdentity: config.serverIdentity,
+      );
       return false;
     }
   }
@@ -177,6 +235,12 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
+      await _report(
+        operation: 'auth.session.persist_rebind',
+        error: error,
+        detail: 'Failed to persist the server binding on the session',
+        session: session,
+      );
     }
   }
 
@@ -192,10 +256,17 @@ class AuthService {
     );
 
     if (!result.expiresAt.isAfter(DateTime.now().toUtc())) {
-      throw const AppException(
+      const error = AppException(
         AppErrorType.invalidResponse,
         message: 'Login response token is already expired',
       );
+      await _report(
+        operation: 'auth.login.expired_token',
+        error: error,
+        detail: error.logDetail,
+        serverIdentity: config.serverIdentity,
+      );
+      throw error.markLogged();
     }
 
     final session = AuthSession.fromLoginResult(result, config);
@@ -207,7 +278,14 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
-      throw AppException(AppErrorType.storage, cause: error);
+      final appError = AppException(AppErrorType.storage, cause: error);
+      await _report(
+        operation: 'auth.login.persist_session',
+        error: appError,
+        detail: 'Failed to persist the login session',
+        session: session,
+      );
+      throw appError.markLogged();
     }
 
     await _saveCredentials(
@@ -278,6 +356,12 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
+      await _report(
+        operation: 'auth.credentials.update_password',
+        error: error,
+        detail: 'Failed to update the saved password after a password change',
+        session: session,
+      );
       // A stale saved password would fail the next prefill, so remove it.
       try {
         await _credentialStorage.clear();
@@ -286,6 +370,12 @@ class AuthService {
           AppLogMessages.savedCredentialsClearFailed,
           error: clearError,
           stackTrace: clearStackTrace,
+        );
+        await _report(
+          operation: 'auth.credentials.clear_after_update_failure',
+          error: clearError,
+          detail: 'Failed to clear credentials after a password update error',
+          session: session,
         );
       }
     }
@@ -318,6 +408,12 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
+      await _report(
+        operation: 'auth.credentials.read',
+        error: error,
+        detail: 'Failed to read saved credentials',
+        serverIdentity: serverIdentity,
+      );
       return null;
     }
   }
@@ -331,6 +427,11 @@ class AuthService {
         AppLogMessages.savedCredentialsClearFailed,
         error: error,
         stackTrace: stackTrace,
+      );
+      await _report(
+        operation: 'auth.credentials.clear',
+        error: error,
+        detail: 'Failed to clear saved credentials',
       );
       rethrow;
     }
@@ -357,6 +458,12 @@ class AuthService {
         error: error,
         stackTrace: stackTrace,
       );
+      await _report(
+        operation: 'auth.credentials.save',
+        error: error,
+        detail: 'Failed to save credentials for login prefill',
+        serverIdentity: config.serverIdentity,
+      );
     }
   }
 
@@ -369,6 +476,11 @@ class AuthService {
         AppLogMessages.sessionStorageClearFailed,
         error: error,
         stackTrace: stackTrace,
+      );
+      await _report(
+        operation: 'auth.logout.clear_session',
+        error: error,
+        detail: 'Failed to clear the session during logout',
       );
       rethrow;
     }
@@ -385,6 +497,11 @@ class AuthService {
         AppLogMessages.sessionStorageClearFailed,
         error: error,
         stackTrace: stackTrace,
+      );
+      await _report(
+        operation: 'auth.session.clear',
+        error: error,
+        detail: 'Failed to clear the stored authentication session',
       );
     }
   }

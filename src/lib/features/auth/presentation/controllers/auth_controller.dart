@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/providers.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/logging/app_logger.dart';
+import '../../../../core/logging/error_log_context.dart';
+import '../../../../core/logging/error_reporter.dart';
+import '../../../../core/logging/error_severity.dart';
 import '../../../../core/logging/log_messages.dart';
 import '../../../../data/models/auth/auth_session.dart';
 import '../../../../data/models/auth/saved_credentials.dart';
@@ -96,6 +99,7 @@ class AuthController extends Notifier<AuthState> {
         error: error,
         stackTrace: stackTrace,
       );
+      await _reportUnexpected('auth.restore_session', error);
       state = AuthState.unauthenticated(
         error: AppException(AppErrorType.unknown, cause: error),
         errorSource: AuthErrorSource.sessionCheck,
@@ -132,6 +136,11 @@ class AuthController extends Notifier<AuthState> {
         AppLogMessages.loginFailed,
         error: error,
         stackTrace: stackTrace,
+      );
+      await _reportUnexpected(
+        'auth.login',
+        error,
+        serverIdentity: config.serverIdentity,
       );
       state = state.copyWith(
         isLoggingIn: false,
@@ -170,6 +179,7 @@ class AuthController extends Notifier<AuthState> {
         error: error,
         stackTrace: stackTrace,
       );
+      await _reportUnexpected('auth.restore_session', error);
       state = AuthState.unauthenticated(
         error: AppException(AppErrorType.unknown, cause: error),
         errorSource: AuthErrorSource.sessionCheck,
@@ -260,6 +270,24 @@ class AuthController extends Notifier<AuthState> {
 
   Future<void> clearSavedCredentials() {
     return ref.read(authServiceProvider).clearSavedCredentials();
+  }
+
+  Future<void> _reportUnexpected(
+    String operation,
+    Object error, {
+    String? serverIdentity,
+  }) {
+    final context = serverIdentity == null
+        ? null
+        : ErrorLogContext(serverIdentity: serverIdentity);
+    return ref
+        .read(errorReportServiceProvider)
+        .recordAppError(
+          operation: operation,
+          error: error,
+          severity: ErrorSeverity.error,
+          context: context,
+        );
   }
 }
 

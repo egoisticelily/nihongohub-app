@@ -22,6 +22,7 @@ class AppException implements Exception {
     this.httpStatus,
     this.message,
     this.cause,
+    this.isLogged = false,
   });
 
   final AppErrorType type;
@@ -30,7 +31,38 @@ class AppException implements Exception {
   final String? message;
   final Object? cause;
 
+  /// True when a persistent error entry was already written for this failure.
+  /// Batch runners use it to avoid writing the same request failure twice.
+  final bool isLogged;
+
   bool get isAuthenticationFailure => type == AppErrorType.authentication;
+
+  /// Technical detail safe for logs: message plus the cause type, never the
+  /// request body, token, username, or password.
+  String get logDetail {
+    final parts = <String>[];
+    if (message != null && message!.isNotEmpty) {
+      parts.add(message!);
+    }
+    if (cause != null) {
+      parts.add(cause.runtimeType.toString());
+    }
+    return parts.isEmpty ? type.name : parts.join(' | ');
+  }
+
+  AppException markLogged() {
+    if (isLogged) {
+      return this;
+    }
+    return AppException(
+      type,
+      apiCode: apiCode,
+      httpStatus: httpStatus,
+      message: message,
+      cause: cause,
+      isLogged: true,
+    );
+  }
 
   @override
   String toString() {

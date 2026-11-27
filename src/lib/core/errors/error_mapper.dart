@@ -30,6 +30,13 @@ abstract final class ErrorMapper {
           cause: error,
         );
       case DioExceptionType.unknown:
+        if (error.error is FormatException) {
+          return AppException(
+            AppErrorType.invalidResponse,
+            httpStatus: error.response?.statusCode,
+            cause: error,
+          );
+        }
         final detail = '${error.error ?? ''} ${error.message ?? ''}'
             .toLowerCase();
         if (detail.contains('handshake') ||

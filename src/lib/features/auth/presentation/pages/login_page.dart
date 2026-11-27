@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/error_mapper.dart';
@@ -15,7 +17,6 @@ import '../../../../core/widgets/app_logo.dart';
 import '../../../../data/models/auth/saved_credentials.dart';
 import '../../../../data/models/server/server_config.dart';
 import '../../../../services/server_config/server_config_service.dart';
-import '../../../settings/presentation/pages/settings_page.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/login_form.dart';
 import '../widgets/server_status_card.dart';
@@ -73,7 +74,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           actions: [
             IconButton(
               onPressed: authState.isLoggingIn ? null : _openSettings,
-              tooltip: l10n.serverSettingsTooltip,
+              tooltip: l10n.settingsTitle,
               icon: const Icon(Icons.settings_outlined),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -228,13 +229,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       return;
     }
     AppLogger.debug(AppLogMessages.serverSettingsOpened);
-    final result = await Navigator.of(context).push<ServerConfig>(
-      MaterialPageRoute(
-        builder: (_) => SettingsPage(
-          initialConfig: _serverConfig,
-          configService: _configService,
-        ),
-      ),
+    final result = await context.push<ServerConfig>(
+      RoutePaths.setupServer,
+      extra: _serverConfig,
     );
     if (!mounted || result == null) {
       return;

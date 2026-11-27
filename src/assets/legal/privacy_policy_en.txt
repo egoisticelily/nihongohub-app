@@ -1,0 +1,9 @@
+NihongoHub Privacy Notice
+Last updated: 2026-11-28
+
+1. This app does not include ads, analytics, or third-party tracking services.
+2. The server address, interface language, and developer mode setting are stored on your device.
+3. Your username, password, and login token are stored in the system's secure storage. They are sent only to your configured server for login and service requests.
+4. Error logs are stored in the app's local directory and can be viewed or deleted in Settings > Storage. Self-test reports are stored in a temporary directory and deleted after export.
+5. This app does not upload logs, practice records, or handwriting strokes on its own.
+6. Uninstalling the app removes local data. Data on the server must be managed through the server.

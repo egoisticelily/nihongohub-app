@@ -49,10 +49,7 @@ class AppButton extends StatelessWidget {
                     color: Colors.white,
                   ),
                 )
-              : Text(
-                  label,
-                  key: const ValueKey('label'),
-                ),
+              : Text(label, key: const ValueKey('label')),
         ),
       ),
     );

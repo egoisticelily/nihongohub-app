@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
+import '../../../../app/router/route_args.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/api_error_code.dart';
@@ -21,8 +24,6 @@ import '../../../../data/models/word/word.dart';
 import '../../../../services/diagnostics/batch_operation_runner.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
-import '../../../words/presentation/pages/word_detail_page.dart';
-import '../../../words/presentation/pages/word_edit_page.dart';
 import '../../../words/presentation/utils/word_actions.dart';
 import '../../../words/presentation/widgets/batch_add_to_notebook_sheet.dart';
 import '../../../words/presentation/widgets/batch_operation_result_dialog.dart';
@@ -335,11 +336,10 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
   }
 
   Future<void> _createWord() async {
-    final created = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => _isVirtual
-            ? const WordEditPage.create()
-            : WordEditPage.create(addToNotebook: widget.notebook),
+    final created = await context.push<bool>(
+      RoutePaths.wordsNew,
+      extra: WordCreateRouteArgs(
+        addToNotebook: _isVirtual ? null : widget.notebook,
       ),
     );
     if (!mounted || created != true) {
@@ -349,11 +349,9 @@ class _NotebookDetailPageState extends ConsumerState<NotebookDetailPage> {
   }
 
   Future<void> _openWordDetail(Word word) async {
-    final changed = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) =>
-            WordDetailPage(word: word, currentNotebook: widget.notebook),
-      ),
+    final changed = await context.push<bool>(
+      RoutePaths.wordDetail(word.id),
+      extra: WordDetailRouteArgs(word: word, currentNotebook: widget.notebook),
     );
     if (!mounted || changed != true) {
       return;

@@ -93,9 +93,9 @@ class VocabularyNotebookService {
     required AuthSession session,
     required int wordId,
     required int notebookId,
-  }) {
+  }) async {
     _ensureAssociationTarget(notebookId);
-    return _repository.addWord(
+    await _repository.addWord(
       session: session,
       wordId: wordId,
       notebookId: notebookId,
@@ -108,9 +108,9 @@ class VocabularyNotebookService {
     required AuthSession session,
     required int wordId,
     required int notebookId,
-  }) {
+  }) async {
     _ensureAssociationTarget(notebookId);
-    return _repository.removeWord(
+    await _repository.removeWord(
       session: session,
       wordId: wordId,
       notebookId: notebookId,

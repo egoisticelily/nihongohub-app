@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_en.dart';
+import 'app_localizations_ja.dart';
 import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
@@ -92,7 +94,11 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('zh')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ja'),
+    Locale('zh'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -111,12 +117,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'登录以继续你的日语学习'**
   String get loginSubtitle;
-
-  /// No description provided for @serverSettingsTooltip.
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器设置'**
-  String get serverSettingsTooltip;
 
   /// No description provided for @serverSettingsSaved.
   ///
@@ -373,7 +373,7 @@ abstract class AppLocalizations {
   /// No description provided for @validationPasswordRequired.
   ///
   /// In zh, this message translates to:
-  /// **'请输入新密码'**
+  /// **'请输入密码'**
   String get validationPasswordRequired;
 
   /// No description provided for @authErrorNetwork.
@@ -1354,6 +1354,12 @@ abstract class AppLocalizations {
   /// **'取消整本'**
   String get practiceScopeDeselectNotebook;
 
+  /// No description provided for @practiceScopeExpandTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'展开或收起单词'**
+  String get practiceScopeExpandTooltip;
+
   /// No description provided for @practiceScopeSelectedCount.
   ///
   /// In zh, this message translates to:
@@ -1522,6 +1528,30 @@ abstract class AppLocalizations {
   /// **'可留空'**
   String get practiceAccentHint;
 
+  /// No description provided for @practiceAccentTapHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击输入音拍'**
+  String get practiceAccentTapHint;
+
+  /// No description provided for @practiceAccentKeyboardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入音拍'**
+  String get practiceAccentKeyboardTitle;
+
+  /// No description provided for @practiceAccentInputHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入数字，可留空'**
+  String get practiceAccentInputHint;
+
+  /// No description provided for @practiceAccentClearAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空'**
+  String get practiceAccentClearAction;
+
   /// No description provided for @practiceKanjiLabel.
   ///
   /// In zh, this message translates to:
@@ -1540,23 +1570,41 @@ abstract class AppLocalizations {
   /// **'手写'**
   String get practiceInputModeHandwriting;
 
-  /// No description provided for @practiceSwitchKatakana.
+  /// No description provided for @practiceKanaModeHiragana.
   ///
   /// In zh, this message translates to:
-  /// **'カナ'**
-  String get practiceSwitchKatakana;
+  /// **'あ'**
+  String get practiceKanaModeHiragana;
 
-  /// No description provided for @practiceSwitchHiragana.
+  /// No description provided for @practiceKanaModeKatakana.
   ///
   /// In zh, this message translates to:
-  /// **'かな'**
-  String get practiceSwitchHiragana;
+  /// **'ア'**
+  String get practiceKanaModeKatakana;
+
+  /// No description provided for @practiceSwitchKanaScriptTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'切换平假名/片假名'**
+  String get practiceSwitchKanaScriptTooltip;
+
+  /// No description provided for @practiceLongVowelKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'ー'**
+  String get practiceLongVowelKey;
 
   /// No description provided for @practiceHandwritingHint.
   ///
   /// In zh, this message translates to:
   /// **'在下方区域书写'**
   String get practiceHandwritingHint;
+
+  /// No description provided for @practiceHandwritingOverlayTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'手写'**
+  String get practiceHandwritingOverlayTitle;
 
   /// No description provided for @practiceHandwritingCandidates.
   ///
@@ -1617,6 +1665,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'提交'**
   String get practiceSubmitAction;
+
+  /// No description provided for @practiceConfirmAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'确定'**
+  String get practiceConfirmAction;
 
   /// No description provided for @practiceNextAction.
   ///
@@ -1786,6 +1840,12 @@ abstract class AppLocalizations {
   /// **'再次输入新密码'**
   String get confirmNewPasswordHint;
 
+  /// No description provided for @validationNewPasswordRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入新密码'**
+  String get validationNewPasswordRequired;
+
   /// No description provided for @validationPasswordMinLength.
   ///
   /// In zh, this message translates to:
@@ -1906,11 +1966,23 @@ abstract class AppLocalizations {
   /// **'简体中文'**
   String get languageChinese;
 
-  /// No description provided for @languageMoreComing.
+  /// No description provided for @languageEnglish.
   ///
   /// In zh, this message translates to:
-  /// **'更多语言将在后续版本提供'**
-  String get languageMoreComing;
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageJapanese.
+  ///
+  /// In zh, this message translates to:
+  /// **'日本語'**
+  String get languageJapanese;
+
+  /// No description provided for @languageSwitchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择后立即生效'**
+  String get languageSwitchHint;
 
   /// No description provided for @storageSectionTitle.
   ///
@@ -1951,7 +2023,7 @@ abstract class AppLocalizations {
   /// No description provided for @storageEmptyDescription.
   ///
   /// In zh, this message translates to:
-  /// **'批量操作出错后，日志会显示在这里。'**
+  /// **'发生 API 或应用错误后，日志会显示在这里。'**
   String get storageEmptyDescription;
 
   /// No description provided for @storageDeleteAllAction.
@@ -2013,6 +2085,342 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'{size} · {time}'**
   String storageFileMeta(String size, String time);
+
+  /// No description provided for @aboutSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'关于软件'**
+  String get aboutSectionTitle;
+
+  /// No description provided for @aboutSectionSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本、版权、许可与协议'**
+  String get aboutSectionSummary;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'关于软件'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutAppDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'NihongoHub 日语学习客户端'**
+  String get aboutAppDescription;
+
+  /// No description provided for @aboutVersionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本 {version}'**
+  String aboutVersionLabel(String version);
+
+  /// No description provided for @aboutVersionTapHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'连续点击版本号 7 次可开启开发者模式'**
+  String get aboutVersionTapHint;
+
+  /// No description provided for @aboutVersionTapProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'再点击 {count} 次开启开发者模式'**
+  String aboutVersionTapProgress(int count);
+
+  /// No description provided for @aboutCopyrightLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'版权信息'**
+  String get aboutCopyrightLabel;
+
+  /// No description provided for @aboutLegalSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'法律与许可'**
+  String get aboutLegalSectionTitle;
+
+  /// No description provided for @aboutOpenSourceLicenses.
+  ///
+  /// In zh, this message translates to:
+  /// **'开源许可'**
+  String get aboutOpenSourceLicenses;
+
+  /// No description provided for @aboutOpenSourceLicensesHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看第三方软件许可'**
+  String get aboutOpenSourceLicensesHint;
+
+  /// No description provided for @aboutUserAgreement.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户协议'**
+  String get aboutUserAgreement;
+
+  /// No description provided for @aboutPrivacyPolicy.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私政策'**
+  String get aboutPrivacyPolicy;
+
+  /// No description provided for @aboutDeveloperMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者模式'**
+  String get aboutDeveloperMode;
+
+  /// No description provided for @aboutDeveloperModeEnabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者模式已开启'**
+  String get aboutDeveloperModeEnabled;
+
+  /// No description provided for @aboutDeveloperModeDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者模式已关闭'**
+  String get aboutDeveloperModeDisabled;
+
+  /// No description provided for @aboutDisableDeveloperMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭开发者模式'**
+  String get aboutDisableDeveloperMode;
+
+  /// No description provided for @aboutSelfTestAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试所有内容'**
+  String get aboutSelfTestAction;
+
+  /// No description provided for @aboutSelfTestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行 API 与本地功能自检，生成可导出的独立日志'**
+  String get aboutSelfTestHint;
+
+  /// No description provided for @aboutDeveloperModeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者选项'**
+  String get aboutDeveloperModeHint;
+
+  /// No description provided for @legalUserAgreementTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户协议'**
+  String get legalUserAgreementTitle;
+
+  /// No description provided for @legalPrivacyPolicyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私说明'**
+  String get legalPrivacyPolicyTitle;
+
+  /// No description provided for @legalDocumentLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取协议文件'**
+  String get legalDocumentLoadFailed;
+
+  /// No description provided for @selfTestTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试所有内容'**
+  String get selfTestTitle;
+
+  /// No description provided for @selfTestDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'将依次检查服务器、登录、API、练习与手写等模块，并生成独立日志。'**
+  String get selfTestDescription;
+
+  /// No description provided for @selfTestWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试会临时创建并删除测试单词本和单词，不会修改现有单词或单词本；不会测试修改密码。请勿在共享设备上导出包含服务器信息的日志。'**
+  String get selfTestWarning;
+
+  /// No description provided for @selfTestStartAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始测试'**
+  String get selfTestStartAction;
+
+  /// No description provided for @selfTestRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在测试…'**
+  String get selfTestRunning;
+
+  /// No description provided for @selfTestProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成 {count} 项'**
+  String selfTestProgress(int count);
+
+  /// No description provided for @selfTestResultTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试结果'**
+  String get selfTestResultTitle;
+
+  /// No description provided for @selfTestSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'通过 {passed}，失败 {failed}，跳过 {skipped}'**
+  String selfTestSummary(int passed, int failed, int skipped);
+
+  /// No description provided for @selfTestAllPassed.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部通过'**
+  String get selfTestAllPassed;
+
+  /// No description provided for @selfTestHasFailures.
+  ///
+  /// In zh, this message translates to:
+  /// **'有失败项'**
+  String get selfTestHasFailures;
+
+  /// No description provided for @selfTestExportAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出日志'**
+  String get selfTestExportAction;
+
+  /// No description provided for @selfTestExportHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出成功后会自动删除临时日志文件。'**
+  String get selfTestExportHint;
+
+  /// No description provided for @selfTestExported.
+  ///
+  /// In zh, this message translates to:
+  /// **'日志已导出，临时文件已删除'**
+  String get selfTestExported;
+
+  /// No description provided for @selfTestExportDismissed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消导出，日志仍保留'**
+  String get selfTestExportDismissed;
+
+  /// No description provided for @selfTestExportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出日志失败，请重试'**
+  String get selfTestExportFailed;
+
+  /// No description provided for @selfTestNoReport.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未生成日志'**
+  String get selfTestNoReport;
+
+  /// No description provided for @selfTestCredentialsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要登录'**
+  String get selfTestCredentialsTitle;
+
+  /// No description provided for @selfTestCredentialsMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前 Token 不可用。请使用账号密码继续测试，凭据只用于本次测试，不会保存。'**
+  String get selfTestCredentialsMessage;
+
+  /// No description provided for @selfTestUsernameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名'**
+  String get selfTestUsernameLabel;
+
+  /// No description provided for @selfTestUsernameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入用户名'**
+  String get selfTestUsernameHint;
+
+  /// No description provided for @selfTestPasswordLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'密码'**
+  String get selfTestPasswordLabel;
+
+  /// No description provided for @selfTestPasswordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入密码'**
+  String get selfTestPasswordHint;
+
+  /// No description provided for @selfTestContinueAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续测试'**
+  String get selfTestContinueAction;
+
+  /// No description provided for @selfTestCancelAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get selfTestCancelAction;
+
+  /// No description provided for @selfTestCheckPassed.
+  ///
+  /// In zh, this message translates to:
+  /// **'通过'**
+  String get selfTestCheckPassed;
+
+  /// No description provided for @selfTestCheckFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'失败'**
+  String get selfTestCheckFailed;
+
+  /// No description provided for @selfTestCheckSkipped.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过'**
+  String get selfTestCheckSkipped;
+
+  /// No description provided for @selfTestAuthFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法获得有效登录状态，API 测试已跳过'**
+  String get selfTestAuthFailed;
+
+  /// No description provided for @selfTestStartFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试启动失败，请稍后重试'**
+  String get selfTestStartFailed;
+
+  /// No description provided for @selfTestCredentialsInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名或密码无效'**
+  String get selfTestCredentialsInvalid;
+
+  /// No description provided for @selfTestReportFileLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'报告文件'**
+  String get selfTestReportFileLabel;
+
+  /// No description provided for @selfTestRunAgainAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新测试'**
+  String get selfTestRunAgainAction;
+
+  /// No description provided for @aboutDeveloperModeRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先在“关于软件”中开启开发者模式'**
+  String get aboutDeveloperModeRequired;
 }
 
 class _AppLocalizationsDelegate
@@ -2026,7 +2434,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['zh'].contains(locale.languageCode);
+      <String>['en', 'ja', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2035,6 +2443,10 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ja':
+      return AppLocalizationsJa();
     case 'zh':
       return AppLocalizationsZh();
   }

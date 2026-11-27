@@ -1,0 +1,9 @@
+NihongoHub User Agreement
+Last updated: 2026-11-28
+
+1. This app is a client for the NihongoHub service. Accounts, notebooks, words, and related data are provided and managed by the server you configure.
+2. Keep your account, password, and login token safe. Do not share them with others.
+3. Follow the rules of your server and applicable law. Do not use this app for illegal activity, abuse, or interference with the service.
+4. This app is provided "as is". The developer is not liable for loss of server data, service interruptions, third-party services, or losses caused by incorrect configuration.
+5. This app includes open-source software. See the "Open-source licenses" page in the app.
+6. If you have questions about this agreement, contact your server administrator or the app maintainer.

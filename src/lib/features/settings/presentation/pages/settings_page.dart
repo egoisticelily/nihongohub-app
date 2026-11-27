@@ -1,6 +1,9 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
+import '../../../../app/router/route_args.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/app_exception.dart';
@@ -10,15 +13,13 @@ import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../data/models/auth/auth_session.dart';
 import '../../../../data/models/server/server_config.dart';
 import '../../../../services/server_config/server_config_service.dart';
+import '../widgets/about_section.dart';
 import '../widgets/account_info_section.dart';
 import '../widgets/language_section.dart';
 import '../widgets/server_config_form.dart';
 import '../widgets/settings_action_row.dart';
 import '../widgets/settings_info_row.dart';
 import '../widgets/settings_section_card.dart';
-import 'password_change_page.dart';
-import 'server_settings_page.dart';
-import 'storage_settings_page.dart';
 
 /// P10 settings page shared by two modes:
 ///
@@ -126,6 +127,8 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         const LanguageSection(),
+        const SizedBox(height: AppSpacing.md),
+        const AboutSection(),
       ],
     );
   }
@@ -185,12 +188,12 @@ class _AuthenticatedSettingsBodyState
             title: l10n.storageLogsLabel,
             subtitle: l10n.storageSectionHint,
             onTap: () {
-              Navigator.of(context).push<void>(
-                MaterialPageRoute(builder: (_) => const StorageSettingsPage()),
-              );
+              context.push<void>(RoutePaths.settingsStorage);
             },
           ),
         ),
+        const SizedBox(height: AppSpacing.md),
+        const AboutSection(),
         if (widget.onLogout != null) ...[
           const SizedBox(height: AppSpacing.lg),
           OutlinedButton.icon(
@@ -222,9 +225,7 @@ class _AuthenticatedSettingsBodyState
           title: l10n.changePasswordAction,
           subtitle: l10n.passwordChangeRowHint,
           onTap: () {
-            Navigator.of(context).push<void>(
-              MaterialPageRoute(builder: (_) => const PasswordChangePage()),
-            );
+            context.push<void>(RoutePaths.settingsPassword);
           },
         ),
         if (widget.onClearSavedCredentials != null) ...[
@@ -366,13 +367,12 @@ class _AuthenticatedSettingsBodyState
       return;
     }
 
-    final result = await Navigator.of(context).push<ServerConfig>(
-      MaterialPageRoute(
-        builder: (_) => ServerSettingsPage(
-          configService: configService,
-          initialConfig: currentConfig,
-          currentServerIdentity: widget.session.serverIdentity,
-        ),
+    final result = await context.push<ServerConfig>(
+      RoutePaths.settingsServer,
+      extra: ServerSettingsRouteArgs(
+        configService: configService,
+        initialConfig: currentConfig,
+        currentServerIdentity: widget.session.serverIdentity,
       ),
     );
     if (result == null || !context.mounted) {

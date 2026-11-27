@@ -16,7 +16,6 @@ const List<String> _row1 = <String>[
   'i',
   'o',
   'p',
-  '-',
 ];
 const List<String> _row2 = <String>[
   'a',
@@ -28,14 +27,15 @@ const List<String> _row2 = <String>[
   'j',
   'k',
   'l',
+  '-',
 ];
 const List<String> _row3 = <String>['z', 'x', 'c', 'v', 'b', 'n', 'm'];
 
 /// On-screen QWERTY romaji keyboard used for kana answers.
 ///
-/// It only converts romaji to kana; it never predicts or converts kanji.
-/// Small kana are typed with the `x` prefix (`xya` → ゃ) and ん is `nn`, so
-/// the keyboard has no dedicated small-kana keys. The `-` key produces ー.
+/// The layout follows a standard Japanese IME: three rows of equal key width,
+/// the long-vowel mark at the end of the second row, and the hiragana/katakana
+/// switch at the start of the third row. It never predicts or converts kanji.
 class KanaKeyboard extends StatelessWidget {
   const KanaKeyboard({super.key, required this.controller});
 
@@ -50,17 +50,15 @@ class KanaKeyboard extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
+          padding: const EdgeInsets.fromLTRB(6, 10, 6, 10),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildRow(_row1, 10),
-              const SizedBox(height: 6),
-              _buildRow(_row2, 9),
-              const SizedBox(height: 6),
-              _buildRow(_row3, 7),
-              const SizedBox(height: 6),
-              _buildBottomRow(l10n),
+              _buildLetterRow(_row1, l10n),
+              const SizedBox(height: 8),
+              _buildLetterRow(_row2, l10n),
+              const SizedBox(height: 8),
+              _buildLastRow(l10n),
             ],
           ),
         ),
@@ -68,36 +66,37 @@ class KanaKeyboard extends StatelessWidget {
     );
   }
 
-  Widget _buildRow(List<String> letters, int slotCount) {
-    final sideSlots = (slotCount - letters.length) ~/ 2;
+  Widget _buildLetterRow(List<String> letters, AppLocalizations l10n) {
     return Row(
       children: [
-        for (var i = 0; i < sideSlots; i++)
-          const Expanded(flex: 2, child: SizedBox.shrink()),
         for (final letter in letters)
           Expanded(
-            flex: 2,
-            child: _RomajiKey(letter: letter, controller: controller),
+            child: _RomajiKey(
+              letter: letter,
+              label: letter == '-' ? l10n.practiceLongVowelKey : null,
+              controller: controller,
+            ),
           ),
-        for (var i = 0; i < sideSlots; i++)
-          const Expanded(flex: 2, child: SizedBox.shrink()),
       ],
     );
   }
 
-  Widget _buildBottomRow(AppLocalizations l10n) {
+  Widget _buildLastRow(AppLocalizations l10n) {
     return Row(
       children: [
-        const Expanded(flex: 8, child: SizedBox.shrink()),
         Expanded(
-          flex: 2,
           child: _ToggleKey(
             label: controller.katakanaMode
-                ? l10n.practiceSwitchHiragana
-                : l10n.practiceSwitchKatakana,
+                ? l10n.practiceKanaModeKatakana
+                : l10n.practiceKanaModeHiragana,
+            tooltip: l10n.practiceSwitchKanaScriptTooltip,
             onTap: controller.toggleKatakanaMode,
           ),
         ),
+        for (final letter in _row3)
+          Expanded(
+            child: _RomajiKey(letter: letter, controller: controller),
+          ),
         Expanded(
           flex: 2,
           child: _ControlKey(
@@ -111,9 +110,14 @@ class KanaKeyboard extends StatelessWidget {
 }
 
 class _RomajiKey extends StatelessWidget {
-  const _RomajiKey({required this.letter, required this.controller});
+  const _RomajiKey({
+    required this.letter,
+    required this.controller,
+    this.label,
+  });
 
   final String letter;
+  final String? label;
   final KanaInputController controller;
 
   @override
@@ -122,9 +126,9 @@ class _RomajiKey extends StatelessWidget {
       backgroundColor: AppColors.fieldFill,
       onTap: () => controller.typeKey(letter),
       child: Text(
-        letter,
+        label ?? letter,
         style: const TextStyle(
-          fontSize: 17,
+          fontSize: 20,
           fontWeight: FontWeight.w500,
           color: AppColors.textPrimary,
         ),
@@ -135,22 +139,30 @@ class _RomajiKey extends StatelessWidget {
 
 /// Switches the kana answer between hiragana and katakana.
 class _ToggleKey extends StatelessWidget {
-  const _ToggleKey({required this.label, required this.onTap});
+  const _ToggleKey({
+    required this.label,
+    required this.tooltip,
+    required this.onTap,
+  });
 
   final String label;
+  final String tooltip;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return _KeyShell(
-      backgroundColor: AppColors.primary.withValues(alpha: 0.08),
-      onTap: onTap,
-      child: Text(
-        label,
-        style: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: AppColors.primary,
+    return Tooltip(
+      message: tooltip,
+      child: _KeyShell(
+        backgroundColor: AppColors.primary.withValues(alpha: 0.08),
+        onTap: onTap,
+        child: Text(
+          label,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: AppColors.primary,
+          ),
         ),
       ),
     );
@@ -194,7 +206,7 @@ class _KeyShell extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
           onTap: onTap,
-          child: SizedBox(height: 46, child: Center(child: child)),
+          child: SizedBox(height: 58, child: Center(child: child)),
         ),
       ),
     );

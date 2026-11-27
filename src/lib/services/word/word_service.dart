@@ -1,5 +1,6 @@
 import '../../core/errors/api_error_code.dart';
 import '../../core/errors/app_exception.dart';
+import '../../core/logging/error_reporter.dart';
 import '../../data/models/auth/auth_session.dart';
 import '../../data/models/common/batch_delete_failure.dart';
 import '../../data/models/word/word_search_result.dart';
@@ -8,9 +9,14 @@ import '../../data/repositories/word_repository.dart';
 /// Word business rules. Words are global entities; no notebook association
 /// create/remove/move operation is exposed.
 class WordService {
-  WordService({required WordRepository repository}) : _repository = repository;
+  WordService({
+    required WordRepository repository,
+    ErrorReporter? errorReporter,
+  }) : _repository = repository,
+       _errorReporter = errorReporter;
 
   final WordRepository _repository;
+  final ErrorReporter? _errorReporter;
 
   /// Fetches words for a notebook. The id is required and may be `-1` for the
   /// backend-provided virtual notebook.
@@ -81,9 +87,15 @@ class WordService {
     }).toList();
 
     if (matches.isEmpty) {
-      throw const AppException(
+      const error = AppException(
         AppErrorType.invalidResponse,
         message: 'Created word could not be located after create',
+      );
+      throw await logApiFailure(
+        reporter: _errorReporter,
+        error: error,
+        operation: 'words.locate_created',
+        context: session.errorLogContext,
       );
     }
 

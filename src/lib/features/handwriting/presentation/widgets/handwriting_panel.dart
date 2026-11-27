@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
+import 'package:signature/signature.dart';
 
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_colors.dart';
@@ -12,13 +13,15 @@ import '../../../../services/handwriting/models/handwriting_stroke.dart';
 
 /// O1 handwriting panel: a drawing area plus the recognized candidates.
 ///
-/// Recognition results are offered as choices only. Nothing here converts or
-/// predicts text on the user's behalf; a candidate is used only when tapped.
+/// Drawing is handled by the `signature` package; this widget only converts
+/// its sampled points into the app's handwriting strokes for ML Kit. Results
+/// are offered as candidates and are never applied automatically.
 class HandwritingPanel extends ConsumerStatefulWidget {
   const HandwritingPanel({
     super.key,
     required this.onCandidateSelected,
     this.onDelete,
+    this.kanaOnly = false,
     this.height = 200,
   });
 
@@ -29,6 +32,9 @@ class HandwritingPanel extends ConsumerStatefulWidget {
   /// delete button is hidden.
   final VoidCallback? onDelete;
 
+  /// Keeps only kana candidates, for handwriting into a kana answer.
+  final bool kanaOnly;
+
   final double height;
 
   @override
@@ -36,21 +42,58 @@ class HandwritingPanel extends ConsumerStatefulWidget {
 }
 
 class _HandwritingPanelState extends ConsumerState<HandwritingPanel> {
-  final List<List<HandwritingPoint>> _strokes = <List<HandwritingPoint>>[];
-  final List<HandwritingPoint> _currentStroke = <HandwritingPoint>[];
+  late final SignatureController _controller;
   List<HandwritingCandidate> _candidates = const <HandwritingCandidate>[];
   bool _noCandidates = false;
   bool _failed = false;
+  bool _hadInk = false;
 
   @override
   void initState() {
     super.initState();
+    _controller = SignatureController(
+      penStrokeWidth: 4.5,
+      penColor: AppColors.textPrimary,
+      strokeCap: StrokeCap.round,
+      strokeJoin: StrokeJoin.round,
+      exportBackgroundColor: AppColors.surface,
+      onDrawStart: _onDrawStart,
+    )..addListener(_onInkChanged);
     Future<void>.microtask(
       () => ref.read(handwritingServiceProvider.notifier).ensureStatusLoaded(),
     );
   }
 
-  bool get _hasInk => _strokes.isNotEmpty || _currentStroke.isNotEmpty;
+  @override
+  void dispose() {
+    _controller
+      ..removeListener(_onInkChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  bool get _hasInk => _controller.value.isNotEmpty;
+
+  /// Rebuild only when the canvas transitions between empty and non-empty; the
+  /// signature widget repaints itself while drawing.
+  void _onInkChanged() {
+    final hasInk = _hasInk;
+    if (hasInk == _hadInk || !mounted) {
+      return;
+    }
+    setState(() => _hadInk = hasInk);
+  }
+
+  void _onDrawStart() {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _candidates = const <HandwritingCandidate>[];
+      _noCandidates = false;
+      _failed = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,31 +119,19 @@ class _HandwritingPanelState extends ConsumerState<HandwritingPanel> {
   Widget _buildCanvas() {
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-      child: Material(
-        color: AppColors.surface,
-        child: Listener(
-          behavior: HitTestBehavior.opaque,
-          onPointerDown: (event) => setState(() {
-            _candidates = const <HandwritingCandidate>[];
-            _noCandidates = false;
-            _failed = false;
-            _currentStroke.add(_pointOf(event.localPosition));
-          }),
-          onPointerMove: (event) => setState(() {
-            _currentStroke.add(_pointOf(event.localPosition));
-          }),
-          onPointerUp: (_) => _finishStroke(),
-          onPointerCancel: (_) => _finishStroke(),
-          child: SizedBox(
-            height: widget.height,
-            width: double.infinity,
-            child: CustomPaint(
-              painter: _InkPainter(
-                strokes: _strokes,
-                currentStroke: _currentStroke,
-                color: AppColors.textPrimary,
-              ),
-            ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        ),
+        child: SizedBox(
+          height: widget.height,
+          width: double.infinity,
+          child: Signature(
+            controller: _controller,
+            backgroundColor: AppColors.surface,
+            dynamicPressureSupported: false,
           ),
         ),
       ),
@@ -217,6 +248,15 @@ class _HandwritingPanelState extends ConsumerState<HandwritingPanel> {
     }
     return <Widget>[
       const SizedBox(height: AppSpacing.sm),
+      Text(
+        l10n.practiceHandwritingCandidates,
+        style: const TextStyle(
+          color: AppColors.textSecondary,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      const SizedBox(height: AppSpacing.xs),
       Wrap(
         spacing: AppSpacing.sm,
         runSpacing: AppSpacing.sm,
@@ -226,14 +266,9 @@ class _HandwritingPanelState extends ConsumerState<HandwritingPanel> {
               label: Text(candidate.text),
               onPressed: () {
                 widget.onCandidateSelected(candidate.text);
-                // The recognized ink is consumed; clear the canvas so the
-                // next character can be written on a fresh area.
-                setState(() {
-                  _strokes.clear();
-                  _currentStroke.clear();
-                  _candidates = const <HandwritingCandidate>[];
-                  _noCandidates = false;
-                });
+                // Consume the recognized ink so the next character can be
+                // written on a fresh canvas.
+                _clearCanvasAndCandidates();
               },
             ),
         ],
@@ -241,28 +276,16 @@ class _HandwritingPanelState extends ConsumerState<HandwritingPanel> {
     ];
   }
 
-  HandwritingPoint _pointOf(Offset position) {
-    return HandwritingPoint(
-      x: position.dx,
-      y: position.dy,
-      t: DateTime.now().millisecondsSinceEpoch,
-    );
+  void _clear() {
+    _clearCanvasAndCandidates();
   }
 
-  void _finishStroke() {
-    if (_currentStroke.isEmpty) {
+  void _clearCanvasAndCandidates() {
+    _controller.clear();
+    if (!mounted) {
       return;
     }
     setState(() {
-      _strokes.add(List<HandwritingPoint>.of(_currentStroke));
-      _currentStroke.clear();
-    });
-  }
-
-  void _clear() {
-    setState(() {
-      _strokes.clear();
-      _currentStroke.clear();
       _candidates = const <HandwritingCandidate>[];
       _noCandidates = false;
       _failed = false;
@@ -273,68 +296,70 @@ class _HandwritingPanelState extends ConsumerState<HandwritingPanel> {
     if (!_hasInk) {
       return;
     }
-    final ink = List<HandwritingStroke>.unmodifiable([
-      for (final stroke in _strokes)
-        if (stroke.length > 1) HandwritingStroke(points: stroke),
-    ]);
-    if (ink.isEmpty) {
+    final strokes = _toWritingStrokes();
+    if (strokes.isEmpty) {
       return;
     }
     final (outcome, candidates) = await ref
         .read(handwritingServiceProvider.notifier)
-        .recognize(ink);
+        .recognize(strokes);
     if (!mounted) {
       return;
     }
+    final visibleCandidates = widget.kanaOnly
+        ? candidates.where((candidate) => _isKanaOnly(candidate.text)).toList()
+        : candidates;
     setState(() {
       _failed = outcome == HandwritingOutcome.failed;
-      _noCandidates = outcome == HandwritingOutcome.noCandidates;
-      _candidates = candidates;
+      _noCandidates =
+          outcome == HandwritingOutcome.noCandidates ||
+          (outcome == HandwritingOutcome.recognized &&
+              visibleCandidates.isEmpty);
+      _candidates = visibleCandidates;
     });
   }
-}
 
-class _InkPainter extends CustomPainter {
-  const _InkPainter({
-    required this.strokes,
-    required this.currentStroke,
-    required this.color,
-  });
-
-  final List<List<HandwritingPoint>> strokes;
-  final List<HandwritingPoint> currentStroke;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..isAntiAlias = true;
-
-    for (final stroke in strokes) {
-      _drawStroke(canvas, stroke, paint);
+  static bool _isKanaOnly(String text) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) {
+      return false;
     }
-    _drawStroke(canvas, currentStroke, paint);
-  }
-
-  void _drawStroke(Canvas canvas, List<HandwritingPoint> stroke, Paint paint) {
-    if (stroke.length < 2) {
-      return;
+    for (final rune in trimmed.runes) {
+      final isHiragana = rune >= 0x3041 && rune <= 0x3096;
+      final isKatakana = rune >= 0x30A1 && rune <= 0x30FA;
+      final isLongVowel = rune == 0x30FC;
+      if (!isHiragana && !isKatakana && !isLongVowel) {
+        return false;
+      }
     }
-    final path = Path()..moveTo(stroke.first.x, stroke.first.y);
-    for (var index = 1; index < stroke.length; index++) {
-      path.lineTo(stroke[index].x, stroke[index].y);
-    }
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(_InkPainter oldDelegate) {
-    // Strokes are mutated in place, so identity comparison would never see a
-    // change; repaint on every rebuild to keep the ink in sync with the input.
     return true;
+  }
+
+  /// Groups the canvas points into strokes for ML Kit.
+  ///
+  /// The canvas stores no timestamps, so increasing ones are assigned in
+  /// sampling order; recognition depends on stroke order far more than on
+  /// exact timing.
+  List<HandwritingStroke> _toWritingStrokes() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    var timestamp = now;
+    final result = <HandwritingStroke>[];
+    for (final stroke in _controller.pointsToStrokes(2.5)) {
+      final points = <HandwritingPoint>[];
+      for (final point in stroke) {
+        points.add(
+          HandwritingPoint(
+            x: point.offset.dx,
+            y: point.offset.dy,
+            t: timestamp,
+          ),
+        );
+        timestamp += 12;
+      }
+      if (points.length > 1) {
+        result.add(HandwritingStroke(points: points));
+      }
+    }
+    return result;
   }
 }

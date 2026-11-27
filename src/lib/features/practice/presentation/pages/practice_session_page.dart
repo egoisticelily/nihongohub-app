@@ -9,9 +9,11 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../services/practice/models/practice_question.dart';
 import '../../../../services/practice/models/practice_session.dart';
+import '../../../handwriting/presentation/widgets/floating_handwriting_panel.dart';
 import '../../../handwriting/presentation/widgets/handwriting_panel.dart';
 import '../controllers/kana_input_controller.dart';
 import '../controllers/practice_session_controller.dart';
+import '../widgets/accent_keyboard_sheet.dart';
 import '../widgets/kana_keyboard.dart';
 
 /// Which on-screen input is shown for the current question.
@@ -128,39 +130,79 @@ class _PracticeSessionPageState extends State<PracticeSessionPage> {
   Widget _buildQuestion(BuildContext context, AppLocalizations l10n) {
     final question = _controller.question!;
     final answered = _controller.answered;
+    final showOverlay =
+        !answered &&
+        question.type == PracticeQuestionType.kanjiToKana &&
+        _mode == _InputMode.handwriting;
 
-    return Column(
+    return Stack(
       children: [
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.md,
-              AppSpacing.lg,
-              AppSpacing.md,
+        Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildPrompt(context, l10n, question),
+                    const SizedBox(height: AppSpacing.md),
+                    if (question.isChoice) ...[
+                      _buildChoices(context, question),
+                      const SizedBox(height: AppSpacing.md),
+                      if (answered) ...[
+                        _buildFeedback(context, l10n, question),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
+                      // One button shared by both steps: confirm first, then advance.
+                      AppButton(
+                        label: answered
+                            ? l10n.practiceNextAction
+                            : l10n.practiceConfirmAction,
+                        onPressed: answered
+                            ? _next
+                            : (_controller.canSubmit ? _submit : null),
+                      ),
+                    ] else
+                      _buildInputArea(context, l10n, question),
+                    if (answered && !question.isChoice) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      _buildFeedback(context, l10n, question),
+                      const SizedBox(height: AppSpacing.md),
+                      // Advancing past the last question reveals the result page.
+                      AppButton(
+                        label: l10n.practiceNextAction,
+                        onPressed: _next,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildPrompt(context, l10n, question),
-                const SizedBox(height: AppSpacing.md),
-                if (question.isChoice)
-                  _buildChoices(context, question)
-                else
-                  _buildInputArea(context, l10n, question),
-                if (answered) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  _buildFeedback(context, l10n, question),
-                  const SizedBox(height: AppSpacing.md),
-                  // Advancing past the last question reveals the result page.
-                  AppButton(label: l10n.practiceNextAction, onPressed: _next),
-                ],
-              ],
+            if (!answered && !question.isChoice && _mode == _InputMode.keyboard)
+              _buildDock(context, l10n, question),
+          ],
+        ),
+        if (showOverlay)
+          Positioned(
+            left: AppSpacing.md,
+            right: AppSpacing.md,
+            bottom: AppSpacing.md,
+            child: FloatingHandwritingPanel(
+              onClose: () => setState(() => _mode = _InputMode.keyboard),
+              child: HandwritingPanel(
+                height: 260,
+                kanaOnly: true,
+                onCandidateSelected: _kana.appendKana,
+                onDelete: _kana.backspace,
+              ),
             ),
           ),
-        ),
-        if (!answered && !question.isChoice)
-          _buildDock(context, l10n, question),
       ],
     );
   }
@@ -220,11 +262,9 @@ class _PracticeSessionPageState extends State<PracticeSessionPage> {
               showCorrect: answered && choice.isCorrect,
               showWrong: answered && selected == choice.id && !choice.isCorrect,
               enabled: !answered,
-              // Selecting a choice is the answer; submit right away so the
-              // feedback and the next-question button appear.
+              // Selecting only marks the choice; the shared button confirms it.
               onTap: () => setState(() {
                 _controller.selectChoice(choice.id);
-                _controller.submit();
               }),
             ),
           ),
@@ -272,26 +312,44 @@ class _PracticeSessionPageState extends State<PracticeSessionPage> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  _controller.accentAnswer.isEmpty
-                      ? l10n.practiceAccentHint
-                      : _controller.accentAnswer,
-                  style: TextStyle(
-                    color: _controller.accentAnswer.isEmpty
-                        ? AppColors.textTertiary
-                        : AppColors.textPrimary,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w600,
+                InkWell(
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  onTap: answered ? null : () => _editAccent(context),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md - 4,
+                      vertical: AppSpacing.sm + 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.fieldFill,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _controller.accentAnswer.isEmpty
+                                ? l10n.practiceAccentTapHint
+                                : _controller.accentAnswer,
+                            style: TextStyle(
+                              color: _controller.accentAnswer.isEmpty
+                                  ? AppColors.textTertiary
+                                  : AppColors.textPrimary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.keyboard_outlined,
+                          color: AppColors.textSecondary,
+                          size: 20,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                if (!answered) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  _AccentPad(
-                    value: _controller.accentAnswer,
-                    onChanged: (value) =>
-                        setState(() => _controller.updateAccent(value)),
-                  ),
-                ],
               ] else ...[
                 Text(
                   l10n.practiceKanjiLabel,
@@ -320,6 +378,7 @@ class _PracticeSessionPageState extends State<PracticeSessionPage> {
         if (question.type == PracticeQuestionType.kanaToKanji && !answered) ...[
           const SizedBox(height: AppSpacing.md),
           HandwritingPanel(
+            height: 360,
             onCandidateSelected: (text) => setState(
               () => _controller.updateKanji(_controller.kanjiAnswer + text),
             ),
@@ -371,14 +430,7 @@ class _PracticeSessionPageState extends State<PracticeSessionPage> {
           showSelectedIcon: false,
         ),
         const SizedBox(height: AppSpacing.sm),
-        if (_mode == _InputMode.keyboard)
-          KanaKeyboard(controller: _kana)
-        else
-          HandwritingPanel(
-            height: 160,
-            onCandidateSelected: _kana.appendKana,
-            onDelete: _kana.backspace,
-          ),
+        KanaKeyboard(controller: _kana),
       ],
     );
   }
@@ -391,6 +443,17 @@ class _PracticeSessionPageState extends State<PracticeSessionPage> {
     }
     final runes = current.runes.toList()..removeLast();
     setState(() => _controller.updateKanji(String.fromCharCodes(runes)));
+  }
+
+  Future<void> _editAccent(BuildContext context) async {
+    final value = await showAccentKeyboard(
+      context: context,
+      initialValue: _controller.accentAnswer,
+    );
+    if (value == null || !mounted) {
+      return;
+    }
+    setState(() => _controller.updateAccent(value));
   }
 
   Widget _buildFeedback(
@@ -642,41 +705,6 @@ class _ChoiceTile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Compact 0-9 pad for the accent (アクセント) answer.
-class _AccentPad extends StatelessWidget {
-  const _AccentPad({required this.value, required this.onChanged});
-
-  final String value;
-  final ValueChanged<String> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: [
-        for (var digit = 0; digit <= 9; digit++)
-          SizedBox(
-            width: 44,
-            height: 40,
-            child: OutlinedButton(
-              onPressed: () => onChanged('$value$digit'),
-              child: Text('$digit'),
-            ),
-          ),
-        SizedBox(
-          width: 44,
-          height: 40,
-          child: IconButton(
-            onPressed: value.isEmpty ? null : () => onChanged(''),
-            icon: const Icon(Icons.backspace_outlined, size: 18),
-          ),
-        ),
-      ],
     );
   }
 }

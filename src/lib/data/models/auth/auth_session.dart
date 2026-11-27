@@ -1,4 +1,5 @@
 import '../../../core/constants/api_constants.dart';
+import '../../../core/logging/error_log_context.dart';
 import '../server/server_config.dart';
 import 'login_result.dart';
 
@@ -37,6 +38,12 @@ class AuthSession {
   final String serverIdentity;
 
   String get apiBaseUrl => '$serverIdentity${ApiConstants.apiPrefix}';
+
+  ErrorLogContext get errorLogContext => ErrorLogContext(
+    serverIdentity: serverIdentity,
+    userId: userId,
+    userType: userType,
+  );
 
   bool isExpiredAt(DateTime now) => !expiresAt.isAfter(now.toUtc());
 

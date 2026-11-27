@@ -13,6 +13,7 @@ class ApiResponse {
     required this.httpStatus,
     this.message,
     this.data,
+    this.errorLogged = false,
   });
 
   factory ApiResponse.fromJson(Object? json, {required int httpStatus}) {
@@ -63,11 +64,29 @@ class ApiResponse {
   final String? message;
   final Object? data;
 
+  /// Whether a persistent log entry was already written for this failed
+  /// response by `ApiClient`.
+  final bool errorLogged;
+
   bool get isSuccessful => success && code == ApiErrorCode.success;
 
   bool get isTokenFailure =>
       ApiErrorCode.isTokenFailure(code) ||
       (httpStatus == 401 && code != ApiErrorCode.invalidCredentials);
+
+  ApiResponse withErrorLogged() {
+    if (errorLogged) {
+      return this;
+    }
+    return ApiResponse(
+      success: success,
+      code: code,
+      httpStatus: httpStatus,
+      message: message,
+      data: data,
+      errorLogged: true,
+    );
+  }
 
   /// Throws unless the envelope reports overall success.
   ///
@@ -83,6 +102,7 @@ class ApiResponse {
         apiCode: code,
         httpStatus: httpStatus,
         message: message,
+        isLogged: errorLogged,
       );
     }
     throw AppException(
@@ -90,6 +110,7 @@ class ApiResponse {
       apiCode: code,
       httpStatus: httpStatus,
       message: message,
+      isLogged: errorLogged,
     );
   }
 

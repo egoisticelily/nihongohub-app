@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nihongohub_app/core/logging/error_log_context.dart';
 import 'package:nihongohub_app/core/network/api_client.dart';
 import 'package:nihongohub_app/core/network/api_response.dart';
 import 'package:nihongohub_app/data/models/auth/auth_session.dart';
@@ -13,6 +14,9 @@ class _RecordingApiClient extends ApiClient {
     required String baseUrl,
     required String path,
     required Map<String, Object?> body,
+    ErrorLogContext? logContext,
+    int? wordId,
+    int? notebookId,
   }) async {
     lastPath = path;
     lastBody = body;

@@ -19,9 +19,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginSubtitle => '登录以继续你的日语学习';
 
   @override
-  String get serverSettingsTooltip => '服务器设置';
-
-  @override
   String get serverSettingsSaved => '服务器设置已保存';
 
   @override
@@ -148,7 +145,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get validationUsernameRequired => '请输入用户名';
 
   @override
-  String get validationPasswordRequired => '请输入新密码';
+  String get validationPasswordRequired => '请输入密码';
 
   @override
   String get authErrorNetwork => '无法连接服务器，请检查网络或服务器地址';
@@ -678,6 +675,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get practiceScopeDeselectNotebook => '取消整本';
 
   @override
+  String get practiceScopeExpandTooltip => '展开或收起单词';
+
+  @override
   String practiceScopeSelectedCount(int count) {
     return '已选 $count 个单词';
   }
@@ -770,6 +770,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get practiceAccentHint => '可留空';
 
   @override
+  String get practiceAccentTapHint => '点击输入音拍';
+
+  @override
+  String get practiceAccentKeyboardTitle => '输入音拍';
+
+  @override
+  String get practiceAccentInputHint => '输入数字，可留空';
+
+  @override
+  String get practiceAccentClearAction => '清空';
+
+  @override
   String get practiceKanjiLabel => '汉字';
 
   @override
@@ -779,13 +791,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get practiceInputModeHandwriting => '手写';
 
   @override
-  String get practiceSwitchKatakana => 'カナ';
+  String get practiceKanaModeHiragana => 'あ';
 
   @override
-  String get practiceSwitchHiragana => 'かな';
+  String get practiceKanaModeKatakana => 'ア';
+
+  @override
+  String get practiceSwitchKanaScriptTooltip => '切换平假名/片假名';
+
+  @override
+  String get practiceLongVowelKey => 'ー';
 
   @override
   String get practiceHandwritingHint => '在下方区域书写';
+
+  @override
+  String get practiceHandwritingOverlayTitle => '手写';
 
   @override
   String get practiceHandwritingCandidates => '识别结果';
@@ -816,6 +837,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get practiceSubmitAction => '提交';
+
+  @override
+  String get practiceConfirmAction => '确定';
 
   @override
   String get practiceNextAction => '下一题';
@@ -902,6 +926,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get confirmNewPasswordHint => '再次输入新密码';
 
   @override
+  String get validationNewPasswordRequired => '请输入新密码';
+
+  @override
   String get validationPasswordMinLength => '密码至少 8 位';
 
   @override
@@ -963,7 +990,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageChinese => '简体中文';
 
   @override
-  String get languageMoreComing => '更多语言将在后续版本提供';
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageJapanese => '日本語';
+
+  @override
+  String get languageSwitchHint => '选择后立即生效';
 
   @override
   String get storageSectionTitle => '存储空间';
@@ -986,7 +1019,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storageEmptyTitle => '暂无日志文件';
 
   @override
-  String get storageEmptyDescription => '批量操作出错后，日志会显示在这里。';
+  String get storageEmptyDescription => '发生 API 或应用错误后，日志会显示在这里。';
 
   @override
   String get storageDeleteAllAction => '删除全部';
@@ -1019,4 +1052,182 @@ class AppLocalizationsZh extends AppLocalizations {
   String storageFileMeta(String size, String time) {
     return '$size · $time';
   }
+
+  @override
+  String get aboutSectionTitle => '关于软件';
+
+  @override
+  String get aboutSectionSummary => '版本、版权、许可与协议';
+
+  @override
+  String get aboutTitle => '关于软件';
+
+  @override
+  String get aboutAppDescription => 'NihongoHub 日语学习客户端';
+
+  @override
+  String aboutVersionLabel(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get aboutVersionTapHint => '连续点击版本号 7 次可开启开发者模式';
+
+  @override
+  String aboutVersionTapProgress(int count) {
+    return '再点击 $count 次开启开发者模式';
+  }
+
+  @override
+  String get aboutCopyrightLabel => '版权信息';
+
+  @override
+  String get aboutLegalSectionTitle => '法律与许可';
+
+  @override
+  String get aboutOpenSourceLicenses => '开源许可';
+
+  @override
+  String get aboutOpenSourceLicensesHint => '查看第三方软件许可';
+
+  @override
+  String get aboutUserAgreement => '用户协议';
+
+  @override
+  String get aboutPrivacyPolicy => '隐私政策';
+
+  @override
+  String get aboutDeveloperMode => '开发者模式';
+
+  @override
+  String get aboutDeveloperModeEnabled => '开发者模式已开启';
+
+  @override
+  String get aboutDeveloperModeDisabled => '开发者模式已关闭';
+
+  @override
+  String get aboutDisableDeveloperMode => '关闭开发者模式';
+
+  @override
+  String get aboutSelfTestAction => '测试所有内容';
+
+  @override
+  String get aboutSelfTestHint => '运行 API 与本地功能自检，生成可导出的独立日志';
+
+  @override
+  String get aboutDeveloperModeHint => '开发者选项';
+
+  @override
+  String get legalUserAgreementTitle => '用户协议';
+
+  @override
+  String get legalPrivacyPolicyTitle => '隐私说明';
+
+  @override
+  String get legalDocumentLoadFailed => '无法读取协议文件';
+
+  @override
+  String get selfTestTitle => '测试所有内容';
+
+  @override
+  String get selfTestDescription => '将依次检查服务器、登录、API、练习与手写等模块，并生成独立日志。';
+
+  @override
+  String get selfTestWarning =>
+      '测试会临时创建并删除测试单词本和单词，不会修改现有单词或单词本；不会测试修改密码。请勿在共享设备上导出包含服务器信息的日志。';
+
+  @override
+  String get selfTestStartAction => '开始测试';
+
+  @override
+  String get selfTestRunning => '正在测试…';
+
+  @override
+  String selfTestProgress(int count) {
+    return '已完成 $count 项';
+  }
+
+  @override
+  String get selfTestResultTitle => '测试结果';
+
+  @override
+  String selfTestSummary(int passed, int failed, int skipped) {
+    return '通过 $passed，失败 $failed，跳过 $skipped';
+  }
+
+  @override
+  String get selfTestAllPassed => '全部通过';
+
+  @override
+  String get selfTestHasFailures => '有失败项';
+
+  @override
+  String get selfTestExportAction => '导出日志';
+
+  @override
+  String get selfTestExportHint => '导出成功后会自动删除临时日志文件。';
+
+  @override
+  String get selfTestExported => '日志已导出，临时文件已删除';
+
+  @override
+  String get selfTestExportDismissed => '已取消导出，日志仍保留';
+
+  @override
+  String get selfTestExportFailed => '导出日志失败，请重试';
+
+  @override
+  String get selfTestNoReport => '尚未生成日志';
+
+  @override
+  String get selfTestCredentialsTitle => '需要登录';
+
+  @override
+  String get selfTestCredentialsMessage =>
+      '当前 Token 不可用。请使用账号密码继续测试，凭据只用于本次测试，不会保存。';
+
+  @override
+  String get selfTestUsernameLabel => '用户名';
+
+  @override
+  String get selfTestUsernameHint => '请输入用户名';
+
+  @override
+  String get selfTestPasswordLabel => '密码';
+
+  @override
+  String get selfTestPasswordHint => '请输入密码';
+
+  @override
+  String get selfTestContinueAction => '继续测试';
+
+  @override
+  String get selfTestCancelAction => '取消';
+
+  @override
+  String get selfTestCheckPassed => '通过';
+
+  @override
+  String get selfTestCheckFailed => '失败';
+
+  @override
+  String get selfTestCheckSkipped => '跳过';
+
+  @override
+  String get selfTestAuthFailed => '无法获得有效登录状态，API 测试已跳过';
+
+  @override
+  String get selfTestStartFailed => '测试启动失败，请稍后重试';
+
+  @override
+  String get selfTestCredentialsInvalid => '用户名或密码无效';
+
+  @override
+  String get selfTestReportFileLabel => '报告文件';
+
+  @override
+  String get selfTestRunAgainAction => '重新测试';
+
+  @override
+  String get aboutDeveloperModeRequired => '请先在“关于软件”中开启开发者模式';
 }

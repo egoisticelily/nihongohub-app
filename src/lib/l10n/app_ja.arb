@@ -1,0 +1,607 @@
+{
+  "@@locale": "ja",
+  "appName": "NihongoHub",
+  "copyrightNotice": "© 2026 TsukasaSakuraochi",
+  "loginSubtitle": "日本語の勉強を続けるにはログインしてください",
+  "serverSettingsSaved": "サーバーの設定を保存しました",
+  "serverSettingsLoadFailed": "サーバーの設定を読めませんでした。もう一度お試しください。",
+  "serverSettingsSaveFailed": "サーバーの設定を保存できませんでした。もう一度お試しください。",
+  "serverRequired": "先にサーバーのアドレスを設定してください",
+  "loginTitle": "ログイン",
+  "loginDescription": "NihongoHub のアカウントで続けます",
+  "usernameLabel": "ユーザー名",
+  "usernameHint": "ユーザー名を入力してください",
+  "passwordLabel": "パスワード",
+  "passwordHint": "パスワードを入力してください",
+  "showPasswordTooltip": "パスワードを表示",
+  "hidePasswordTooltip": "パスワードを隠す",
+  "loginButton": "ログイン",
+  "loginBlockedByServer": "サーバーを設定するとログインできます",
+  "storedSessionTitle": "保存したログイン",
+  "storedSessionDescription": "前回保存したトークンでログインできます。ユーザー名とパスワードを入力する必要はありません。",
+  "continueWithTokenAction": "続ける",
+  "sessionCheckFailedTitle": "ログインを確認できませんでした",
+  "sessionCheckFailedHint": "サーバーの問題かもしれません。もう一度試すか、ユーザー名とパスワードでログインしてください。",
+  "serverConfigured": "サーバー設定済み",
+  "serverNotConfigured": "サーバー未設定",
+  "serverSettingsHint": "アドレス、ポート、接続方法を変更",
+  "serverSetupHint": "先に NihongoHub サーバーのアドレスを入力してください",
+  "settingsAction": "設定",
+  "goToSettingsAction": "設定へ",
+  "settingsTitle": "設定",
+  "serverSectionTitle": "サーバー",
+  "serverSectionDescription": "NihongoHub のサーバーのアドレスを設定します。保存するとログイン画面に戻ります。",
+  "serverHostLabel": "サーバーのアドレス",
+  "serverHostHint": "例：192.168.1.10 または api.example.com",
+  "serverPortLabel": "ポート",
+  "serverPortHint": "空欄の場合は標準ポート（443 / 80）を使います",
+  "httpsEnabledHint": "暗号化された接続を使う（おすすめ）",
+  "httpEnabledHint": "暗号化されていない HTTP 接続を使う",
+  "httpWarning": "HTTP はデータを暗号化しません。ローカルやテストでの使用だけをおすすめします。",
+  "finalAddressLabel": "最終的なアドレス",
+  "finalAddressEmpty": "サーバーのアドレスを入力すると表示されます",
+  "saveButton": "保存",
+  "validationHostRequired": "サーバーのアドレスを入力してください",
+  "validationHostInvalid": "プロトコル、パス、空白を含めずにドメインか IP アドレスを入力してください",
+  "validationPortInvalid": "ポートは 1〜65535 の整数で入力してください",
+  "validationUsernameRequired": "ユーザー名を入力してください",
+  "validationPasswordRequired": "パスワードを入力してください",
+  "authErrorNetwork": "サーバーに接続できません。ネットワークとサーバーのアドレスを確認してください。",
+  "authErrorTimeout": "接続がタイムアウトしました。ネットワークとサーバーのアドレスを確認してください。",
+  "authErrorTls": "HTTPS の証明書を確認できませんでした。ローカルのテスト環境なら HTTP を試してください。",
+  "authErrorInvalidCredentials": "ユーザー名かパスワードが違うか、アカウントが無効です",
+  "authErrorUnauthorized": "ログインの有効期限が切れました。もう一度ログインしてください。",
+  "authErrorBadRequest": "リクエストに問題があります。入力を確認してください。",
+  "authErrorServer": "サーバーを一時的に使えません。しばらくしてからもう一度お試しください。",
+  "authErrorEndpoint": "サーバーが必要な API に対応していません。サーバーのアドレスを確認してください。",
+  "authErrorInvalidResponse": "サーバーから読めないデータが返されました。サーバーのアドレスを確認してください。",
+  "authErrorStorage": "ログイン情報を保存できませんでした。もう一度お試しください。",
+  "authErrorUnknown": "不明なエラーが起きました。しばらくしてからもう一度お試しください。",
+  "restoringSession": "ログイン情報を読み込んでいます",
+  "accountUserIdLabel": "ユーザー ID",
+  "accountUserTypeLabel": "ユーザーの種類",
+  "accountTokenExpiresLabel": "トークンの有効期限",
+  "userTypeAdmin": "管理者",
+  "userTypeUser": "一般ユーザー",
+  "userTypeUnknown": "不明",
+  "logoutButton": "ログアウト",
+  "logoutConfirmTitle": "ログアウト",
+  "logoutConfirmMessage": "この端末に保存したログイン情報を消します。次回はもう一度ログインが必要です。",
+  "cancelAction": "キャンセル",
+  "confirmAction": "決定",
+  "closeAction": "閉じる",
+  "notebooksTabLabel": "単語帳",
+  "practiceTabLabel": "練習",
+  "settingsTabLabel": "設定",
+  "batchSelectAction": "まとめて選ぶ",
+  "defaultNotebookTitle": "デフォルト単語帳",
+  "readOnlyLabel": "読み取り専用",
+  "notebooksPageTitle": "単語帳",
+  "newNotebookAction": "単語帳を作る",
+  "tagFilterTitle": "タグで絞り込む",
+  "tagFilterEmptyHint": "単語帳を読み込むとタグが表示されます",
+  "allTagsLabel": "すべて",
+  "tagsLabel": "タグ",
+  "notebookNoteLabel": "メモ",
+  "notebooksEmptyTitle": "単語帳がありません",
+  "notebooksEmptyDescription": "サーバーから単語帳を読み込むと、ここに表示されます。",
+  "notebookWordsSectionTitle": "単語リスト",
+  "notebookWordsEmptyTitle": "この単語帳にはまだ単語がありません",
+  "notebookWordsEmptyDescription": "「単語を追加」をタップすると、単語を作ってこの単語帳に追加できます。",
+  "virtualNotebookReadOnlyHint": "デフォルト単語帳は読み取り専用です。名前、メモ、タグの変更や削除はできません。単語リストはサーバーから取得します。単語は編集でき、ほかの通常の単語帳に追加できますが、デフォルト単語帳を追加先にはできません。",
+  "notebooksSelectedCount": "{count} 件選択中",
+  "@notebooksSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAllAction": "すべて選ぶ",
+  "exitSelectionAction": "選択をやめる",
+  "deleteAction": "削除",
+  "editAction": "編集",
+  "editNotebookAction": "単語帳を編集",
+  "moreActionsLabel": "その他の操作",
+  "notebookFilterEmptyTitle": "条件に合う単語帳がありません",
+  "notebookFilterEmptyDescription": "タグの絞り込みを解除してみてください。",
+  "clearFilterAction": "絞り込みを解除",
+  "notebookDeleteConfirmTitle": "単語帳を削除",
+  "notebookDeleteConfirmMessage": "この単語帳を削除しますか？",
+  "notebookDeleted": "単語帳を削除しました",
+  "deleteSelectedNotebooksTitle": "単語帳をまとめて削除",
+  "deleteSelectedNotebooksMessage": "選んだ {count} 個の単語帳を削除しますか？",
+  "@deleteSelectedNotebooksMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notebooksDeleted": "選んだ単語帳を削除しました",
+  "notebookCreateTitle": "単語帳を作る",
+  "notebookEditTitle": "単語帳を編集",
+  "notebookFieldsHint": "名前とメモを入力してください。",
+  "notebookNameLabel": "名前",
+  "notebookNameHint": "例：N5 の単語",
+  "notebookNoteHint": "任意：この単語帳についてのメモ",
+  "notebookNoTagsLabel": "タグなし",
+  "validationNotebookNameRequired": "単語帳の名前を入力してください",
+  "batchDeleteFailedTitle": "削除できなかった項目があります",
+  "batchDeleteFailedDescription": "{count} 件を削除できませんでした。しばらくしてからもう一度お試しください。",
+  "@batchDeleteFailedDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchDeleteFailedItem": "ID {id}：削除できませんでした",
+  "@batchDeleteFailedItem": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "batchDeleteFailedUnknownItem": "削除できなかった項目があります",
+  "retryAction": "もう一度",
+  "wordsSelectedCount": "{count} 個の単語を選択中",
+  "@wordsSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newWordAction": "単語を作る",
+  "wordGlobalSearchLabel": "すべての単語を検索",
+  "wordSearchHint": "漢字、かな、意味で検索",
+  "wordSearchPageTitle": "単語を検索",
+  "wordSearchAction": "検索",
+  "wordSearchInitialHint": "キーワードを入力すると、すべての単語から検索します",
+  "clearSearchAction": "検索をやめる",
+  "wordGlobalEffectHint": "単語はアプリ全体で共通です。単語を編集・削除すると、すべての単語帳に反映されます。ほかの単語帳に追加しても、今の単語帳からは消えません。",
+  "wordPartialLoadWarning": "一部の単語を読み込めませんでした（{count} 件）",
+  "@wordPartialLoadWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordSearchEmptyTitle": "見つかりませんでした",
+  "wordSearchEmptyDescription": "別のキーワードで試してください。",
+  "wordsEmptyTitle": "単語がありません",
+  "wordsEmptyDescription": "最初の単語を作ると、ここに表示されます。",
+  "wordNotInNotebook": "通常の単語帳には入っていません",
+  "deleteWordConfirmTitle": "単語を削除",
+  "deleteWordConfirmMessage": "この単語をすべての単語帳から削除します。続けますか？",
+  "wordDeleted": "単語を削除しました",
+  "deleteSelectedWordsTitle": "単語をまとめて削除",
+  "deleteSelectedWordsMessage": "選んだ {count} 個の単語をすべての単語帳から削除しますか？",
+  "@deleteSelectedWordsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordsDeleted": "選んだ単語を削除しました",
+  "batchWordActionsLabel": "まとめて操作",
+  "batchWordActionsTitle": "{count} 個の単語を選択中",
+  "@batchWordActionsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchWordActionsHint": "まとめて操作では 1 件ずつ実行し、成功と失敗の数を数えます。",
+  "removeSelectedWordsTitle": "この単語帳から外す",
+  "removeSelectedWordsMessage": "選んだ {count} 個の単語をこの単語帳から外します。単語そのものは削除されません。",
+  "@removeSelectedWordsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationInProgress": "処理中です。少々お待ちください…",
+  "batchOperationTargetHint": "選んだ {count} 個の単語をこの単語帳に追加します",
+  "@batchOperationTargetHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationResultTitle": "まとめて操作が終わりました",
+  "batchOperationSummary": "成功 {success} 件、失敗 {failed} 件",
+  "@batchOperationSummary": {
+    "placeholders": {
+      "success": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationNoFailures": "すべて成功しました。",
+  "batchOperationFailuresLabel": "失敗した項目",
+  "batchOperationFailedItem": "{word}（ID {id}）",
+  "@batchOperationFailedItem": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationSeverityInfo": "お知らせ",
+  "batchOperationSeverityWarning": "警告",
+  "batchOperationSeverityError": "エラー",
+  "batchOperationSeverityCritical": "重大なエラー",
+  "wordCreateTitle": "単語を作る",
+  "wordEditTitle": "単語を編集",
+  "wordDetailTitle": "単語の詳細",
+  "wordNotebooksLabel": "入っている単語帳",
+  "wordKannjiLabel": "漢字",
+  "wordKanaLabel": "かな",
+  "wordAccentLabel": "アクセント",
+  "wordMeaningLabel": "意味",
+  "wordNoteLabel": "メモ",
+  "wordKannjiHint": "例：食べる",
+  "wordKanaHint": "例：たべる",
+  "wordAccentHint": "数字（空欄でも可）",
+  "wordMeaningHint": "例：食事をする",
+  "wordNoteHint": "任意：空欄でも大丈夫です",
+  "validationKanaRequired": "かなを入力してください",
+  "validationMeaningRequired": "意味を入力してください",
+  "validationAccentInvalid": "アクセントは整数で入力してください",
+  "wordCreateGlobalHint": "新しい単語は通常の単語帳には自動で入りません。デフォルト単語帳に表示されます。",
+  "wordEditGlobalHint": "変更すると、すべての単語帳でのこの単語の表示が変わります。",
+  "addWordAction": "単語を追加",
+  "wordManagementHint": "単語を長押しするか、右のメニューをタップすると操作できます。単語を編集すると、すべての単語帳に反映されます。",
+  "wordActionsSheetTitle": "単語の操作",
+  "editWordContentAction": "単語を編集",
+  "addToOtherNotebookAction": "ほかの単語帳に追加",
+  "removeFromCurrentNotebookAction": "この単語帳から外す",
+  "removeWordFromNotebookTitle": "単語を外す",
+  "removeWordFromNotebookMessage": "この単語を「{notebook}」から外します。単語そのものと、ほかの単語帳とのつながりは消えません。",
+  "@removeWordFromNotebookMessage": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "wordRemovedFromNotebook": "この単語帳から外しました",
+  "addToNotebookSheetTitle": "ほかの単語帳に追加",
+  "addToNotebookHint": "追加するだけです。今の単語帳からは消えません。",
+  "addToNotebookEmptyTitle": "追加できる単語帳がありません",
+  "addToNotebookEmptyDescription": "この単語はすべての単語帳に入っているか、ほかの通常の単語帳がありません。",
+  "wordAssociationRejected": "追加できませんでした。すでに追加先の単語帳に入っているか、単語帳を使えない可能性があります。",
+  "wordAddedToNotebook": "「{notebook}」に追加しました",
+  "@wordAddedToNotebook": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "wordAlreadyInNotebook": "この単語はすでに追加先の単語帳にあります",
+  "wordCreateAndAddHint": "保存すると、この単語を作って「{notebook}」に追加します。単語はアプリ全体で共通で、複数の単語帳に入れられます。",
+  "@wordCreateAndAddHint": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "wordCreatePendingAssociationHint": "単語は作りましたが、まだ単語帳に入っていません。もう一度「保存」を押すと、追加し直します。",
+  "wordCreateLookupPendingHint": "単語が作られた可能性があります。もう一度「保存」を押すと、単語を探して単語帳に追加し直します。",
+  "wordAccentChip": "アクセント {accent}",
+  "@wordAccentChip": {
+    "placeholders": {
+      "accent": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePageTitle": "練習",
+  "practiceIntroTitle": "この端末で練習",
+  "practiceIntroDescription": "問題、採点、進み具合はすべてこの端末で処理します。サーバーには送りません。",
+  "practiceScopeLabel": "練習する単語",
+  "practiceScopePlaceholder": "単語帳か単語を選ぶ",
+  "practiceScopeHint": "単語帳をまるごと選ぶことも、複数の単語帳から単語を選ぶこともできます",
+  "practiceScopeWordCount": "{count} 個の単語を選択中",
+  "@practiceScopeWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScopeTitle": "練習する単語を選ぶ",
+  "practiceScopeEmptyTitle": "選べる単語がありません",
+  "practiceScopeEmptyDescription": "先に単語帳に単語を追加してから、練習する単語を選んでください。",
+  "practiceScopeLoadFailed": "単語帳を読み込めませんでした",
+  "practiceScopeWordsLoadFailed": "単語を読み込めませんでした",
+  "practiceScopeNotebookWords": "{count} 個の単語",
+  "@practiceScopeNotebookWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScopeSelectNotebook": "すべて選ぶ",
+  "practiceScopeDeselectNotebook": "すべて外す",
+  "practiceScopeExpandTooltip": "単語を開く／閉じる",
+  "practiceScopeSelectedCount": "{count} 個の単語を選択中",
+  "@practiceScopeSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScopeApplyAction": "選んだ単語を使う",
+  "practiceScopeClearAction": "空にする",
+  "practiceScopeDefaultNotebookHint": "すべての単語が入っています",
+  "practiceDirectionLabel": "練習の方向",
+  "practiceDirectionKanaKanji": "かな ↔ 漢字",
+  "practiceDirectionMeaningKana": "意味 ↔ かな",
+  "practiceDirectionKanaKanjiHint": "漢字を見てかなを書く、またはかなを見て漢字を書きます（入力問題）",
+  "practiceDirectionMeaningKanaHint": "かなを見て意味を選ぶ、または意味を見てかなを選びます（選択問題）",
+  "practiceDirectionNeedsKanji": "この方向には、漢字のある単語が少なくとも 1 つ必要です",
+  "practiceCountLabel": "問題数",
+  "practiceCountAll": "すべて",
+  "practiceCountAvailable": "{count} 個の単語を使えます",
+  "@practiceCountAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceNoEligibleWords": "選んだ単語には、この方向で使える問題がありません",
+  "practiceExcludeNoKanjiTitle": "使えない単語があります",
+  "practiceExcludeNoKanjiMessage": "選んだ単語のうち {count} 個には漢字がありません。「かな ↔ 漢字」の問題には使いません。",
+  "@practiceExcludeNoKanjiMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceContinueAction": "練習を続ける",
+  "startPracticeAction": "練習を始める",
+  "practiceExitConfirmTitle": "練習をやめる",
+  "practiceExitConfirmMessage": "今の進み具合は保存されません。やめますか？",
+  "practiceProgressLabel": "{current} / {total} 問目",
+  "@practiceProgressLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePromptKanjiToKana": "かなとアクセントを書いてください",
+  "practicePromptKanaToKanji": "漢字を書いてください",
+  "practicePromptKanaToMeaning": "正しい意味を選んでください",
+  "practicePromptMeaningToKana": "正しいかなとアクセントを選んでください",
+  "practiceKanaLabel": "かな",
+  "practiceAccentLabel": "アクセント",
+  "practiceAccentHint": "空欄でも可",
+  "practiceAccentTapHint": "タップしてアクセントを入力",
+  "practiceAccentKeyboardTitle": "アクセントを入力",
+  "practiceAccentInputHint": "数字を入力（空欄でも可）",
+  "practiceAccentClearAction": "空にする",
+  "practiceKanjiLabel": "漢字",
+  "practiceInputModeKeyboard": "キーボード",
+  "practiceInputModeHandwriting": "手書き",
+  "practiceKanaModeHiragana": "あ",
+  "practiceKanaModeKatakana": "ア",
+  "practiceSwitchKanaScriptTooltip": "ひらがなとカタカナを切り替える",
+  "practiceLongVowelKey": "ー",
+  "practiceHandwritingHint": "下の枠に書いてください",
+  "practiceHandwritingOverlayTitle": "手書き",
+  "practiceHandwritingCandidates": "認識した文字",
+  "practiceHandwritingNoCandidates": "文字を認識できませんでした。もう一度お試しください。",
+  "practiceHandwritingClear": "線を消す",
+  "practiceHandwritingRecognize": "認識する",
+  "practiceHandwritingModelDownload": "手書き認識モデルをダウンロード",
+  "practiceHandwritingModelDownloading": "モデルをダウンロードしています…",
+  "practiceHandwritingModelHint": "手書きを初めて使うときは、日本語の認識モデルをダウンロードする必要があります。",
+  "practiceHandwritingUnavailable": "今は手書きを使えません。キーボードで入力してください。",
+  "practiceHandwritingUseKeyboard": "キーボードを使う",
+  "practiceSubmitAction": "答える",
+  "practiceConfirmAction": "決定",
+  "practiceNextAction": "次の問題",
+  "practiceCorrectLabel": "正解",
+  "practiceWrongLabel": "不正解",
+  "practiceYourAnswerLabel": "あなたの答え",
+  "practiceCorrectAnswerLabel": "正しい答え",
+  "practiceResultTitle": "練習の結果",
+  "practiceResultTotal": "問題数",
+  "practiceResultCorrect": "正解",
+  "practiceResultWrong": "不正解",
+  "practiceResultAccuracy": "正解率",
+  "practiceAgainAction": "もう一度練習する",
+  "practiceBackHomeAction": "練習のトップに戻る",
+  "practiceNoQuestions": "問題がありません",
+  "settingsAccountSectionTitle": "アカウント",
+  "clearSavedCredentialsAction": "保存したユーザー名とパスワードを消す",
+  "clearSavedCredentialsConfirmTitle": "保存したユーザー名とパスワードを消す",
+  "clearSavedCredentialsConfirmMessage": "ログイン画面でユーザー名とパスワードが自動で入らなくなります。",
+  "credentialsCleared": "保存したユーザー名とパスワードを消しました",
+  "credentialsClearFailed": "消せませんでした。もう一度お試しください。",
+  "changePasswordAction": "パスワードを変える",
+  "passwordChangeRowHint": "変更後は新しいパスワードでログインしてください",
+  "clearSavedCredentialsHint": "ログイン画面でユーザー名とパスワードが自動で入らなくなります",
+  "passwordChangePageTitle": "パスワードを変える",
+  "passwordChangeInfo": "変更後は新しいパスワードでログインしてください。保存したパスワードも新しくなります。",
+  "newPasswordLabel": "新しいパスワード",
+  "newPasswordHint": "8 文字以上",
+  "confirmNewPasswordLabel": "新しいパスワード（確認）",
+  "confirmNewPasswordHint": "もう一度新しいパスワードを入力",
+  "validationNewPasswordRequired": "新しいパスワードを入力してください",
+  "validationPasswordMinLength": "パスワードは 8 文字以上にしてください",
+  "validationPasswordMismatch": "2 つのパスワードが違います",
+  "validationPasswordSameAsOld": "新しいパスワードは今のパスワードと違うものにしてください",
+  "passwordChangeRejected": "新しいパスワードが条件に合いません。確認してもう一度お試しください。",
+  "passwordChangedPleaseLogin": "パスワードを変更しました。新しいパスワードでログインしてください。",
+  "serverProtocolLabel": "接続方法",
+  "serverProtocolHttps": "HTTPS",
+  "serverProtocolHttp": "HTTP",
+  "serverHostSummaryLabel": "ホスト",
+  "serverPortSummaryLabel": "ポート",
+  "serverProtocolSummaryLabel": "接続方法",
+  "serverSettingsPageTitle": "サーバーの設定",
+  "serverSettingsPageDescription": "NihongoHub のサーバーのアドレス、ポート、接続方法を設定します。",
+  "changeServerWarning": "サーバーを変えるとログアウトしてログイン画面に戻ります。今のトークンは残るので、古いトークンかユーザー名とパスワードでログインできます。",
+  "serverChangedReloginTokenKept": "サーバーを変更しました。もう一度ログインしてください（今のトークンは残っています）。",
+  "featureComingSoon": "この機能は今後のバージョンで使えるようになります。",
+  "languageSectionTitle": "言語",
+  "changeLanguageAction": "言語を変える",
+  "languageCurrentHint": "今の表示言語",
+  "languageChinese": "简体中文",
+  "languageEnglish": "English",
+  "languageJapanese": "日本語",
+  "languageSwitchHint": "選ぶとすぐに切り替わります。",
+  "storageSectionTitle": "ストレージ",
+  "storageSectionHint": "ログファイルを見る・消す",
+  "storageSettingsTitle": "ストレージ",
+  "storageLogsLabel": "ログファイル",
+  "storageTotalSummary": "{count} 個のファイル、{size}",
+  "@storageTotalSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageEmptyTitle": "ログファイルがありません",
+  "storageEmptyDescription": "API やアプリでエラーが起きると、ここにログが表示されます。",
+  "storageDeleteAllAction": "すべて消す",
+  "storageDeleteFileConfirmTitle": "ログファイルを消す",
+  "storageDeleteFileConfirmMessage": "このログファイルを消しますか？",
+  "storageDeleteAllConfirmTitle": "すべてのログを消す",
+  "storageDeleteAllConfirmMessage": "この端末のログファイルをすべて消しますか？",
+  "storageDeleted": "ログを消しました",
+  "storageDeleteFailed": "ログを消せませんでした。もう一度お試しください。",
+  "storageScanFailed": "ログファイルを調べられませんでした",
+  "storageRefreshAction": "更新",
+  "storageFileMeta": "{size} · {time}",
+  "@storageFileMeta": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSectionTitle": "このアプリについて",
+  "aboutSectionSummary": "バージョン、著作権、ライセンス、規約",
+  "aboutTitle": "このアプリについて",
+  "aboutAppDescription": "NihongoHub 日本語学習クライアント",
+  "aboutVersionLabel": "バージョン {version}",
+  "@aboutVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionTapHint": "バージョンを7回続けてタップすると開発者モードになります",
+  "aboutVersionTapProgress": "あと {count} 回タップすると開発者モードになります",
+  "@aboutVersionTapProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutCopyrightLabel": "著作権",
+  "aboutLegalSectionTitle": "法務とライセンス",
+  "aboutOpenSourceLicenses": "オープンソースライセンス",
+  "aboutOpenSourceLicensesHint": "サードパーティのライセンスを見る",
+  "aboutUserAgreement": "利用規約",
+  "aboutPrivacyPolicy": "プライバシー",
+  "aboutDeveloperMode": "開発者モード",
+  "aboutDeveloperModeEnabled": "開発者モードをオンにしました",
+  "aboutDeveloperModeDisabled": "開発者モードをオフにしました",
+  "aboutDisableDeveloperMode": "開発者モードをオフにする",
+  "aboutSelfTestAction": "すべてをテスト",
+  "aboutSelfTestHint": "API とローカル機能を自己テストし、書き出せるログを作ります",
+  "aboutDeveloperModeHint": "開発者向けの機能",
+  "legalUserAgreementTitle": "利用規約",
+  "legalPrivacyPolicyTitle": "プライバシーについて",
+  "legalDocumentLoadFailed": "規約ファイルを読み込めませんでした",
+  "selfTestTitle": "すべてをテスト",
+  "selfTestDescription": "サーバー、ログイン、API、練習、手書きなどを順番に確認し、別のログファイルを作ります。",
+  "selfTestWarning": "テストでは一時的な単語帳と単語を作り、あとで削除します。今ある単語や単語帳は変更しません。パスワード変更のテストは行いません。サーバー情報を含むログを共有の端末で書き出さないでください。",
+  "selfTestStartAction": "テストを始める",
+  "selfTestRunning": "テスト中…",
+  "selfTestProgress": "{count} 件完了",
+  "@selfTestProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selfTestResultTitle": "テスト結果",
+  "selfTestSummary": "成功 {passed}、失敗 {failed}、スキップ {skipped}",
+  "@selfTestSummary": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "selfTestAllPassed": "すべて成功しました",
+  "selfTestHasFailures": "失敗した項目があります",
+  "selfTestExportAction": "ログを書き出す",
+  "selfTestExportHint": "書き出しに成功すると、一時ログは自動で削除されます。",
+  "selfTestExported": "ログを書き出し、一時ファイルを削除しました",
+  "selfTestExportDismissed": "書き出しをやめました。ログは残っています",
+  "selfTestExportFailed": "ログを書き出せませんでした。もう一度お試しください。",
+  "selfTestNoReport": "ログはまだありません",
+  "selfTestCredentialsTitle": "ログインが必要です",
+  "selfTestCredentialsMessage": "今のトークンは使えません。ユーザー名とパスワードで続けてください。入力内容は今回のテストだけに使い、保存しません。",
+  "selfTestUsernameLabel": "ユーザー名",
+  "selfTestUsernameHint": "ユーザー名を入力してください",
+  "selfTestPasswordLabel": "パスワード",
+  "selfTestPasswordHint": "パスワードを入力してください",
+  "selfTestContinueAction": "テストを続ける",
+  "selfTestCancelAction": "キャンセル",
+  "selfTestCheckPassed": "成功",
+  "selfTestCheckFailed": "失敗",
+  "selfTestCheckSkipped": "スキップ",
+  "selfTestAuthFailed": "有効なログイン状態を得られなかったため、API テストをスキップしました",
+  "selfTestStartFailed": "テストを始められませんでした。しばらくしてからもう一度お試しください。",
+  "selfTestCredentialsInvalid": "ユーザー名かパスワードが正しくありません",
+  "selfTestReportFileLabel": "レポートファイル",
+  "selfTestRunAgainAction": "もう一度テストする",
+  "aboutDeveloperModeRequired": "先に「このアプリについて」で開発者モードをオンにしてください"
+}

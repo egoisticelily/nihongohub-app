@@ -1,8 +1,8 @@
-import '../../core/errors/api_error_code.dart';
 import '../../core/errors/app_exception.dart';
+import '../../core/logging/error_reporter.dart';
+import '../../core/logging/error_severity.dart';
 import '../../data/models/auth/auth_session.dart';
 import '../../data/models/word/word.dart';
-import 'error_report_service.dart';
 
 /// Batch operation kinds exposed in the word action center.
 enum BatchOperationKind { deleteWords, addToNotebook, removeFromNotebook }
@@ -33,12 +33,15 @@ class BatchOperationReport {
   int get failed => failures.length;
 }
 
-/// Runs a batch operation word-by-word, aggregates errors and writes
-/// warning/error/critical entries to the error log.
+/// Runs a batch operation word-by-word and aggregates failures.
+///
+/// API failures have already been written by `ApiClient`; this runner writes
+/// only failures that did not reach a request (business rules, unknown errors)
+/// so one failure does not produce duplicate persistent entries.
 class BatchOperationRunner {
-  BatchOperationRunner(this._errorReportService);
+  BatchOperationRunner(this._errorReporter);
 
-  final ErrorReportService _errorReportService;
+  final ErrorReporter _errorReporter;
 
   Future<BatchOperationReport> run({
     required AuthSession session,
@@ -56,26 +59,33 @@ class BatchOperationRunner {
         success++;
       } on AppException catch (error) {
         if (error.isAuthenticationFailure) {
+          if (!error.isLogged) {
+            await _errorReporter.recordAppError(
+              operation: operation.name,
+              error: error,
+              severity: severityForAppException(error),
+              context: session.errorLogContext,
+              wordId: word.id,
+              notebookId: notebookId,
+            );
+          }
           rethrow;
         }
-        final severity = _severityFor(error);
+
+        final severity = severityForAppException(error);
         failures.add(
           BatchOperationFailure(word: word, error: error, severity: severity),
         );
-        await _errorReportService.record(
-          session: session,
-          entry: ErrorReportEntry(
-            timestamp: DateTime.now().toUtc(),
+        if (!error.isLogged) {
+          await _errorReporter.recordAppError(
             operation: operation.name,
+            error: error,
             severity: severity,
-            type: error.type.name,
-            detail: _detailOf(error),
+            context: session.errorLogContext,
             wordId: word.id,
             notebookId: notebookId,
-            apiCode: error.apiCode,
-            httpStatus: error.httpStatus,
-          ),
-        );
+          );
+        }
       } catch (error) {
         final appError = AppException(AppErrorType.unknown, cause: error);
         failures.add(
@@ -85,17 +95,14 @@ class BatchOperationRunner {
             severity: ErrorSeverity.error,
           ),
         );
-        await _errorReportService.record(
-          session: session,
-          entry: ErrorReportEntry(
-            timestamp: DateTime.now().toUtc(),
-            operation: operation.name,
-            severity: ErrorSeverity.error,
-            type: AppErrorType.unknown.name,
-            detail: error.runtimeType.toString(),
-            wordId: word.id,
-            notebookId: notebookId,
-          ),
+        await _errorReporter.recordAppError(
+          operation: operation.name,
+          error: appError,
+          severity: ErrorSeverity.error,
+          context: session.errorLogContext,
+          detail: error.runtimeType.toString(),
+          wordId: word.id,
+          notebookId: notebookId,
         );
       }
     }
@@ -105,46 +112,5 @@ class BatchOperationRunner {
       success: success,
       failures: failures,
     );
-  }
-
-  ErrorSeverity _severityFor(AppException error) {
-    switch (error.type) {
-      case AppErrorType.network:
-      case AppErrorType.timeout:
-      case AppErrorType.tls:
-        return ErrorSeverity.warning;
-      case AppErrorType.api:
-        final code = error.apiCode;
-        if (code != null && ApiErrorCode.isServerError(code)) {
-          return ErrorSeverity.error;
-        }
-        if (code != null && ApiErrorCode.isRequestError(code)) {
-          return ErrorSeverity.warning;
-        }
-        return ErrorSeverity.error;
-      case AppErrorType.http:
-        final status = error.httpStatus;
-        if (status != null && status >= 500) {
-          return ErrorSeverity.error;
-        }
-        return ErrorSeverity.warning;
-      case AppErrorType.authentication:
-        return ErrorSeverity.warning;
-      case AppErrorType.invalidResponse:
-      case AppErrorType.storage:
-      case AppErrorType.unknown:
-        return ErrorSeverity.error;
-    }
-  }
-
-  String _detailOf(AppException error) {
-    final parts = <String>[];
-    if (error.message != null && error.message!.isNotEmpty) {
-      parts.add(error.message!);
-    }
-    if (error.cause != null) {
-      parts.add(error.cause.runtimeType.toString());
-    }
-    return parts.isEmpty ? error.type.name : parts.join(' | ');
   }
 }

@@ -13,7 +13,7 @@ void main() {
     expect(controller.canSubmit, isTrue);
   });
 
-  test('katakana mode converts the committed kana on read', () {
+  test('switching to katakana does not rewrite earlier hiragana', () {
     final controller = KanaInputController();
     controller
       ..typeKey('k')
@@ -22,16 +22,32 @@ void main() {
 
     controller.toggleKatakanaMode();
     expect(controller.katakanaMode, isTrue);
-    expect(controller.text, 'カ');
-    expect(controller.displayText, 'カ');
+    // The already committed か stays hiragana.
+    expect(controller.text, 'か');
+    expect(controller.displayText, 'か');
 
     controller
       ..typeKey('k')
       ..typeKey('i');
-    expect(controller.text, 'カキ');
+    // Only the newly typed syllable becomes katakana.
+    expect(controller.text, 'かキ');
 
     controller.toggleKatakanaMode();
-    expect(controller.text, 'かき');
+    expect(controller.text, 'かキ');
+
+    controller
+      ..typeKey('k')
+      ..typeKey('a');
+    expect(controller.text, 'かキか');
+  });
+
+  test('starts in katakana when the mode was switched before typing', () {
+    final controller = KanaInputController();
+    controller.toggleKatakanaMode();
+    controller
+      ..typeKey('k')
+      ..typeKey('a');
+    expect(controller.text, 'カ');
   });
 
   test('appendKana respects katakana mode', () {

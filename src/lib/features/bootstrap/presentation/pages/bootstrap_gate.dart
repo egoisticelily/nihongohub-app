@@ -7,10 +7,9 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
-import '../../../auth/presentation/pages/login_page.dart';
-import '../../../shell/presentation/pages/home_shell.dart';
 
-/// P0 bootstrap gate: restores the local session and chooses the first page.
+/// Splash route: restores the local session once, then the router redirects to
+/// either the login page or the notebook shell.
 class BootstrapGate extends ConsumerStatefulWidget {
   const BootstrapGate({super.key});
 
@@ -29,21 +28,6 @@ class _BootstrapGateState extends ConsumerState<BootstrapGate> {
       await ref.read(authControllerProvider.notifier).restore();
     });
   }
-
-  @override
-  Widget build(BuildContext context) {
-    final authState = ref.watch(authControllerProvider);
-
-    return switch (authState.status) {
-      AuthStatus.restoring => const _RestoringView(),
-      AuthStatus.unauthenticated => const LoginPage(),
-      AuthStatus.authenticated => const HomeShell(),
-    };
-  }
-}
-
-class _RestoringView extends StatelessWidget {
-  const _RestoringView();
 
   @override
   Widget build(BuildContext context) {

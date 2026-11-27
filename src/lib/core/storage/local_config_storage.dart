@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/models/server/server_config.dart';
 import '../constants/storage_keys.dart';
+import '../localization/app_language.dart';
 
 /// Persists non-sensitive configuration in shared preferences.
 class LocalConfigStorage {
@@ -42,5 +43,22 @@ class LocalConfigStorage {
     } else {
       await _storage.setInt(StorageKeys.serverPort, port);
     }
+  }
+
+  Future<AppLanguage?> readAppLanguage() async {
+    final code = await _storage.getString(StorageKeys.appLanguage);
+    return AppLanguage.fromLanguageCode(code);
+  }
+
+  Future<void> writeAppLanguage(AppLanguage language) async {
+    await _storage.setString(StorageKeys.appLanguage, language.languageCode);
+  }
+
+  Future<bool> readDeveloperMode() async {
+    return await _storage.getBool(StorageKeys.developerMode) ?? false;
+  }
+
+  Future<void> writeDeveloperMode(bool enabled) async {
+    await _storage.setBool(StorageKeys.developerMode, enabled);
   }
 }

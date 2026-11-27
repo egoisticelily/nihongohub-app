@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
 import '../../../../app/providers.dart';
+import '../../../../app/router/route_args.dart';
+import '../../../../app/router/route_paths.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_mapper.dart';
@@ -14,8 +17,6 @@ import '../../../../core/widgets/loading_state_view.dart';
 import '../../../../data/models/notebook/notebook.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/utils/auth_failure_handler.dart';
-import '../../../words/presentation/pages/word_search_page.dart';
-import 'notebook_edit_page.dart';
 import '../widgets/notebook_card.dart';
 
 /// P5 notebook list, the home tab.
@@ -255,14 +256,11 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
   }
 
   Future<void> _openSearch() async {
-    await Navigator.of(context)
-        .push<void>(MaterialPageRoute(builder: (_) => const WordSearchPage()));
+    await context.push<void>(RoutePaths.wordSearch);
   }
 
   Future<void> _openCreate() async {
-    final created = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const NotebookEditPage.create()),
-    );
+    final created = await context.push<bool>(RoutePaths.notebooksNew);
     if (!mounted || created != true) {
       return;
     }
@@ -270,10 +268,9 @@ class _NotebookListPageState extends ConsumerState<NotebookListPage> {
   }
 
   Future<void> _editNotebook(Notebook notebook) async {
-    final updated = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => NotebookEditPage.edit(notebook: notebook),
-      ),
+    final updated = await context.push<bool>(
+      RoutePaths.notebookEdit(notebook.id),
+      extra: NotebookRouteArgs(notebook),
     );
     if (!mounted || updated != true) {
       return;

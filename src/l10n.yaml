@@ -1,4 +1,4 @@
-# Only zh-CN is enabled for now. Add app_en.arb / app_ja.arb when translations are ready.
+# zh is the template locale. en and ja provide complete translations.
 arb-dir: lib/l10n
 template-arb-file: app_zh.arb
 output-localization-file: app_localizations.dart

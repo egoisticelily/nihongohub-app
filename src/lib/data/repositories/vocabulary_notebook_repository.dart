@@ -2,6 +2,7 @@ import '../../core/constants/api_constants.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/errors/api_error_code.dart';
 import '../../core/errors/app_exception.dart';
+import '../../core/logging/error_reporter.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/request_builder.dart';
 import '../models/auth/auth_session.dart';
@@ -10,9 +11,14 @@ import '../models/notebook/notebook.dart';
 
 /// Calls the NihongoHub vocabulary-notebook endpoints.
 class VocabularyNotebookRepository {
-  VocabularyNotebookRepository({required ApiClient client}) : _client = client;
+  VocabularyNotebookRepository({
+    required ApiClient client,
+    ErrorReporter? errorReporter,
+  }) : _client = client,
+       _errorReporter = errorReporter;
 
   final ApiClient _client;
+  final ErrorReporter? _errorReporter;
 
   Future<List<Notebook>> list(AuthSession session) {
     return _fetchNotebooks(
@@ -39,26 +45,37 @@ class VocabularyNotebookRepository {
       baseUrl: session.apiBaseUrl,
       path: path,
       body: RequestBuilder.withToken(session.token, data: data),
+      logContext: session.errorLogContext,
     );
-    response.ensureSuccess();
+    try {
+      response.ensureSuccess();
 
-    final rawList = response.requireDataMap()['vocabularyNotebookList'];
-    if (rawList is! List) {
-      throw const AppException(
-        AppErrorType.invalidResponse,
-        message: 'Notebook list response is missing vocabularyNotebookList',
-      );
-    }
-
-    return rawList.map((raw) {
-      if (raw is! Map) {
+      final rawList = response.requireDataMap()['vocabularyNotebookList'];
+      if (rawList is! List) {
         throw const AppException(
           AppErrorType.invalidResponse,
-          message: 'Notebook list contains a non-object item',
+          message: 'Notebook list response is missing vocabularyNotebookList',
         );
       }
-      return Notebook.fromJson(Map<String, dynamic>.from(raw));
-    }).toList();
+
+      return rawList.map((raw) {
+        if (raw is! Map) {
+          throw const AppException(
+            AppErrorType.invalidResponse,
+            message: 'Notebook list contains a non-object item',
+          );
+        }
+        return Notebook.fromJson(Map<String, dynamic>.from(raw));
+      }).toList();
+    } on AppException catch (error) {
+      throw await logApiFailure(
+        reporter: _errorReporter,
+        error: error,
+        operation: 'notebooks.fetch',
+        endpoint: path,
+        context: session.errorLogContext,
+      );
+    }
   }
 
   Future<void> create({
@@ -74,6 +91,7 @@ class VocabularyNotebookRepository {
         session.token,
         data: <String, Object?>{'name': name, 'note': note, 'tags': tags},
       ),
+      logContext: session.errorLogContext,
     );
     response.ensureSuccess();
   }
@@ -97,6 +115,8 @@ class VocabularyNotebookRepository {
           'tags': notebook.tags,
         },
       ),
+      logContext: session.errorLogContext,
+      notebookId: notebook.id,
     );
     response.ensureSuccess();
   }
@@ -113,6 +133,8 @@ class VocabularyNotebookRepository {
         session.token,
         data: <String, Object?>{'id': notebook.id},
       ),
+      logContext: session.errorLogContext,
+      notebookId: notebook.id,
     );
     response.ensureSuccess();
   }
@@ -140,6 +162,7 @@ class VocabularyNotebookRepository {
               .toList(),
         },
       ),
+      logContext: session.errorLogContext,
     );
 
     if (response.isSuccessful) {
@@ -206,6 +229,9 @@ class VocabularyNotebookRepository {
           'vocabularynotebookid': notebookId,
         },
       ),
+      logContext: session.errorLogContext,
+      wordId: wordId,
+      notebookId: notebookId,
     );
     response.ensureSuccess();
   }
