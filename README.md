@@ -1,5 +1,7 @@
 # NihongoHub App
 
+[简体中文](docs/zh-CN/README.zh-CN.md) | [日本語](docs/ja-JP/README.ja.md)
+
 NihongoHub App is the companion mobile application for [NihongoHub](https://github.com/egoisticelily/nihongo-hub), built with Flutter and Dart for Android and iOS.
 
 The project is currently in its early development stage. We are working on the first usable demo.

@@ -1,5 +1,7 @@
 # NihongoHub App
 
+[简体中文](../zh-CN/README.zh-CN.md) | [English](../../README.md)
+
 NihongoHub Appは、[NihongoHub](https://github.com/egoisticelily/nihongo-hub)のモバイルアプリです. FlutterとDartで開発しており、AndroidとiOSに対応しています
 
 現在は開発の初期段階です. 最初の使えるデモ版を完成させるために、開発を進めています
