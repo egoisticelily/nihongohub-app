@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in NihongoHub.
+description: Report a reproducible problem in NihongoHub App.
 title: "[Bug]: "
 labels: ["bug"]
 body:
