@@ -1134,6 +1134,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storageRefreshAction => 'Refresh';
 
   @override
+  String get storageExportAction => 'Export logs';
+
+  @override
+  String get storageExportAllAction => 'Export all';
+
+  @override
+  String get storageExported => 'Logs exported';
+
+  @override
+  String get storageExportDismissed => 'Export cancelled';
+
+  @override
+  String get storageExportFailed =>
+      'Could not export the logs. Please try again.';
+
+  @override
   String storageFileMeta(String size, String time) {
     return '$size · $time';
   }

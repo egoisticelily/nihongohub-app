@@ -2116,6 +2116,36 @@ abstract class AppLocalizations {
   /// **'刷新'**
   String get storageRefreshAction;
 
+  /// No description provided for @storageExportAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出日志'**
+  String get storageExportAction;
+
+  /// No description provided for @storageExportAllAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出全部'**
+  String get storageExportAllAction;
+
+  /// No description provided for @storageExported.
+  ///
+  /// In zh, this message translates to:
+  /// **'日志已导出'**
+  String get storageExported;
+
+  /// No description provided for @storageExportDismissed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消导出'**
+  String get storageExportDismissed;
+
+  /// No description provided for @storageExportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出日志失败，请重试'**
+  String get storageExportFailed;
+
   /// No description provided for @storageFileMeta.
   ///
   /// In zh, this message translates to:

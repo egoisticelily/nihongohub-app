@@ -509,6 +509,11 @@
   "storageDeleteFailed": "Couldn't delete the logs. Please try again.",
   "storageScanFailed": "Couldn't scan log files",
   "storageRefreshAction": "Refresh",
+  "storageExportAction": "Export logs",
+  "storageExportAllAction": "Export all",
+  "storageExported": "Logs exported",
+  "storageExportDismissed": "Export cancelled",
+  "storageExportFailed": "Could not export the logs. Please try again.",
   "storageFileMeta": "{size} · {time}",
   "@storageFileMeta": {
     "placeholders": {

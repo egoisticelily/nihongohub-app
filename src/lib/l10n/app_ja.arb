@@ -509,6 +509,11 @@
   "storageDeleteFailed": "ログを消せませんでした。もう一度お試しください。",
   "storageScanFailed": "ログファイルを調べられませんでした",
   "storageRefreshAction": "更新",
+  "storageExportAction": "ログを書き出す",
+  "storageExportAllAction": "すべて書き出す",
+  "storageExported": "ログを書き出しました",
+  "storageExportDismissed": "書き出しをやめました",
+  "storageExportFailed": "ログを書き出せませんでした。もう一度お試しください。",
   "storageFileMeta": "{size} · {time}",
   "@storageFileMeta": {
     "placeholders": {

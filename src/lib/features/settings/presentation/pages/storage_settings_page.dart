@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_colors.dart';
@@ -14,8 +15,9 @@ import '../../../../core/widgets/error_state_view.dart';
 import '../../../../core/widgets/loading_state_view.dart';
 import '../../../../services/diagnostics/error_report_service.dart';
 
-/// Storage settings page: scan local operation logs, show their size and allow
-/// deleting individual files or all files.
+/// Storage settings page: scan local operation logs, show their size, export
+/// them through the system share sheet, and delete individual files or all
+/// files.
 class StorageSettingsPage extends ConsumerStatefulWidget {
   const StorageSettingsPage({super.key});
 
@@ -26,6 +28,7 @@ class StorageSettingsPage extends ConsumerStatefulWidget {
 
 class _StorageSettingsPageState extends ConsumerState<StorageSettingsPage> {
   bool _isLoading = true;
+  bool _isExporting = false;
   Object? _error;
   List<AppLogFileInfo> _files = const <AppLogFileInfo>[];
   int _totalBytes = 0;
@@ -49,6 +52,14 @@ class _StorageSettingsPageState extends ConsumerState<StorageSettingsPage> {
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
           ),
           actions: [
+            IconButton(
+              onPressed:
+                  _isLoading || _isExporting || _error != null || _files.isEmpty
+                  ? null
+                  : () => _exportFiles(_files),
+              tooltip: l10n.storageExportAllAction,
+              icon: const Icon(Icons.share_rounded),
+            ),
             IconButton(
               onPressed: _isLoading ? null : _load,
               tooltip: l10n.storageRefreshAction,
@@ -200,6 +211,17 @@ class _StorageSettingsPageState extends ConsumerState<StorageSettingsPage> {
                     ),
                   ),
                   IconButton(
+                    onPressed: _isExporting
+                        ? null
+                        : () => _exportFiles(<AppLogFileInfo>[file]),
+                    tooltip: l10n.storageExportAction,
+                    icon: const Icon(
+                      Icons.share_rounded,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
+                  ),
+                  IconButton(
                     onPressed: () => _confirmDeleteFile(file),
                     tooltip: l10n.deleteAction,
                     icon: const Icon(
@@ -286,6 +308,49 @@ class _StorageSettingsPageState extends ConsumerState<StorageSettingsPage> {
     await _delete(
       () => ref.read(errorReportServiceProvider).deleteAllLogFiles(),
     );
+  }
+
+  Future<void> _exportFiles(List<AppLogFileInfo> files) async {
+    if (_isExporting || files.isEmpty) {
+      return;
+    }
+
+    final l10n = AppLocalizations.of(context);
+    final title = files.length == 1 ? files.single.name : l10n.storageLogsLabel;
+    setState(() {
+      _isExporting = true;
+    });
+
+    try {
+      final result = await SharePlus.instance.share(
+        ShareParams(
+          files: files
+              .map((file) => XFile(file.file.path, mimeType: 'text/plain'))
+              .toList(),
+          subject: title,
+          title: title,
+        ),
+      );
+      if (!mounted) {
+        return;
+      }
+      _showMessage(
+        result.status == ShareResultStatus.dismissed
+            ? l10n.storageExportDismissed
+            : l10n.storageExported,
+      );
+    } catch (_) {
+      if (!mounted) {
+        return;
+      }
+      _showMessage(l10n.storageExportFailed);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isExporting = false;
+        });
+      }
+    }
   }
 
   Future<void> _delete(Future<void> Function() action) async {

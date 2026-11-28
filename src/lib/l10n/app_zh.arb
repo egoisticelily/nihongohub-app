@@ -509,6 +509,11 @@
   "storageDeleteFailed": "删除日志失败，请重试",
   "storageScanFailed": "扫描日志文件失败",
   "storageRefreshAction": "刷新",
+  "storageExportAction": "导出日志",
+  "storageExportAllAction": "导出全部",
+  "storageExported": "日志已导出",
+  "storageExportDismissed": "已取消导出",
+  "storageExportFailed": "导出日志失败，请重试",
   "storageFileMeta": "{size} · {time}",
   "@storageFileMeta": {
     "placeholders": {

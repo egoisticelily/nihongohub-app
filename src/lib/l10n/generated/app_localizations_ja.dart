@@ -1088,6 +1088,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get storageRefreshAction => '更新';
 
   @override
+  String get storageExportAction => 'ログを書き出す';
+
+  @override
+  String get storageExportAllAction => 'すべて書き出す';
+
+  @override
+  String get storageExported => 'ログを書き出しました';
+
+  @override
+  String get storageExportDismissed => '書き出しをやめました';
+
+  @override
+  String get storageExportFailed => 'ログを書き出せませんでした。もう一度お試しください。';
+
+  @override
   String storageFileMeta(String size, String time) {
     return '$size · $time';
   }

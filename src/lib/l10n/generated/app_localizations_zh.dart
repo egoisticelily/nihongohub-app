@@ -1067,6 +1067,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storageRefreshAction => '刷新';
 
   @override
+  String get storageExportAction => '导出日志';
+
+  @override
+  String get storageExportAllAction => '导出全部';
+
+  @override
+  String get storageExported => '日志已导出';
+
+  @override
+  String get storageExportDismissed => '已取消导出';
+
+  @override
+  String get storageExportFailed => '导出日志失败，请重试';
+
+  @override
   String storageFileMeta(String size, String time) {
     return '$size · $time';
   }
