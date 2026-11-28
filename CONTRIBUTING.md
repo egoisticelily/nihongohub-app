@@ -1,6 +1,6 @@
 # Contributing
 
-NihongoHub is built with Flutter and Dart. Contributions are welcome through GitHub issues and pull requests.
+NihongoHub App is built with Flutter and Dart. Contributions are welcome through GitHub issues and pull requests.
 
 ## Requirements
 
