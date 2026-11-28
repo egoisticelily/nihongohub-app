@@ -40,13 +40,6 @@ gradlew.bat text eol=crlf
 *.xib text eol=lf
 *.entitlements text eol=lf
 
-# Windows 工程文件
-*.manifest text eol=lf
-*.rc text eol=lf
-
-# CMake
-*.cmake text eol=lf
-
 # ------------------------------------------------------------
 # 二进制文件
 # ------------------------------------------------------------
@@ -76,13 +69,9 @@ gradlew.bat text eol=crlf
 # 仅 `src/lib/` 与 `src/test/` 中的 Dart 代码计入语言统计
 # ------------------------------------------------------------
 
-# Flutter 平台脚手架（Android / iOS / macOS / Linux / Windows / Web）
+# Flutter 平台脚手架（Android / iOS）
 src/android/** linguist-vendored
 src/ios/** linguist-vendored
-src/linux/** linguist-vendored
-src/macos/** linguist-vendored
-src/windows/** linguist-vendored
-src/web/** linguist-vendored
 
 # 我们自行编写的 Dart 代码，计入语言统计
 src/lib/** linguist-detectable=true
