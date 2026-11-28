@@ -18,7 +18,7 @@ First beta release. The build version is `0.0.1+1`; `-beta` is the release label
 - Persistent error logging with severity, server/user context, rotation, in-app viewing, deletion, and export.
 - iOS project configuration for iOS 18 and arm64, including SwiftPM, Keychain entitlements, and local network permission.
 - GitHub Actions workflow for building an unsigned iOS IPA.
-- Android release builds are compiled without signing so they can be signed separately.
+- Android release builds are generated unsigned and are intended to be signed separately before distribution.
 
 ### Changed
 
@@ -42,5 +42,5 @@ First beta release. The build version is `0.0.1+1`; `-beta` is the release label
 ### Known limitations
 
 - iOS has not been built or tested on a physical device in this repository.
-- Release APK, AAB, and IPA artifacts are unsigned; signing is done separately.
+- Android APKs are signed separately before distribution. The iOS IPA is distributed unsigned and must be signed by users before installation.
 - go_router deep-link and tab-back-stack regression testing is still pending.
