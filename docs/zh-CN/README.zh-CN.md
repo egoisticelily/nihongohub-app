@@ -22,6 +22,10 @@ NihongoHub App 是 [NihongoHub](https://github.com/egoisticelily/nihongo-hub) �
 - **Android：** 下载对应版本的 APK 文件并安装
 - **iOS：** 下载未签名的 IPA 文件. 需要用户自行完成签名后安装
 
+**系统要求：**
+- Android 12（API 31）或更高版本
+- iOS 18.0 或更高版本
+
 请根据设备平台选择对应的安装包. iOS 安装需要使用支持侧载的签名工具. 本项目不提供开发者签名服务
 
 ## 使用前准备
@@ -35,6 +39,8 @@ NihongoHub App 需要配合 NihongoHub 服务端使用
 3. 在 App 中配置对应的服务端地址
 
 本项目不包含服务端程序 也不提供公共服务器. 用户需要自行部署或使用其他可用的兼容服务端
+
+公网访问的服务端建议使用 HTTPS. HTTP 仅建议用于可信的本地网络或测试环境
 
 服务端项目：[NihongoHub](https://github.com/egoisticelily/nihongo-hub)
 

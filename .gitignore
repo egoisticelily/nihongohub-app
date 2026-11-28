@@ -27,9 +27,7 @@ desktop.ini
 **/.symlinks/
 **/xcuserdata/
 **/ios/**/dgph
-**/macos/**/dgph
 **/ios/**/DerivedData/
-**/macos/**/DerivedData/
 **/ios/**/.generated/
 **/ios/**/*sync/
 **/ios/Icon?
@@ -99,30 +97,6 @@ desktop.ini
 **/ios/Flutter/app.zip
 **/ios/Flutter/flutter_assets/
 **/ios/ServiceDefinitions.json
-
-# ============================================================
-# macOS
-# ============================================================
-**/macos/Flutter/ephemeral/
-**/macos/Flutter/GeneratedPluginRegistrant.swift
-
-# ============================================================
-# Linux
-# ============================================================
-**/linux/flutter/ephemeral/
-
-# ============================================================
-# Windows
-# ============================================================
-**/windows/flutter/ephemeral/
-**/windows/x64/
-**/windows/x86/
-**/windows/**/*.suo
-**/windows/**/*.user
-**/windows/**/*.userosscache
-**/windows/**/*.sln.docstates
-**/windows/**/*.[Cc]ache
-!**/windows/**/*.[Cc]ache/
 
 # ============================================================
 # 密钥 / 本地配置

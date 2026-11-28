@@ -22,6 +22,10 @@ This project distributes application packages through GitHub Releases.
 - **Android:** Download and install the APK file for your device.
 - **iOS:** Download the unsigned IPA file. You need to sign it yourself before installation.
 
+**System Requirements:**
+- Android 12 (API 31) or later
+- iOS 18.0 or later
+
 Choose the package for your device. iOS installation requires a tool that supports sideloading and app signing. This project does not provide a developer signing service.
 
 ## Before You Use the App
@@ -35,6 +39,8 @@ Before using the App, you need:
 3. The server address configured in the App.
 
 This repository does not include the server program or provide a public server. Users need to deploy their own server or use another compatible server.
+
+For servers accessed over the public internet, use HTTPS. HTTP is recommended only for trusted local networks or testing.
 
 Server project: [NihongoHub](https://github.com/egoisticelily/nihongo-hub)
 
