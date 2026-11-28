@@ -69,4 +69,12 @@ class LocalConfigStorage {
   Future<void> writeAutoSavePassword(bool enabled) async {
     await _storage.setBool(StorageKeys.autoSavePassword, enabled);
   }
+
+  Future<bool> readKeychainInstallMarker() async {
+    return await _storage.getBool(StorageKeys.keychainInstallMarker) ?? false;
+  }
+
+  Future<void> writeKeychainInstallMarker(bool value) async {
+    await _storage.setBool(StorageKeys.keychainInstallMarker, value);
+  }
 }

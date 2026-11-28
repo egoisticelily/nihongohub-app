@@ -66,6 +66,19 @@ abstract final class AppLogMessages {
   static const String autoSavePasswordPreferenceReadFailed =
       'Failed to read auto-save password preference';
 
+  static const String secureStorageInstallMarkerReadFailed =
+      'Failed to read secure storage install marker';
+  static const String secureStorageInstallMarkerWriteFailed =
+      'Failed to write secure storage install marker';
+  static const String secureStorageInstallServerConfigReadFailed =
+      'Failed to read server config during secure storage install cleanup';
+  static const String secureStorageInstallCleanupFailed =
+      'Failed to clear secure storage after a fresh install';
+  static const String secureStorageInstallCleanupCompleted =
+      'Cleared secure storage after a fresh install';
+  static const String secureStorageInstallUpgradeDetected =
+      'Existing server config found; keeping secure storage during upgrade';
+
   static const String errorReportWriteFailed =
       'Failed to write operation error log';
   static const String errorReportScanFailed =

@@ -10,6 +10,9 @@ import 'core/localization/app_language.dart';
 import 'core/localization/app_language_controller.dart';
 import 'core/logging/error_reporter.dart';
 import 'core/storage/local_config_storage.dart';
+import 'core/storage/secure_credential_storage.dart';
+import 'core/storage/secure_storage_install_cleaner.dart';
+import 'core/storage/secure_token_storage.dart';
 import 'services/diagnostics/error_report_service.dart';
 
 Future<void> main() async {
@@ -39,6 +42,12 @@ Future<void> main() async {
   };
 
   final storage = LocalConfigStorage();
+  await SecureStorageInstallCleaner(
+    configStorage: storage,
+    tokenStorage: SecureTokenStorage(),
+    credentialStorage: SecureCredentialStorage(),
+  ).ensureClean();
+
   var initialLanguage = AppLanguage.defaultLanguage;
   try {
     initialLanguage = await storage.readAppLanguage() ?? initialLanguage;
@@ -50,6 +59,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         errorReportServiceProvider.overrideWithValue(errorReportService),
+        localConfigStorageProvider.overrideWithValue(storage),
         appLanguageProvider.overrideWith(
           () => AppLanguageController(initialLanguage, storage),
         ),
