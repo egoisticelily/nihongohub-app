@@ -1,4 +1,4 @@
-package com.example.nihongohub_app
+package io.github.tsukasasakuraochi.nihongohub
 
 import io.flutter.embedding.android.FlutterActivity
 

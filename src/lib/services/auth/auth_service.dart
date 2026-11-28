@@ -60,9 +60,9 @@ class AuthService {
 
   /// Returns a usable session or `null`.
   ///
-  /// A stored session is rebound to the current server when the saved address
-  /// no longer matches; only an expired token is discarded locally. When no
-  /// server is configured the token is neither read nor used.
+  /// A stored session is only valid for the server it was created on. If the
+  /// configured server no longer matches, the token is cleared and the user
+  /// must sign in again; tokens are never rebound to another server.
   Future<AuthSession?> restoreSession() async {
     ServerConfig? config;
     try {
@@ -111,8 +111,9 @@ class AuthService {
     }
 
     if (!session.matchesServer(config)) {
-      AppLogger.warning(AppLogMessages.sessionServerMismatchRebound);
-      session = await rebindSessionToServer(session: session, config: config);
+      AppLogger.info(AppLogMessages.sessionServerMismatchCleared);
+      await _clearQuietly();
+      return null;
     }
 
     // Every app start validates the restored token once. Only an explicit
@@ -158,9 +159,17 @@ class AuthService {
 
     try {
       final session = await _tokenStorage.read();
-      return session != null &&
-          session.matchesServer(config) &&
-          !session.isExpired;
+      if (session == null) {
+        return false;
+      }
+      if (session.isExpired || !session.matchesServer(config)) {
+        if (!session.matchesServer(config)) {
+          AppLogger.info(AppLogMessages.sessionServerMismatchCleared);
+        }
+        await _clearQuietly();
+        return false;
+      }
+      return true;
     } catch (error, stackTrace) {
       AppLogger.error(
         AppLogMessages.sessionStorageReadFailed,
@@ -177,77 +186,11 @@ class AuthService {
     }
   }
 
-  /// Rebinds a session to [config] while keeping the token.
-  ///
-  /// Used after a user server change and when startup detects a changed server
-  /// binding. The next API request against the new server decides whether the
-  /// token is still valid.
-  Future<AuthSession> rebindSessionToServer({
-    required AuthSession session,
-    required ServerConfig config,
-  }) async {
-    if (session.matchesServer(config)) {
-      return session;
-    }
-    final updated = session.withServerIdentity(config.serverIdentity);
-    await _persistReboundSession(updated);
-    return updated;
-  }
-
-  /// Rebinds a stored, unexpired session after changing the server from the
-  /// login page. Returns true when a usable session now belongs to [config].
-  Future<bool> rebindStoredSessionToServer(ServerConfig config) async {
-    try {
-      final session = await _tokenStorage.read();
-      if (session == null || session.isExpired) {
-        return false;
-      }
-      if (session.matchesServer(config)) {
-        return true;
-      }
-      await rebindSessionToServer(session: session, config: config);
-      return true;
-    } catch (error, stackTrace) {
-      AppLogger.error(
-        AppLogMessages.sessionStorageReadFailed,
-        error: error,
-        stackTrace: stackTrace,
-      );
-      await _report(
-        operation: 'auth.session.rebind_stored',
-        error: error,
-        detail: 'Failed to read the stored session before rebinding',
-        serverIdentity: config.serverIdentity,
-      );
-      return false;
-    }
-  }
-
-  Future<void> _persistReboundSession(AuthSession session) async {
-    try {
-      await _tokenStorage.write(session);
-      AppLogger.info(AppLogMessages.sessionServerRebound);
-    } catch (error, stackTrace) {
-      // Keep the in-memory session usable; a later launch may require login if
-      // the new server binding could not be persisted.
-      AppLogger.error(
-        AppLogMessages.sessionServerRebindFailed,
-        error: error,
-        stackTrace: stackTrace,
-      );
-      await _report(
-        operation: 'auth.session.persist_rebind',
-        error: error,
-        detail: 'Failed to persist the server binding on the session',
-        session: session,
-      );
-    }
-  }
-
   Future<AuthSession> login({
     required ServerConfig config,
     required String username,
     required String password,
+    required bool savePassword,
   }) async {
     final result = await _repository.login(
       config: config,
@@ -288,11 +231,15 @@ class AuthService {
       throw appError.markLogged();
     }
 
-    await _saveCredentials(
-      config: config,
-      username: username.trim(),
-      password: password,
-    );
+    if (savePassword) {
+      await _saveCredentials(
+        config: config,
+        username: username.trim(),
+        password: password,
+      );
+    } else {
+      await _clearSavedCredentialsQuietly();
+    }
 
     AppLogger.info(AppLogMessages.loginSessionSaved);
     return session;
@@ -305,6 +252,7 @@ class AuthService {
   Future<void> changePassword({
     required AuthSession session,
     required String newPassword,
+    required bool savePassword,
   }) async {
     if (newPassword.trim().isEmpty || newPassword.length < 8) {
       throw const AppException(
@@ -327,10 +275,14 @@ class AuthService {
       rethrow;
     }
 
-    await _updateSavedPasswordAfterChange(
-      session: session,
-      newPassword: newPassword,
-    );
+    if (savePassword) {
+      await _updateSavedPasswordAfterChange(
+        session: session,
+        newPassword: newPassword,
+      );
+    } else {
+      await _clearSavedCredentialsQuietly();
+    }
   }
 
   Future<void> _updateSavedPasswordAfterChange({
@@ -463,6 +415,25 @@ class AuthService {
         error: error,
         detail: 'Failed to save credentials for login prefill',
         serverIdentity: config.serverIdentity,
+      );
+    }
+  }
+
+  /// Removes any saved credentials without failing the login or password
+  /// change that triggered the cleanup.
+  Future<void> _clearSavedCredentialsQuietly() async {
+    try {
+      await _credentialStorage.clear();
+    } catch (error, stackTrace) {
+      AppLogger.error(
+        AppLogMessages.savedCredentialsClearFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      await _report(
+        operation: 'auth.credentials.clear_quiet',
+        error: error,
+        detail: 'Failed to clear saved credentials',
       );
     }
   }

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.nihongohub_app"
+    namespace = "io.github.tsukasasakuraochi.nihongohub"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.nihongohub_app"
+        applicationId = "io.github.tsukasasakuraochi.nihongohub"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Minimum supported OS: Android 12 (API 31).
@@ -32,9 +31,9 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Intentionally unsigned: release artifacts are compiled here and
+            // signed separately by the release owner. Do not add a signingConfig
+            // to this build type.
             // Keep rules for ML Kit digital ink: with AGP 9's R8 full mode the
             // upstream plugin strips the WorkManager database constructor and
             // ML Kit internals, crashing the app on launch. See

@@ -224,9 +224,9 @@ class _SettingsTabPage extends ConsumerWidget {
       onLogout: () => ref.read(authControllerProvider.notifier).logout(),
       onClearSavedCredentials: () =>
           ref.read(authControllerProvider.notifier).clearSavedCredentials(),
-      onServerChanged: (config) => ref
+      onServerChanged: () => ref
           .read(authControllerProvider.notifier)
-          .returnToLoginAfterServerChange(config),
+          .clearSessionAfterServerChange(),
     );
   }
 }

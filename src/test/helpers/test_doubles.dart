@@ -1,6 +1,7 @@
 import 'package:nihongohub_app/core/errors/app_exception.dart';
 import 'package:nihongohub_app/core/logging/error_log_context.dart';
 import 'package:nihongohub_app/core/network/api_client.dart';
+import 'package:nihongohub_app/core/storage/local_config_storage.dart';
 import 'package:nihongohub_app/core/storage/secure_credential_storage.dart';
 import 'package:nihongohub_app/core/storage/secure_token_storage.dart';
 import 'package:nihongohub_app/data/models/auth/auth_session.dart';
@@ -17,6 +18,33 @@ import 'package:nihongohub_app/data/repositories/word_repository.dart';
 import 'package:nihongohub_app/services/notebook/vocabulary_notebook_service.dart';
 import 'package:nihongohub_app/services/server_config/server_config_service.dart';
 import 'package:nihongohub_app/services/word/word_service.dart';
+
+/// In-memory local configuration used by widget tests.
+class InMemoryLocalConfigStorage extends LocalConfigStorage {
+  InMemoryLocalConfigStorage({
+    this.autoSavePassword = false,
+    this.developerMode = false,
+  });
+
+  bool autoSavePassword;
+  bool developerMode;
+
+  @override
+  Future<bool> readAutoSavePassword() async => autoSavePassword;
+
+  @override
+  Future<void> writeAutoSavePassword(bool enabled) async {
+    autoSavePassword = enabled;
+  }
+
+  @override
+  Future<bool> readDeveloperMode() async => developerMode;
+
+  @override
+  Future<void> writeDeveloperMode(bool enabled) async {
+    developerMode = enabled;
+  }
+}
 
 /// In-memory server configuration used by widget tests.
 class FakeServerConfigService extends ServerConfigService {

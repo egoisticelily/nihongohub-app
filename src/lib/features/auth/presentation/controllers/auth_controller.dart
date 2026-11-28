@@ -111,6 +111,7 @@ class AuthController extends Notifier<AuthState> {
     required ServerConfig config,
     required String username,
     required String password,
+    required bool savePassword,
   }) async {
     if (state.isLoggingIn) {
       return;
@@ -121,7 +122,12 @@ class AuthController extends Notifier<AuthState> {
     try {
       final session = await ref
           .read(authServiceProvider)
-          .login(config: config, username: username, password: password);
+          .login(
+            config: config,
+            username: username,
+            password: password,
+            savePassword: savePassword,
+          );
       AppLogger.info(AppLogMessages.loginSucceeded);
       state = AuthState.authenticated(session);
     } on AppException catch (error) {
@@ -217,31 +223,40 @@ class AuthController extends Notifier<AuthState> {
     }
   }
 
-  /// Changes the current password, updates the saved credential and forces a
-  /// fresh login by clearing the local token.
+  /// Changes the current password and forces a fresh login by clearing the
+  /// local token. Saved credentials are updated only when auto-save is on.
   Future<void> changePassword({required String newPassword}) async {
     final session = state.session;
     if (session == null) {
       throw const AppException(AppErrorType.authentication);
     }
 
+    final savePassword = await _readAutoSavePassword();
+
     await ref
         .read(authServiceProvider)
-        .changePassword(session: session, newPassword: newPassword);
+        .changePassword(
+          session: session,
+          newPassword: newPassword,
+          savePassword: savePassword,
+        );
     await logout();
   }
 
-  Future<SavedCredentials?> loadSavedCredentialsForSession() {
+  Future<SavedCredentials?> loadSavedCredentialsForSession() async {
     final session = state.session;
-    if (session == null) {
-      return Future.value(null);
+    if (session == null || !await _readAutoSavePassword()) {
+      return null;
     }
     return ref
         .read(authServiceProvider)
         .loadSavedCredentialsForSession(session);
   }
 
-  Future<SavedCredentials?> loadSavedCredentials(ServerConfig config) {
+  Future<SavedCredentials?> loadSavedCredentials(ServerConfig config) async {
+    if (!await _readAutoSavePassword()) {
+      return null;
+    }
     return ref.read(authServiceProvider).loadSavedCredentials(config);
   }
 
@@ -249,27 +264,34 @@ class AuthController extends Notifier<AuthState> {
     return ref.read(authServiceProvider).hasUsableStoredSession();
   }
 
-  Future<bool> rebindStoredSessionToServer(ServerConfig config) {
-    return ref.read(authServiceProvider).rebindStoredSessionToServer(config);
-  }
-
-  /// Keeps the token, rebinds it to [config], and returns to the login page.
+  /// Clears the token and cache after the user changes the server.
   ///
-  /// The in-memory session is ended deliberately so the user chooses whether to
-  /// continue with the kept token or sign in with the account password.
-  Future<void> returnToLoginAfterServerChange(ServerConfig config) async {
-    final session = state.session;
-    if (session != null && !session.matchesServer(config)) {
-      await ref
-          .read(authServiceProvider)
-          .rebindSessionToServer(session: session, config: config);
-    }
+  /// Tokens are bound to one server and are never rebound, so the user must
+  /// sign in again against the new address.
+  Future<void> clearSessionAfterServerChange() async {
+    await ref.read(authServiceProvider).clearSession();
     ref.read(notebookWordsCacheProvider).clear();
     state = const AuthState.unauthenticated();
   }
 
   Future<void> clearSavedCredentials() {
     return ref.read(authServiceProvider).clearSavedCredentials();
+  }
+
+  Future<void> clearSavedCredentialsQuietly() async {
+    try {
+      await ref.read(authServiceProvider).clearSavedCredentials();
+    } catch (_) {
+      // Already logged by AuthService; this is a best-effort cleanup.
+    }
+  }
+
+  Future<bool> _readAutoSavePassword() async {
+    try {
+      return await ref.read(localConfigStorageProvider).readAutoSavePassword();
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> _reportUnexpected(

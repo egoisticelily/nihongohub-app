@@ -2,6 +2,7 @@
 abstract final class StorageKeys {
   static const String appLanguage = 'app_language';
   static const String developerMode = 'developer_mode';
+  static const String autoSavePassword = 'auto_save_password';
 
   static const String serverHost = 'server_host';
   static const String serverPort = 'server_port';

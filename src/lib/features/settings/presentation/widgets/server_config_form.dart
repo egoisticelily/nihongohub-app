@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
 
@@ -133,9 +135,7 @@ class _ServerConfigFormState extends State<ServerConfigForm> {
                 ? null
                 : (values) {
                     if (values.isNotEmpty) {
-                      setState(() {
-                        _useHttps = values.first;
-                      });
+                      unawaited(_selectProtocol(values.first));
                     }
                   },
             showSelectedIcon: false,
@@ -232,6 +232,66 @@ class _ServerConfigFormState extends State<ServerConfigForm> {
     );
 
     return widget.showCard ? AppCard(child: form) : form;
+  }
+
+  Future<void> _selectProtocol(bool useHttps) async {
+    if (useHttps || !_useHttps) {
+      setState(() {
+        _useHttps = useHttps;
+      });
+      return;
+    }
+
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(l10n.httpRiskConfirmTitle),
+          content: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.warning_amber_rounded,
+                color: AppColors.warning,
+                size: 22,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  l10n.httpRiskConfirmMessage,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l10n.cancelAction),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.warning,
+                foregroundColor: Colors.white,
+              ),
+              child: Text(l10n.httpRiskContinueAction),
+            ),
+          ],
+        );
+      },
+    );
+    if (!mounted || confirmed != true) {
+      return;
+    }
+    setState(() {
+      _useHttps = false;
+    });
   }
 
   Future<void> _save() async {

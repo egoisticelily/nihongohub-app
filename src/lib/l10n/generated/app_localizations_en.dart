@@ -131,6 +131,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'HTTP sends data without encryption. Use it only locally or in a test environment.';
 
   @override
+  String get httpRiskConfirmTitle => 'Use an HTTP connection?';
+
+  @override
+  String get httpRiskConfirmMessage =>
+      'HTTP does not encrypt traffic. Your username, password, and token could be seen by others on the same network. Use it only locally or in a test environment.';
+
+  @override
+  String get httpRiskContinueAction => 'Use HTTP anyway';
+
+  @override
   String get finalAddressLabel => 'Final address';
 
   @override
@@ -966,7 +976,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordChangeInfo =>
-      'After changing your password, sign in again with the new one. The saved password will be updated.';
+      'After changing your password, sign in again with the new one. If auto-save password is on, the saved password will be updated.';
+
+  @override
+  String get autoSavePasswordLabel => 'Save password automatically';
+
+  @override
+  String get autoSavePasswordHint =>
+      'Stored only in this device\'s secure storage; turning it off clears the saved password.';
+
+  @override
+  String get autoSavePasswordPreferenceFailed =>
+      'Could not save the auto-save password setting. Please try again.';
 
   @override
   String get newPasswordLabel => 'New password';
@@ -1029,11 +1050,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeServerWarning =>
-      'Changing the server will sign you out and return you to the sign-in page. The current token will be kept, so you can sign in with the old token or your username and password.';
+      'Changing the server clears the saved session (token). You will need to sign in again.';
 
   @override
-  String get serverChangedReloginTokenKept =>
-      'Server changed. Please sign in again (the current token was kept).';
+  String get serverChangedRelogin =>
+      'Server changed. Your session was cleared; please sign in again.';
 
   @override
   String get featureComingSoon =>

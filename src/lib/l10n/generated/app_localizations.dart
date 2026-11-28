@@ -328,6 +328,24 @@ abstract class AppLocalizations {
   /// **'HTTP 为明文传输，仅建议在本地或测试环境使用。'**
   String get httpWarning;
 
+  /// No description provided for @httpRiskConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用 HTTP 连接？'**
+  String get httpRiskConfirmTitle;
+
+  /// No description provided for @httpRiskConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'HTTP 不会加密传输内容，账号、密码和 Token 可能被同一网络中的其他人看到。仅在本地或测试环境使用。'**
+  String get httpRiskConfirmMessage;
+
+  /// No description provided for @httpRiskContinueAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'仍使用 HTTP'**
+  String get httpRiskContinueAction;
+
   /// No description provided for @finalAddressLabel.
   ///
   /// In zh, this message translates to:
@@ -1813,8 +1831,26 @@ abstract class AppLocalizations {
   /// No description provided for @passwordChangeInfo.
   ///
   /// In zh, this message translates to:
-  /// **'修改成功后需要使用新密码重新登录；已保存的密码会同步更新。'**
+  /// **'修改成功后需要使用新密码重新登录；如已开启自动保存密码，保存的密码会同步更新。'**
   String get passwordChangeInfo;
+
+  /// No description provided for @autoSavePasswordLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动保存密码'**
+  String get autoSavePasswordLabel;
+
+  /// No description provided for @autoSavePasswordHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅保存在本机安全存储；关闭时会清除已保存的密码'**
+  String get autoSavePasswordHint;
+
+  /// No description provided for @autoSavePasswordPreferenceFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法保存自动保存密码设置，请重试'**
+  String get autoSavePasswordPreferenceFailed;
 
   /// No description provided for @newPasswordLabel.
   ///
@@ -1927,14 +1963,14 @@ abstract class AppLocalizations {
   /// No description provided for @changeServerWarning.
   ///
   /// In zh, this message translates to:
-  /// **'修改服务器地址后将退出当前账号并返回登录页；当前 Token 会保留，可用旧 Token 或账号密码重新登录。'**
+  /// **'修改服务器地址后将清除已保存的登录状态（Token），需要重新登录。'**
   String get changeServerWarning;
 
-  /// No description provided for @serverChangedReloginTokenKept.
+  /// No description provided for @serverChangedRelogin.
   ///
   /// In zh, this message translates to:
-  /// **'服务器地址已修改，请重新登录（已保留当前 Token）'**
-  String get serverChangedReloginTokenKept;
+  /// **'服务器地址已修改，登录状态已清除，请重新登录'**
+  String get serverChangedRelogin;
 
   /// No description provided for @featureComingSoon.
   ///

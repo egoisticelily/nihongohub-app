@@ -38,18 +38,14 @@ abstract final class AppLogMessages {
   static const String sessionNotStored = 'No stored authentication session';
   static const String sessionRestoreSkippedNoServer =
       'Session restore skipped: server is not configured';
-  static const String sessionServerMismatchRebound =
-      'Stored session rebound after server identity change';
+  static const String sessionServerMismatchCleared =
+      'Stored session cleared after server identity change';
   static const String sessionClearedExpired =
       'Stored session cleared: token expired';
   static const String sessionStorageReadFailed =
       'Failed to read authentication session';
   static const String sessionStorageWriteFailed =
       'Failed to save authentication session';
-  static const String sessionServerRebound =
-      'Authentication session rebound to updated server';
-  static const String sessionServerRebindFailed =
-      'Failed to persist rebound server identity';
   static const String sessionStorageClearFailed =
       'Failed to clear authentication session';
 
@@ -65,6 +61,10 @@ abstract final class AppLogMessages {
   static const String savedCredentialsCleared = 'Saved credentials cleared';
   static const String savedCredentialsClearFailed =
       'Failed to clear saved credentials';
+  static const String autoSavePasswordPreferenceSaveFailed =
+      'Failed to save auto-save password preference';
+  static const String autoSavePasswordPreferenceReadFailed =
+      'Failed to read auto-save password preference';
 
   static const String errorReportWriteFailed =
       'Failed to write operation error log';

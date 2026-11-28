@@ -14,16 +14,24 @@ ProviderScope _buildApp({
   AuthSession? session,
   SavedCredentials? credentials,
   bool heartbeatSucceeds = true,
+  bool autoSavePassword = false,
+  InMemoryLocalConfigStorage? localConfigStorage,
+  InMemoryCredentialStorage? credentialStorageOverride,
 }) {
+  final localConfig =
+      localConfigStorage ??
+      InMemoryLocalConfigStorage(autoSavePassword: autoSavePassword);
+  final credentialStorage =
+      credentialStorageOverride ?? InMemoryCredentialStorage(credentials);
+
   return ProviderScope(
     overrides: [
       serverConfigServiceProvider.overrideWithValue(
         FakeServerConfigService(config: config),
       ),
+      localConfigStorageProvider.overrideWithValue(localConfig),
       tokenStorageProvider.overrideWithValue(InMemoryTokenStorage(session)),
-      credentialStorageProvider.overrideWithValue(
-        InMemoryCredentialStorage(credentials),
-      ),
+      credentialStorageProvider.overrideWithValue(credentialStorage),
       authRepositoryProvider.overrideWithValue(
         FakeAuthRepository(heartbeatSucceeds: heartbeatSucceeds),
       ),
@@ -121,7 +129,11 @@ void main() {
     );
 
     await tester.pumpWidget(
-      _buildApp(config: config, credentials: credentials),
+      _buildApp(
+        config: config,
+        credentials: credentials,
+        autoSavePassword: true,
+      ),
     );
     await tester.pump();
     await tester.pumpAndSettle();
@@ -130,6 +142,76 @@ void main() {
     expect(fields, hasLength(2));
     expect(fields[0].controller?.text, 'alice');
     expect(fields[1].controller?.text, 'secret');
+  });
+
+  testWidgets('does not prefill credentials when auto-save is off', (
+    tester,
+  ) async {
+    const config = ServerConfig(host: 'example.com');
+    final credentials = SavedCredentials(
+      username: 'alice',
+      password: 'secret',
+      serverIdentity: config.serverIdentity,
+    );
+
+    await tester.pumpWidget(
+      _buildApp(config: config, credentials: credentials),
+    );
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    final fields = _loginFields(tester);
+    expect(fields, hasLength(2));
+    expect(fields[0].controller?.text, isEmpty);
+    expect(fields[1].controller?.text, isEmpty);
+  });
+
+  testWidgets('turning off auto-save clears saved credentials', (tester) async {
+    const config = ServerConfig(host: 'example.com');
+    final credentials = SavedCredentials(
+      username: 'alice',
+      password: 'secret',
+      serverIdentity: config.serverIdentity,
+    );
+    final localConfig = InMemoryLocalConfigStorage(autoSavePassword: true);
+    final credentialStorage = InMemoryCredentialStorage(credentials);
+
+    await tester.pumpWidget(
+      _buildApp(
+        config: config,
+        localConfigStorage: localConfig,
+        credentialStorageOverride: credentialStorage,
+      ),
+    );
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    expect(find.text('自动保存密码'), findsOneWidget);
+    await tester.ensureVisible(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+
+    expect(localConfig.autoSavePassword, isFalse);
+    expect(credentialStorage.credentials, isNull);
+  });
+
+  testWidgets('turning on auto-save persists the preference', (tester) async {
+    const config = ServerConfig(host: 'example.com');
+    final localConfig = InMemoryLocalConfigStorage();
+
+    await tester.pumpWidget(
+      _buildApp(config: config, localConfigStorage: localConfig),
+    );
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+
+    expect(localConfig.autoSavePassword, isTrue);
   });
 
   testWidgets('does not prefill credentials bound to another server', (
@@ -143,7 +225,11 @@ void main() {
     );
 
     await tester.pumpWidget(
-      _buildApp(config: config, credentials: credentials),
+      _buildApp(
+        config: config,
+        credentials: credentials,
+        autoSavePassword: true,
+      ),
     );
     await tester.pump();
     await tester.pumpAndSettle();

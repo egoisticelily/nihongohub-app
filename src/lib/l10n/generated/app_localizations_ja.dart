@@ -127,6 +127,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get httpWarning => 'HTTP はデータを暗号化しません。ローカルやテストでの使用だけをおすすめします。';
 
   @override
+  String get httpRiskConfirmTitle => 'HTTP 接続を使いますか？';
+
+  @override
+  String get httpRiskConfirmMessage =>
+      'HTTP は通信を暗号化しません。同じネットワークのほかの人に、ユーザー名、パスワード、トークンが見られる可能性があります。ローカルやテストでの使用だけをおすすめします。';
+
+  @override
+  String get httpRiskContinueAction => 'HTTP を使う';
+
+  @override
   String get finalAddressLabel => '最終的なアドレス';
 
   @override
@@ -927,7 +937,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get passwordChangePageTitle => 'パスワードを変える';
 
   @override
-  String get passwordChangeInfo => '変更後は新しいパスワードでログインしてください。保存したパスワードも新しくなります。';
+  String get passwordChangeInfo =>
+      '変更後は新しいパスワードでログインしてください。パスワードの自動保存がオンの場合、保存したパスワードも新しくなります。';
+
+  @override
+  String get autoSavePasswordLabel => 'パスワードを自動保存';
+
+  @override
+  String get autoSavePasswordHint =>
+      'この端末の安全な保存領域にだけ保存します。オフにすると、保存したパスワードを消します。';
+
+  @override
+  String get autoSavePasswordPreferenceFailed =>
+      '自動保存の設定を保存できませんでした。もう一度お試しください。';
 
   @override
   String get newPasswordLabel => '新しいパスワード';
@@ -986,11 +1008,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get changeServerWarning =>
-      'サーバーを変えるとログアウトしてログイン画面に戻ります。今のトークンは残るので、古いトークンかユーザー名とパスワードでログインできます。';
+      'サーバーを変えると、保存したログイン状態（トークン）を消します。もう一度ログインが必要です。';
 
   @override
-  String get serverChangedReloginTokenKept =>
-      'サーバーを変更しました。もう一度ログインしてください（今のトークンは残っています）。';
+  String get serverChangedRelogin => 'サーバーを変更しました。ログイン状態を消したので、もう一度ログインしてください。';
 
   @override
   String get featureComingSoon => 'この機能は今後のバージョンで使えるようになります。';

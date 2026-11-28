@@ -55,11 +55,19 @@ void main() {
       );
 
       await expectLater(
-        service.changePassword(session: session, newPassword: '        '),
+        service.changePassword(
+          session: session,
+          newPassword: '        ',
+          savePassword: true,
+        ),
         throwsA(isA<AppException>()),
       );
       await expectLater(
-        service.changePassword(session: session, newPassword: ' short '),
+        service.changePassword(
+          session: session,
+          newPassword: ' short ',
+          savePassword: true,
+        ),
         throwsA(isA<AppException>()),
       );
 
@@ -81,7 +89,11 @@ void main() {
       credentialStorage: credentialStorage,
     );
 
-    await service.changePassword(session: session, newPassword: 'newpassword');
+    await service.changePassword(
+      session: session,
+      newPassword: 'newpassword',
+      savePassword: true,
+    );
 
     expect(repository.calls, 1);
     expect(repository.lastPassword, 'newpassword');
@@ -102,8 +114,36 @@ void main() {
       credentialStorage: credentialStorage,
     );
 
-    await service.changePassword(session: session, newPassword: 'newpassword');
+    await service.changePassword(
+      session: session,
+      newPassword: 'newpassword',
+      savePassword: true,
+    );
 
     expect(credentialStorage.credentials?.password, 'oldpassword');
+  });
+
+  test('clears saved credentials when auto-save is off', () async {
+    final repository = _RecordingAuthRepository();
+    final credentialStorage = InMemoryCredentialStorage(
+      const SavedCredentials(
+        username: 'alice',
+        password: 'oldpassword',
+        serverIdentity: 'https://example.com:443',
+      ),
+    );
+    final service = buildService(
+      repository: repository,
+      credentialStorage: credentialStorage,
+    );
+
+    await service.changePassword(
+      session: session,
+      newPassword: 'newpassword',
+      savePassword: false,
+    );
+
+    expect(repository.calls, 1);
+    expect(credentialStorage.credentials, isNull);
   });
 }

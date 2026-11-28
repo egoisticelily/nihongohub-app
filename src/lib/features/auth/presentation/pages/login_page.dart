@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,6 +40,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   ServerConfig? _serverConfig;
   SavedCredentials? _savedCredentials;
   bool _hasStoredSession = false;
+  bool _autoSavePassword = false;
+  bool _loginDataLoaded = false;
 
   @override
   void initState() {
@@ -158,12 +161,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                             serverConfigured: serverConfigured,
                             isLoading: authState.isLoggingIn,
+                            autoSavePassword: _autoSavePassword,
                             initialUsername: _savedCredentials?.username,
                             initialPassword: _savedCredentials?.password,
                             errorMessage: showFormError
                                 ? ErrorMapper.userMessage(error, l10n)
                                 : null,
                             onLogin: _handleLogin,
+                            onAutoSaveChanged: _loginDataLoaded
+                                ? (enabled) {
+                                    unawaited(_setAutoSavePassword(enabled));
+                                  }
+                                : null,
                             onInputChanged: _clearAuthError,
                           ),
                           const SizedBox(height: AppSpacing.lg),
@@ -191,12 +200,37 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Future<void> _loadLoginData() async {
     try {
       final config = await _configService.load();
+      if (!mounted) {
+        return;
+      }
+      var autoSavePassword = false;
+      try {
+        autoSavePassword = await ref
+            .read(localConfigStorageProvider)
+            .readAutoSavePassword();
+      } catch (error, stackTrace) {
+        AppLogger.error(
+          AppLogMessages.autoSavePasswordPreferenceReadFailed,
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+      if (!mounted) {
+        return;
+      }
+
+      final controller = ref.read(authControllerProvider.notifier);
       SavedCredentials? credentials;
       var hasStoredSession = false;
-      if (config != null && config.isConfigured && mounted) {
-        final controller = ref.read(authControllerProvider.notifier);
-        await controller.rebindStoredSessionToServer(config);
-        credentials = await controller.loadSavedCredentials(config);
+      if (!autoSavePassword) {
+        // The preference is the source of truth: stale credentials from an
+        // older version or a previous enabled state must not be used.
+        await controller.clearSavedCredentialsQuietly();
+      }
+      if (config != null && config.isConfigured) {
+        if (autoSavePassword) {
+          credentials = await controller.loadSavedCredentials(config);
+        }
         hasStoredSession = await controller.hasUsableStoredSession();
       }
       if (!mounted) {
@@ -206,6 +240,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         _serverConfig = config;
         _savedCredentials = credentials;
         _hasStoredSession = hasStoredSession;
+        _autoSavePassword = autoSavePassword;
+        _loginDataLoaded = true;
       });
     } catch (error, stackTrace) {
       AppLogger.error(
@@ -216,6 +252,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       if (!mounted) {
         return;
       }
+      setState(() {
+        _loginDataLoaded = true;
+      });
       _showMessage(AppLocalizations.of(context).serverSettingsLoadFailed);
     }
   }
@@ -229,6 +268,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       return;
     }
     AppLogger.debug(AppLogMessages.serverSettingsOpened);
+    final previousIdentity = _serverConfig?.serverIdentity;
     final result = await context.push<ServerConfig>(
       RoutePaths.setupServer,
       extra: _serverConfig,
@@ -237,9 +277,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       return;
     }
     final controller = ref.read(authControllerProvider.notifier);
-    await controller.rebindStoredSessionToServer(result);
-    final credentials = await controller.loadSavedCredentials(result);
-    final hasStoredSession = await controller.hasUsableStoredSession();
+    final serverChanged =
+        previousIdentity != null && previousIdentity != result.serverIdentity;
+    if (serverChanged) {
+      await controller.clearSessionAfterServerChange();
+    }
+    final credentials = _autoSavePassword
+        ? await controller.loadSavedCredentials(result)
+        : null;
+    final hasStoredSession = serverChanged
+        ? false
+        : await controller.hasUsableStoredSession();
     if (!mounted) {
       return;
     }
@@ -250,10 +298,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     });
     _clearAuthError();
     AppLogger.debug(AppLogMessages.serverSettingsSaved);
-    _showMessage(AppLocalizations.of(context).serverSettingsSaved);
+    _showMessage(
+      serverChanged
+          ? AppLocalizations.of(context).serverChangedRelogin
+          : AppLocalizations.of(context).serverSettingsSaved,
+    );
   }
 
-  Future<void> _handleLogin(String username, String password) async {
+  Future<void> _handleLogin(
+    String username,
+    String password,
+    bool savePassword,
+  ) async {
     final config = _serverConfig;
     if (config == null || !config.isConfigured) {
       AppLogger.debug(AppLogMessages.loginBlockedNoServer);
@@ -263,7 +319,64 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     await ref
         .read(authControllerProvider.notifier)
-        .login(config: config, username: username, password: password);
+        .login(
+          config: config,
+          username: username,
+          password: password,
+          savePassword: savePassword,
+        );
+  }
+
+  Future<void> _setAutoSavePassword(bool enabled) async {
+    if (_autoSavePassword == enabled) {
+      return;
+    }
+
+    final previousValue = _autoSavePassword;
+    final previousCredentials = _savedCredentials;
+    final controller = ref.read(authControllerProvider.notifier);
+
+    setState(() {
+      _autoSavePassword = enabled;
+      if (!enabled) {
+        _savedCredentials = null;
+      }
+    });
+
+    if (!enabled) {
+      try {
+        await controller.clearSavedCredentials();
+      } catch (_) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          _autoSavePassword = previousValue;
+          _savedCredentials = previousCredentials;
+        });
+        _showMessage(AppLocalizations.of(context).credentialsClearFailed);
+        return;
+      }
+    }
+
+    if (!mounted) {
+      return;
+    }
+    try {
+      await ref.read(localConfigStorageProvider).writeAutoSavePassword(enabled);
+    } catch (error, stackTrace) {
+      AppLogger.error(
+        AppLogMessages.autoSavePasswordPreferenceSaveFailed,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      if (!mounted) {
+        return;
+      }
+      _showMessage(
+        AppLocalizations.of(context).autoSavePasswordPreferenceFailed,
+      );
+    }
   }
 
   Future<void> _continueWithStoredSession() async {

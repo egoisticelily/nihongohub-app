@@ -47,7 +47,7 @@ class SettingsPage extends StatelessWidget {
   final AuthSession? session;
   final Future<void> Function()? onLogout;
   final Future<void> Function()? onClearSavedCredentials;
-  final Future<void> Function(ServerConfig config)? onServerChanged;
+  final Future<void> Function()? onServerChanged;
   final bool showBackButton;
 
   /// When embedded in the tab shell, the shell already paints the shared
@@ -82,7 +82,7 @@ class SettingsPage extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
               child: session == null
-                  ? _buildPreLogin(l10n)
+                  ? _buildPreLogin(context, l10n)
                   : _AuthenticatedSettingsBody(
                       session: session,
                       configService: configService,
@@ -99,7 +99,7 @@ class SettingsPage extends StatelessWidget {
     return embedded ? content : AppBackground(child: content);
   }
 
-  Widget _buildPreLogin(AppLocalizations l10n) {
+  Widget _buildPreLogin(BuildContext context, AppLocalizations l10n) {
     final initial = initialConfig;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -123,6 +123,8 @@ class SettingsPage extends StatelessWidget {
             initialConfig: initial,
             configService: configService!,
             showCard: false,
+            confirmSave: (config) =>
+                _confirmPreLoginServerChange(context, l10n, initial, config),
           ),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -131,6 +133,26 @@ class SettingsPage extends StatelessWidget {
         const AboutSection(),
       ],
     );
+  }
+
+  Future<bool> _confirmPreLoginServerChange(
+    BuildContext context,
+    AppLocalizations l10n,
+    ServerConfig? current,
+    ServerConfig next,
+  ) async {
+    if (current == null || current.serverIdentity == next.serverIdentity) {
+      return true;
+    }
+    final confirmed = await showConfirmDialog(
+      context: context,
+      title: l10n.serverSettingsPageTitle,
+      message: l10n.changeServerWarning,
+      confirmLabel: l10n.confirmAction,
+      cancelLabel: l10n.cancelAction,
+      isDestructive: true,
+    );
+    return confirmed == true;
   }
 }
 
@@ -147,7 +169,7 @@ class _AuthenticatedSettingsBody extends StatefulWidget {
   final ServerConfigService? configService;
   final Future<void> Function()? onLogout;
   final Future<void> Function()? onClearSavedCredentials;
-  final Future<void> Function(ServerConfig config)? onServerChanged;
+  final Future<void> Function()? onServerChanged;
 
   @override
   State<_AuthenticatedSettingsBody> createState() =>
@@ -385,8 +407,8 @@ class _AuthenticatedSettingsBodyState
 
     final onServerChanged = widget.onServerChanged;
     if (onServerChanged != null) {
-      _showMessage(context, l10n.serverChangedReloginTokenKept);
-      await onServerChanged(result);
+      _showMessage(context, l10n.serverChangedRelogin);
+      await onServerChanged();
     }
   }
 

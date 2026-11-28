@@ -124,6 +124,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get httpWarning => 'HTTP 为明文传输，仅建议在本地或测试环境使用。';
 
   @override
+  String get httpRiskConfirmTitle => '使用 HTTP 连接？';
+
+  @override
+  String get httpRiskConfirmMessage =>
+      'HTTP 不会加密传输内容，账号、密码和 Token 可能被同一网络中的其他人看到。仅在本地或测试环境使用。';
+
+  @override
+  String get httpRiskContinueAction => '仍使用 HTTP';
+
+  @override
   String get finalAddressLabel => '最终地址';
 
   @override
@@ -911,7 +921,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordChangePageTitle => '修改密码';
 
   @override
-  String get passwordChangeInfo => '修改成功后需要使用新密码重新登录；已保存的密码会同步更新。';
+  String get passwordChangeInfo => '修改成功后需要使用新密码重新登录；如已开启自动保存密码，保存的密码会同步更新。';
+
+  @override
+  String get autoSavePasswordLabel => '自动保存密码';
+
+  @override
+  String get autoSavePasswordHint => '仅保存在本机安全存储；关闭时会清除已保存的密码';
+
+  @override
+  String get autoSavePasswordPreferenceFailed => '无法保存自动保存密码设置，请重试';
 
   @override
   String get newPasswordLabel => '新密码';
@@ -968,11 +987,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverSettingsPageDescription => '配置 NihongoHub 后端地址、端口和连接协议。';
 
   @override
-  String get changeServerWarning =>
-      '修改服务器地址后将退出当前账号并返回登录页；当前 Token 会保留，可用旧 Token 或账号密码重新登录。';
+  String get changeServerWarning => '修改服务器地址后将清除已保存的登录状态（Token），需要重新登录。';
 
   @override
-  String get serverChangedReloginTokenKept => '服务器地址已修改，请重新登录（已保留当前 Token）';
+  String get serverChangedRelogin => '服务器地址已修改，登录状态已清除，请重新登录';
 
   @override
   String get featureComingSoon => '该功能将在后续版本提供';

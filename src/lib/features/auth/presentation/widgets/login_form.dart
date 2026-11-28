@@ -15,19 +15,28 @@ class LoginForm extends StatefulWidget {
     super.key,
     required this.serverConfigured,
     required this.isLoading,
+    required this.autoSavePassword,
     this.initialUsername,
     this.initialPassword,
     this.errorMessage,
     this.onLogin,
+    this.onAutoSaveChanged,
     this.onInputChanged,
   });
 
   final bool serverConfigured;
   final bool isLoading;
+  final bool autoSavePassword;
   final String? initialUsername;
   final String? initialPassword;
   final String? errorMessage;
-  final Future<void> Function(String username, String password)? onLogin;
+  final Future<void> Function(
+    String username,
+    String password,
+    bool savePassword,
+  )?
+  onLogin;
+  final ValueChanged<bool>? onAutoSaveChanged;
   final VoidCallback? onInputChanged;
 
   @override
@@ -151,6 +160,49 @@ class _LoginFormState extends State<LoginForm> {
                 ),
               ),
             ),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.bookmark_add_outlined,
+                  color: AppColors.textTertiary,
+                  size: 20,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.autoSavePasswordLabel,
+                        style: const TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.autoSavePasswordHint,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 11,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Switch(
+                  value: widget.autoSavePassword,
+                  onChanged:
+                      widget.isLoading || widget.onAutoSaveChanged == null
+                      ? null
+                      : widget.onAutoSaveChanged,
+                ),
+              ],
+            ),
             const SizedBox(height: AppSpacing.lg),
             AppButton(
               label: l10n.loginButton,
@@ -224,6 +276,10 @@ class _LoginFormState extends State<LoginForm> {
     if (onLogin == null) {
       return;
     }
-    await onLogin(_usernameController.text.trim(), _passwordController.text);
+    await onLogin(
+      _usernameController.text.trim(),
+      _passwordController.text,
+      widget.autoSavePassword,
+    );
   }
 }

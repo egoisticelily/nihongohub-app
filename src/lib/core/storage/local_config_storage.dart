@@ -61,4 +61,12 @@ class LocalConfigStorage {
   Future<void> writeDeveloperMode(bool enabled) async {
     await _storage.setBool(StorageKeys.developerMode, enabled);
   }
+
+  Future<bool> readAutoSavePassword() async {
+    return await _storage.getBool(StorageKeys.autoSavePassword) ?? false;
+  }
+
+  Future<void> writeAutoSavePassword(bool enabled) async {
+    await _storage.setBool(StorageKeys.autoSavePassword, enabled);
+  }
 }
