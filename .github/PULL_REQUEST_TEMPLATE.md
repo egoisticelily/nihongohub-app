@@ -9,7 +9,7 @@
 ## Testing
 
 - [ ] `flutter analyze`
-- [ ] `flutter test` (or the relevant test files)
+- [ ] `flutter test`
 - [ ] Tested on: <!-- Android / iOS / both / not run -->
 
 ## Checklist

@@ -11,7 +11,7 @@ The project is currently at its initial Demo stage and is still under developmen
 **The following describes the features of the App only. It does not include server-side features.**
 
 - **Vocabulary and Vocabulary Notebook Management:** Users can add and manage their own words and vocabulary notebooks.
-- **Japanese Practice Without Multiple-Choice Questions:** Users can answer by handwriting kanji or kana instead of choosing from a list of options.
+- **Japanese Practice Without Multiple-Choice Questions:** Users can also answer by handwriting kanji or kana, rather than selecting from multiple-choice options.
 
 ## Download and Installation
 

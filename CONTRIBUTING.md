@@ -6,7 +6,7 @@ NihongoHub App is built with Flutter and Dart. Contributions are welcome through
 
 - Use a Flutter SDK that satisfies `src/pubspec.yaml` (currently Dart 3.14 and Flutter 3.50.1).
 - Run commands from the `src/` directory.
-- For iOS builds, enable Swift Package Manager because the ML Kit plugin has no podspec:
+- iOS has been built and tested on a physical device with developer-mode API checks and basic usage tests. Comprehensive regression testing has not yet been completed.
 
 ```bash
 flutter config --enable-swift-package-manager
@@ -22,7 +22,6 @@ flutter analyze
 flutter test
 ```
 
-Some test files are placeholders and do not define `main`. If `flutter test` fails while loading them, run the test files relevant to your change explicitly.
 
 ## Guidelines
 

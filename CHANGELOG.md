@@ -41,6 +41,6 @@ First beta release. The build version is `0.0.1+1`; `-beta` is the release label
 
 ### Known limitations
 
-- iOS has not been built or tested on a physical device in this repository.
+- iOS has been built and tested on a physical device with developer-mode API checks and basic usage tests. Comprehensive regression testing has not yet been completed.
 - Android APKs are signed separately before distribution. The iOS IPA is distributed unsigned and must be signed by users before installation.
 - go_router deep-link and tab-back-stack regression testing is still pending.
