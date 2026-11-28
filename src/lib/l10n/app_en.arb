@@ -1,0 +1,618 @@
+{
+  "@@locale": "en",
+  "appName": "NihongoHub",
+  "copyrightNotice": "© 2026 TsukasaSakuraochi",
+  "loginSubtitle": "Sign in to continue learning Japanese",
+  "serverSettingsSaved": "Server settings saved",
+  "serverSettingsLoadFailed": "Couldn't load server settings. Please try again.",
+  "serverSettingsSaveFailed": "Couldn't save server settings. Please try again.",
+  "serverRequired": "Set up a server address first",
+  "loginTitle": "Sign in",
+  "loginDescription": "Continue with your NihongoHub account",
+  "usernameLabel": "Username",
+  "usernameHint": "Enter your username",
+  "passwordLabel": "Password",
+  "passwordHint": "Enter your password",
+  "showPasswordTooltip": "Show password",
+  "hidePasswordTooltip": "Hide password",
+  "loginButton": "Sign in",
+  "loginBlockedByServer": "Set up a server before signing in",
+  "storedSessionTitle": "Saved session",
+  "storedSessionDescription": "Continue with the token saved last time. You don't need to enter your username and password again.",
+  "continueWithTokenAction": "Continue",
+  "sessionCheckFailedTitle": "Couldn't verify your sign-in",
+  "sessionCheckFailedHint": "This may be a server problem. Try again, or sign in with your username and password.",
+  "serverConfigured": "Server configured",
+  "serverNotConfigured": "Server not configured",
+  "serverSettingsHint": "Change the address, port, or connection protocol",
+  "serverSetupHint": "Enter your NihongoHub server address first",
+  "settingsAction": "Settings",
+  "goToSettingsAction": "Go to settings",
+  "settingsTitle": "Settings",
+  "serverSectionTitle": "Server",
+  "serverSectionDescription": "Set the NihongoHub backend address. You'll return to the sign-in page after saving.",
+  "serverHostLabel": "Server address",
+  "serverHostHint": "For example, 192.168.1.10 or api.example.com",
+  "serverPortLabel": "Port",
+  "serverPortHint": "Leave empty to use the default port (443 / 80)",
+  "httpsEnabledHint": "Use an encrypted connection (recommended)",
+  "httpEnabledHint": "Use an unencrypted HTTP connection",
+  "httpWarning": "HTTP sends data without encryption. Use it only locally or in a test environment.",
+  "httpRiskConfirmTitle": "Use an HTTP connection?",
+  "httpRiskConfirmMessage": "HTTP does not encrypt traffic. Your username, password, and token could be seen by others on the same network. Use it only locally or in a test environment.",
+  "httpRiskContinueAction": "Use HTTP anyway",
+  "finalAddressLabel": "Final address",
+  "finalAddressEmpty": "Enter a server address to see the final address",
+  "saveButton": "Save",
+  "validationHostRequired": "Enter a server address",
+  "validationHostInvalid": "Enter a domain or IP address without a protocol, path, or spaces",
+  "validationPortInvalid": "Port must be a whole number from 1 to 65535",
+  "validationUsernameRequired": "Enter your username",
+  "validationPasswordRequired": "Enter your password",
+  "authErrorNetwork": "Couldn't connect to the server. Check your network and the server address.",
+  "authErrorTimeout": "Connection timed out. Check your network and the server address.",
+  "authErrorTls": "Couldn't verify the HTTPS certificate. If this is a local test environment, try HTTP.",
+  "authErrorInvalidCredentials": "Incorrect username or password, or the account is disabled",
+  "authErrorUnauthorized": "Your session has expired. Please sign in again.",
+  "authErrorBadRequest": "The request was invalid. Check your input.",
+  "authErrorServer": "The server is temporarily unavailable. Please try again later.",
+  "authErrorEndpoint": "The server doesn't provide the expected API. Check the server address.",
+  "authErrorInvalidResponse": "The server returned data the app couldn't read. Check the server address.",
+  "authErrorStorage": "Couldn't save your sign-in. Please try again.",
+  "authErrorUnknown": "Something went wrong. Please try again later.",
+  "restoringSession": "Restoring your session",
+  "accountUserIdLabel": "User ID",
+  "accountUserTypeLabel": "User type",
+  "accountTokenExpiresLabel": "Token expires",
+  "userTypeAdmin": "Admin",
+  "userTypeUser": "Regular user",
+  "userTypeUnknown": "Unknown",
+  "logoutButton": "Sign out",
+  "logoutConfirmTitle": "Sign out",
+  "logoutConfirmMessage": "This will clear the saved session on this device. You'll need to sign in again next time.",
+  "cancelAction": "Cancel",
+  "confirmAction": "Confirm",
+  "closeAction": "Close",
+  "notebooksTabLabel": "Notebooks",
+  "practiceTabLabel": "Practice",
+  "settingsTabLabel": "Settings",
+  "batchSelectAction": "Select",
+  "defaultNotebookTitle": "Default notebook",
+  "readOnlyLabel": "Read-only",
+  "notebooksPageTitle": "Notebooks",
+  "newNotebookAction": "New notebook",
+  "tagFilterTitle": "Filter by tag",
+  "tagFilterEmptyHint": "Tags will appear after notebooks load",
+  "allTagsLabel": "All",
+  "tagsLabel": "Tags",
+  "notebookNoteLabel": "Note",
+  "notebooksEmptyTitle": "No notebooks yet",
+  "notebooksEmptyDescription": "Notebooks will appear here after they load from the server.",
+  "notebookWordsSectionTitle": "Words",
+  "notebookWordsEmptyTitle": "This notebook has no words yet",
+  "notebookWordsEmptyDescription": "Tap \"Add word\" to create a word and add it to this notebook.",
+  "virtualNotebookReadOnlyHint": "The default notebook is a read-only container. You can't change its name, note, tags, or delete it. Its word list is fetched from the server. Words themselves can be edited and added to other regular notebooks, but the default notebook can't be an add target.",
+  "notebooksSelectedCount": "{count} selected",
+  "@notebooksSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAllAction": "Select all",
+  "exitSelectionAction": "Exit selection",
+  "deleteAction": "Delete",
+  "editAction": "Edit",
+  "editNotebookAction": "Edit notebook",
+  "moreActionsLabel": "More actions",
+  "notebookFilterEmptyTitle": "No matching notebooks",
+  "notebookFilterEmptyDescription": "Try clearing the tag filter.",
+  "clearFilterAction": "Clear filter",
+  "notebookDeleteConfirmTitle": "Delete notebook",
+  "notebookDeleteConfirmMessage": "Delete this notebook?",
+  "notebookDeleted": "Notebook deleted",
+  "deleteSelectedNotebooksTitle": "Delete notebooks",
+  "deleteSelectedNotebooksMessage": "Delete the {count} selected notebooks?",
+  "@deleteSelectedNotebooksMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notebooksDeleted": "Selected notebooks deleted",
+  "notebookCreateTitle": "New notebook",
+  "notebookEditTitle": "Edit notebook",
+  "notebookFieldsHint": "Enter a name and note.",
+  "notebookNameLabel": "Name",
+  "notebookNameHint": "For example, N5 words",
+  "notebookNoteHint": "Optional: describe this notebook",
+  "notebookNoTagsLabel": "No tags",
+  "validationNotebookNameRequired": "Enter a notebook name",
+  "batchDeleteFailedTitle": "Some items weren't deleted",
+  "batchDeleteFailedDescription": "{count} items couldn't be deleted. Please try again later.",
+  "@batchDeleteFailedDescription": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchDeleteFailedItem": "ID {id}: couldn't delete",
+  "@batchDeleteFailedItem": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "batchDeleteFailedUnknownItem": "An item couldn't be deleted",
+  "retryAction": "Retry",
+  "wordsSelectedCount": "{count} words selected",
+  "@wordsSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newWordAction": "New word",
+  "wordGlobalSearchLabel": "Search all words",
+  "wordSearchHint": "Search kanji, kana, or meaning",
+  "wordSearchPageTitle": "Search words",
+  "wordSearchAction": "Search",
+  "wordSearchInitialHint": "Enter a keyword to search all words",
+  "clearSearchAction": "Clear search",
+  "wordGlobalEffectHint": "Words are shared across the app. Editing or deleting a word affects every notebook. Adding it to another notebook won't remove its current link.",
+  "wordPartialLoadWarning": "Some words couldn't load ({count})",
+  "@wordPartialLoadWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordSearchEmptyTitle": "No matching words",
+  "wordSearchEmptyDescription": "Try a different keyword.",
+  "wordsEmptyTitle": "No words yet",
+  "wordsEmptyDescription": "Your new word will appear here after you create it.",
+  "wordNotInNotebook": "Not in a regular notebook",
+  "deleteWordConfirmTitle": "Delete word",
+  "deleteWordConfirmMessage": "This will remove the word from every notebook. Continue?",
+  "wordDeleted": "Word deleted",
+  "deleteSelectedWordsTitle": "Delete words",
+  "deleteSelectedWordsMessage": "Remove the {count} selected words from every notebook?",
+  "@deleteSelectedWordsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordsDeleted": "Selected words deleted",
+  "batchWordActionsLabel": "Batch actions",
+  "batchWordActionsTitle": "{count} words selected",
+  "@batchWordActionsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchWordActionsHint": "Batch actions run one at a time and count successes and failures.",
+  "removeSelectedWordsTitle": "Remove from this notebook",
+  "removeSelectedWordsMessage": "Remove the {count} selected words from this notebook? The words themselves won't be deleted.",
+  "@removeSelectedWordsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationInProgress": "Working… please wait",
+  "batchOperationTargetHint": "Add the {count} selected words to this notebook",
+  "@batchOperationTargetHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationResultTitle": "Batch action complete",
+  "batchOperationSummary": "{success} succeeded, {failed} failed",
+  "@batchOperationSummary": {
+    "placeholders": {
+      "success": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationNoFailures": "All succeeded.",
+  "batchOperationFailuresLabel": "Failure details",
+  "batchOperationFailedItem": "{word} (ID {id})",
+  "@batchOperationFailedItem": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "batchOperationSeverityInfo": "Info",
+  "batchOperationSeverityWarning": "Warning",
+  "batchOperationSeverityError": "Error",
+  "batchOperationSeverityCritical": "Critical",
+  "wordCreateTitle": "New word",
+  "wordEditTitle": "Edit word",
+  "wordDetailTitle": "Word details",
+  "wordNotebooksLabel": "Notebooks",
+  "wordKannjiLabel": "Kanji",
+  "wordKanaLabel": "Kana",
+  "wordAccentLabel": "Pitch accent",
+  "wordMeaningLabel": "Meaning",
+  "wordNoteLabel": "Note",
+  "wordKannjiHint": "For example, 食べる",
+  "wordKanaHint": "For example, たべる",
+  "wordAccentHint": "Number, can be empty",
+  "wordMeaningHint": "For example, to eat",
+  "wordNoteHint": "Optional; leave empty if you like",
+  "validationKanaRequired": "Enter kana",
+  "validationMeaningRequired": "Enter a meaning",
+  "validationAccentInvalid": "Pitch accent must be a whole number",
+  "wordCreateGlobalHint": "A new word isn't added to a regular notebook automatically. It will appear in the default notebook.",
+  "wordEditGlobalHint": "Changes affect how this word appears in every notebook.",
+  "addWordAction": "Add word",
+  "wordManagementHint": "Long-press a word or tap its menu to manage it. Editing a word affects every notebook.",
+  "wordActionsSheetTitle": "Word actions",
+  "editWordContentAction": "Edit word",
+  "addToOtherNotebookAction": "Add to another notebook",
+  "removeFromCurrentNotebookAction": "Remove from this notebook",
+  "removeWordFromNotebookTitle": "Remove word",
+  "removeWordFromNotebookMessage": "Remove this word from \"{notebook}\"? The word itself and its links in other notebooks won't be deleted.",
+  "@removeWordFromNotebookMessage": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "wordRemovedFromNotebook": "Removed from this notebook",
+  "addToNotebookSheetTitle": "Add to another notebook",
+  "addToNotebookHint": "This only adds a link and won't remove the word from its current notebook.",
+  "addToNotebookEmptyTitle": "No notebooks to add to",
+  "addToNotebookEmptyDescription": "This word is already in every available notebook, or there are no other regular notebooks.",
+  "wordAssociationRejected": "Couldn't add the word. It may already be in the target notebook, or the notebook isn't available.",
+  "wordAddedToNotebook": "Added to \"{notebook}\"",
+  "@wordAddedToNotebook": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "wordAlreadyInNotebook": "This word is already in the target notebook",
+  "wordCreateAndAddHint": "When you save, the word will be created and added to \"{notebook}\". The word is still shared and can belong to several notebooks.",
+  "@wordCreateAndAddHint": {
+    "placeholders": {
+      "notebook": {
+        "type": "String"
+      }
+    }
+  },
+  "wordCreatePendingAssociationHint": "The word was created but hasn't been added to the notebook yet. Tap Save again to retry adding it.",
+  "wordCreateLookupPendingHint": "The word may have been created. Tap Save again to retry finding and adding it to the notebook.",
+  "wordAccentChip": "Pitch accent {accent}",
+  "@wordAccentChip": {
+    "placeholders": {
+      "accent": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePageTitle": "Practice",
+  "practiceIntroTitle": "Practice on this device",
+  "practiceIntroDescription": "Questions, grading, and progress all happen on this device. Nothing is sent to the server.",
+  "practiceScopeLabel": "Practice words",
+  "practiceScopePlaceholder": "Choose notebooks or words",
+  "practiceScopeHint": "Choose whole notebooks or pick words across notebooks",
+  "practiceScopeWordCount": "{count} words selected",
+  "@practiceScopeWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScopeTitle": "Choose words to practice",
+  "practiceScopeEmptyTitle": "No words to choose yet",
+  "practiceScopeEmptyDescription": "Add words to a notebook first, then come back to choose what to practice.",
+  "practiceScopeLoadFailed": "Couldn't load notebooks",
+  "practiceScopeWordsLoadFailed": "Couldn't load words",
+  "practiceScopeNotebookWords": "{count} words",
+  "@practiceScopeNotebookWords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScopeSelectNotebook": "Select all",
+  "practiceScopeDeselectNotebook": "Deselect all",
+  "practiceScopeExpandTooltip": "Show or hide words",
+  "practiceScopeSelectedCount": "{count} words selected",
+  "@practiceScopeSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceScopeApplyAction": "Use selected words",
+  "practiceScopeClearAction": "Clear",
+  "practiceScopeDefaultNotebookHint": "Includes all words",
+  "practiceDirectionLabel": "Practice mode",
+  "practiceDirectionKanaKanji": "Kana ↔ Kanji",
+  "practiceDirectionMeaningKana": "Meaning ↔ Kana",
+  "practiceDirectionKanaKanjiHint": "See kanji and write kana, or see kana and write kanji (typing)",
+  "practiceDirectionMeaningKanaHint": "See kana and choose the meaning, or see the meaning and choose kana (multiple choice)",
+  "practiceDirectionNeedsKanji": "This mode needs at least one selected word with kanji",
+  "practiceCountLabel": "Number of questions",
+  "practiceCountAll": "All",
+  "practiceCountAvailable": "{count} words available",
+  "@practiceCountAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceNoEligibleWords": "None of the selected words can be used in this mode",
+  "practiceExcludeNoKanjiTitle": "Some words can't be used",
+  "practiceExcludeNoKanjiMessage": "{count} selected words have no kanji and won't be used in Kana ↔ Kanji mode.",
+  "@practiceExcludeNoKanjiMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceContinueAction": "Continue",
+  "startPracticeAction": "Start practice",
+  "practiceExitConfirmTitle": "Leave practice",
+  "practiceExitConfirmMessage": "Your current progress won't be saved. Leave anyway?",
+  "practiceProgressLabel": "Question {current} of {total}",
+  "@practiceProgressLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practicePromptKanjiToKana": "Write the kana and pitch accent",
+  "practicePromptKanaToKanji": "Write the kanji",
+  "practicePromptKanaToMeaning": "Choose the correct meaning",
+  "practicePromptMeaningToKana": "Choose the correct kana and pitch accent",
+  "practiceKanaLabel": "Kana",
+  "practiceAccentLabel": "Pitch accent",
+  "practiceAccentHint": "Optional",
+  "practiceAccentTapHint": "Tap to enter the pitch accent",
+  "practiceAccentKeyboardTitle": "Enter pitch accent",
+  "practiceAccentInputHint": "Enter a number, or leave it empty",
+  "practiceAccentClearAction": "Clear",
+  "practiceKanjiLabel": "Kanji",
+  "practiceInputModeKeyboard": "Keyboard",
+  "practiceInputModeHandwriting": "Handwriting",
+  "practiceKanaModeHiragana": "あ",
+  "practiceKanaModeKatakana": "ア",
+  "practiceSwitchKanaScriptTooltip": "Switch between hiragana and katakana",
+  "practiceLongVowelKey": "ー",
+  "practiceHandwritingHint": "Write in the area below",
+  "practiceHandwritingOverlayTitle": "Handwriting",
+  "practiceHandwritingCandidates": "Results",
+  "practiceHandwritingNoCandidates": "Nothing was recognized. Please try again.",
+  "practiceHandwritingClear": "Clear strokes",
+  "practiceHandwritingRecognize": "Recognize",
+  "practiceHandwritingModelDownload": "Download handwriting model",
+  "practiceHandwritingModelDownloading": "Downloading model…",
+  "practiceHandwritingModelHint": "The first time you use handwriting, you need to download the Japanese recognition model.",
+  "practiceHandwritingUnavailable": "Handwriting isn't available right now. Use the keyboard instead.",
+  "practiceHandwritingUseKeyboard": "Use keyboard",
+  "practiceSubmitAction": "Submit",
+  "practiceConfirmAction": "Confirm",
+  "practiceNextAction": "Next question",
+  "practiceCorrectLabel": "Correct",
+  "practiceWrongLabel": "Incorrect",
+  "practiceYourAnswerLabel": "Your answer",
+  "practiceCorrectAnswerLabel": "Correct answer",
+  "practiceResultTitle": "Results",
+  "practiceResultTotal": "Questions",
+  "practiceResultCorrect": "Correct",
+  "practiceResultWrong": "Incorrect",
+  "practiceResultAccuracy": "Accuracy",
+  "practiceAgainAction": "Practice again",
+  "practiceBackHomeAction": "Back to practice home",
+  "practiceNoQuestions": "No questions were generated",
+  "settingsAccountSectionTitle": "Account",
+  "clearSavedCredentialsAction": "Clear saved username and password",
+  "clearSavedCredentialsConfirmTitle": "Clear saved username and password",
+  "clearSavedCredentialsConfirmMessage": "The sign-in page will no longer fill in your username and password.",
+  "credentialsCleared": "Saved username and password cleared",
+  "credentialsClearFailed": "Couldn't clear the saved credentials. Please try again.",
+  "changePasswordAction": "Change password",
+  "passwordChangeRowHint": "You'll need to sign in again with the new password",
+  "clearSavedCredentialsHint": "The sign-in page will no longer fill in your username and password",
+  "passwordChangePageTitle": "Change password",
+  "passwordChangeInfo": "After changing your password, sign in again with the new one. If auto-save password is on, the saved password will be updated.",
+  "autoSavePasswordLabel": "Save password automatically",
+  "autoSavePasswordHint": "Stored only in this device's secure storage; turning it off clears the saved password.",
+  "autoSavePasswordPreferenceFailed": "Could not save the auto-save password setting. Please try again.",
+  "newPasswordLabel": "New password",
+  "newPasswordHint": "At least 8 characters",
+  "confirmNewPasswordLabel": "Confirm new password",
+  "confirmNewPasswordHint": "Enter the new password again",
+  "validationNewPasswordRequired": "Enter a new password",
+  "validationPasswordMinLength": "Password must be at least 8 characters",
+  "validationPasswordMismatch": "Passwords don't match",
+  "validationPasswordSameAsOld": "New password must be different from the current password",
+  "passwordChangeRejected": "The new password doesn't meet the requirements. Check it and try again.",
+  "passwordChangedPleaseLogin": "Password changed. Sign in again with your new password.",
+  "serverProtocolLabel": "Connection",
+  "serverProtocolHttps": "HTTPS",
+  "serverProtocolHttp": "HTTP",
+  "serverHostSummaryLabel": "Host",
+  "serverPortSummaryLabel": "Port",
+  "serverProtocolSummaryLabel": "Protocol",
+  "serverSettingsPageTitle": "Server settings",
+  "serverSettingsPageDescription": "Set the NihongoHub backend address, port, and connection protocol.",
+  "changeServerWarning": "Changing the server clears the saved session (token). You will need to sign in again.",
+  "serverChangedRelogin": "Server changed. Your session was cleared; please sign in again.",
+  "featureComingSoon": "This feature will be available in a later version.",
+  "languageSectionTitle": "Language",
+  "changeLanguageAction": "Change language",
+  "languageCurrentHint": "Current app language",
+  "languageChinese": "简体中文",
+  "languageEnglish": "English",
+  "languageJapanese": "日本語",
+  "languageSwitchHint": "Changes take effect immediately.",
+  "storageSectionTitle": "Storage",
+  "storageSectionHint": "View and delete log files",
+  "storageSettingsTitle": "Storage",
+  "storageLogsLabel": "Log files",
+  "storageTotalSummary": "{count} files, {size}",
+  "@storageTotalSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageEmptyTitle": "No log files",
+  "storageEmptyDescription": "Logs will appear here after an API or app error.",
+  "storageDeleteAllAction": "Delete all",
+  "storageDeleteFileConfirmTitle": "Delete log file",
+  "storageDeleteFileConfirmMessage": "Delete this log file?",
+  "storageDeleteAllConfirmTitle": "Delete all logs",
+  "storageDeleteAllConfirmMessage": "Delete all local log files?",
+  "storageDeleted": "Logs deleted",
+  "storageDeleteFailed": "Couldn't delete the logs. Please try again.",
+  "storageScanFailed": "Couldn't scan log files",
+  "storageRefreshAction": "Refresh",
+  "storageExportAction": "Export logs",
+  "storageExportAllAction": "Export all",
+  "storageExported": "Logs exported",
+  "storageExportDismissed": "Export cancelled",
+  "storageExportFailed": "Could not export the logs. Please try again.",
+  "storageFileMeta": "{size} · {time}",
+  "@storageFileMeta": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSectionTitle": "About",
+  "aboutSectionSummary": "Version, copyright, licenses, and agreements",
+  "aboutTitle": "About",
+  "aboutAppDescription": "NihongoHub Japanese learning client",
+  "aboutVersionLabel": "Version {version}",
+  "@aboutVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionTapHint": "Tap the version 7 times to enable developer mode",
+  "aboutVersionTapProgress": "Tap {count} more times to enable developer mode",
+  "@aboutVersionTapProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutCopyrightLabel": "Copyright",
+  "aboutLegalSectionTitle": "Legal and licenses",
+  "aboutOpenSourceLicenses": "Open-source licenses",
+  "aboutOpenSourceLicensesHint": "View third-party software licenses",
+  "aboutUserAgreement": "User agreement",
+  "aboutPrivacyPolicy": "Privacy policy",
+  "aboutDeveloperMode": "Developer mode",
+  "aboutDeveloperModeEnabled": "Developer mode enabled",
+  "aboutDeveloperModeDisabled": "Developer mode disabled",
+  "aboutDisableDeveloperMode": "Disable developer mode",
+  "aboutSelfTestAction": "Test everything",
+  "aboutSelfTestHint": "Run API and local self-tests and create an exportable standalone log",
+  "aboutDeveloperModeHint": "Developer options",
+  "legalUserAgreementTitle": "User agreement",
+  "legalPrivacyPolicyTitle": "Privacy notice",
+  "legalDocumentLoadFailed": "Could not read the agreement file",
+  "selfTestTitle": "Test everything",
+  "selfTestDescription": "Checks the server, sign-in, API, practice, and handwriting modules in order, then creates a standalone log.",
+  "selfTestWarning": "The test temporarily creates and deletes test notebooks and words. Existing words and notebooks are not changed, and password changes are not tested. Do not export a log containing server information on a shared device.",
+  "selfTestStartAction": "Start test",
+  "selfTestRunning": "Testing…",
+  "selfTestProgress": "{count} checks completed",
+  "@selfTestProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selfTestResultTitle": "Test results",
+  "selfTestSummary": "{passed} passed, {failed} failed, {skipped} skipped",
+  "@selfTestSummary": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "selfTestAllPassed": "All checks passed",
+  "selfTestHasFailures": "Some checks failed",
+  "selfTestExportAction": "Export log",
+  "selfTestExportHint": "The temporary log file is deleted after a successful export.",
+  "selfTestExported": "Log exported and temporary file deleted",
+  "selfTestExportDismissed": "Export cancelled; the log was kept",
+  "selfTestExportFailed": "Could not export the log. Please try again.",
+  "selfTestNoReport": "No log has been generated yet",
+  "selfTestCredentialsTitle": "Sign-in required",
+  "selfTestCredentialsMessage": "The current token is unavailable. Continue with your username and password. They are used only for this test and are not saved.",
+  "selfTestUsernameLabel": "Username",
+  "selfTestUsernameHint": "Enter your username",
+  "selfTestPasswordLabel": "Password",
+  "selfTestPasswordHint": "Enter your password",
+  "selfTestContinueAction": "Continue test",
+  "selfTestCancelAction": "Cancel",
+  "selfTestCheckPassed": "Passed",
+  "selfTestCheckFailed": "Failed",
+  "selfTestCheckSkipped": "Skipped",
+  "selfTestAuthFailed": "Could not obtain a valid sign-in, so API tests were skipped",
+  "selfTestStartFailed": "Could not start the test. Please try again later.",
+  "selfTestCredentialsInvalid": "Invalid username or password",
+  "selfTestReportFileLabel": "Report file",
+  "selfTestRunAgainAction": "Run test again",
+  "aboutDeveloperModeRequired": "Enable developer mode on the About page first"
+}

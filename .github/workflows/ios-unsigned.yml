@@ -1,0 +1,88 @@
+name: iOS unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-unsigned-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: Build unsigned IPA
+    runs-on: macos-15
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          # iOS 18 deployment target requires Xcode 16+. 16.4 is available on
+          # the macos-15 runner and matches the iOS 18 SDK used locally.
+          xcode-version: '16.4'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Show tool versions
+        run: |
+          flutter --version
+          xcodebuild -version
+          xcode-select -p
+
+      - name: Enable Swift Package Manager
+        working-directory: src
+        run: |
+          # google_mlkit_digital_ink_recognition has no podspec; iOS must use SPM.
+          flutter config --enable-swift-package-manager
+          flutter pub get
+
+      - name: Build unsigned iOS app
+        working-directory: src
+        run: |
+          flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        working-directory: src
+        run: |
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Runner.app not found at $APP_PATH" >&2
+            exit 1
+          fi
+
+          rm -rf build/ios/ipa
+          mkdir -p build/ios/ipa/Payload
+          cp -R "$APP_PATH" build/ios/ipa/Payload/
+
+          if [ ! -f build/ios/ipa/Payload/Runner.app/Runner ]; then
+            echo "Runner.app executable is missing" >&2
+            exit 1
+          fi
+
+          cd build/ios/ipa
+          zip -qry -X NihongoHub-unsigned.ipa Payload
+          unzip -l NihongoHub-unsigned.ipa | sed -n '1,30p'
+          ls -lh NihongoHub-unsigned.ipa
+          shasum -a 256 NihongoHub-unsigned.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: NihongoHub-ios-unsigned-ipa
+          path: src/build/ios/ipa/NihongoHub-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

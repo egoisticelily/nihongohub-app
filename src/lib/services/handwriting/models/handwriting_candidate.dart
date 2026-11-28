@@ -1,3 +1,9 @@
-// TODO(项目骨架): 识别候选
-//
-// 约定见 docs/项目设计约定.md
+/// One recognition result returned by the handwriting engine.
+class HandwritingCandidate {
+  const HandwritingCandidate({required this.text, this.score});
+
+  final String text;
+
+  /// Engine-specific confidence; may be null when the engine reports none.
+  final double? score;
+}

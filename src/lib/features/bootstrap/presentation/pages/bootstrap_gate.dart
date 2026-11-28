@@ -1,3 +1,64 @@
-// TODO(项目骨架): P0 启动门
-//
-// 约定见 docs/项目设计约定.md
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nihongohub_app/l10n/generated/app_localizations.dart';
+
+import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/widgets/app_background.dart';
+import '../../../../core/widgets/app_logo.dart';
+import '../../../auth/presentation/controllers/auth_controller.dart';
+
+/// Splash route: restores the local session once, then the router redirects to
+/// either the login page or the notebook shell.
+class BootstrapGate extends ConsumerStatefulWidget {
+  const BootstrapGate({super.key});
+
+  @override
+  ConsumerState<BootstrapGate> createState() => _BootstrapGateState();
+}
+
+class _BootstrapGateState extends ConsumerState<BootstrapGate> {
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.microtask(() async {
+      if (!mounted) {
+        return;
+      }
+      await ref.read(authControllerProvider.notifier).restore();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const AppLogo(),
+              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(strokeWidth: 2.4),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                l10n.restoringSession,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
