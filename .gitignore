@@ -79,9 +79,7 @@ desktop.ini
 **/android/captures/
 **/android/local.properties
 **/android/key.properties
-**/android/gradlew
-**/android/gradlew.bat
-**/android/gradle/wrapper/gradle-wrapper.jar
+# Keep the Gradle wrapper scripts and jar versioned for reproducible builds.
 **/android/app/debug/
 **/android/app/profile/
 **/android/app/release/
