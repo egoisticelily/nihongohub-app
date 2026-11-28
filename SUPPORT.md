@@ -1,19 +1,15 @@
 # Support
 
-## GitHub issues
+## GitHub Issues
 
-GitHub is the preferred support channel:
-
-https://github.com/egoisticelily/NihongoHub-app/issues
+GitHub Issues is the support channel for this project.
 
 - Use the bug report template for reproducible problems.
 - Use the feature request template for suggestions.
 - Include the app version, platform, OS version, and steps to reproduce when applicable.
 
-## Email
+https://github.com/egoisticelily/nihongohub-app/issues
 
-For questions that do not fit an issue, email **egoisticelily@gmail.com**.
-
-## Security issues
+## Security Issues
 
 Do not report security issues in public GitHub issues. Follow `SECURITY.md` for private reporting.
